@@ -7,7 +7,7 @@ import { ImageProvider } from '@/module/image/provider'
 import { ImageKind } from '@/module/image/type/image'
 import { MemoryProvider } from '@/module/memory/provider'
 import { OrganizationRepository } from '@/module/organization/repository/organization.repository'
-import { PostRepository } from '@/module/post/repository/post.repository'
+import { PetRepository } from '@/module/pet/repository/pet.repository'
 import { UserRepository } from '@/module/user/repository/user.repository'
 
 const LOCK = 60 * 60 * 1000
@@ -18,7 +18,7 @@ export class CleanStorageTaskProvider {
   constructor(
     private readonly image: ImageProvider,
     private readonly memory: MemoryProvider,
-    private readonly _post: PostRepository,
+    private readonly _pet: PetRepository,
     private readonly _user: UserRepository,
     private readonly _organization: OrganizationRepository
   ) {}
@@ -27,8 +27,10 @@ export class CleanStorageTaskProvider {
     const query = { image: { $in: keys } }
 
     switch (kind) {
+      case ImageKind.PET:
+        return this._pet.distinct('image', query)
       case ImageKind.POST:
-        return this._post.distinct('image', query)
+        return this._pet.distinct('post.image', { 'post.image': { $in: keys } })
       case ImageKind.USER:
         return this._user.distinct('image', query)
       case ImageKind.ORGANIZATION:
