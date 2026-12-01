@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common'
 
 import { PermissionProvider } from '@/module/permission/provider'
-import { PostResponse } from '@/module/post/post.response'
-import { PostRepository } from '@/module/post/repository/post.repository'
+import { PetRepository } from '@/module/pet/repository/pet.repository'
+import { PostResponse, type PostView } from '@/module/post/post.response'
 
 import { ListPostUserRequest } from '../user.request'
 
@@ -10,7 +10,7 @@ import { ListPostUserRequest } from '../user.request'
 export class ListPostUserProvider {
   constructor(
     private readonly permission: PermissionProvider,
-    private readonly repository: PostRepository
+    private readonly repository: PetRepository
   ) {}
 
   async run(request: ListPostUserRequest, current: string): Promise<PostResponse[]> {
@@ -20,8 +20,8 @@ export class ListPostUserProvider {
 
     const scope = await this.permission.scope.run(current, organization)
 
-    const list = await this.repository.list(skip, amount, scope)
+    const list = await this.repository.list(skip, amount, Object.assign({ post: { $exists: true } }, scope))
 
-    return list.map((e) => new PostResponse(e))
+    return list.map((e) => new PostResponse(e as PostView))
   }
 }
