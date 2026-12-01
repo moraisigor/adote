@@ -20,7 +20,7 @@ export class ListAdopterProvider {
 
     const scope = await this.permission.scope.run(current, organization)
 
-    const list = await this.repository.list(skip, amount, scope)
+    const list = await this.repository.list(skip, amount, scope, {}, { sort: { create: -1, _id: -1 } })
 
     return list.map((e) => new AdopterResponse(e))
   }
