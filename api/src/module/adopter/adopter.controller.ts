@@ -6,8 +6,8 @@ import type { Session } from '@/type/token'
 import { Current } from '@/decorator/current.decorator'
 import { Public } from '@/decorator/public.decorator'
 
-import { CreateAdopterRequest, ListAdopterRequest } from './adopter.request'
-import type { AdopterResponse } from './adopter.response'
+import { AmountAdopterRequest, CreateAdopterRequest, ListAdopterRequest } from './adopter.request'
+import type { AdopterResponse, AmountAdopterResponse } from './adopter.response'
 import { AdopterProvider } from './provider'
 
 @Controller('adopter')
@@ -21,6 +21,18 @@ export class AdopterController {
     } = session
 
     return this.provider.list.run(request, id)
+  }
+
+  @Get('amount')
+  amount(
+    @Query() request: AmountAdopterRequest,
+    @Current() session: Session
+  ): Promise<AmountAdopterResponse> {
+    const {
+      user: { id }
+    } = session
+
+    return this.provider.count.run(request, id)
   }
 
   @Post()

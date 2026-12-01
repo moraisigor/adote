@@ -33,6 +33,10 @@ export class AdopterRepository {
     return Boolean(result)
   }
 
+  count(query: QueryFilter<Adopter>): Promise<number> {
+    return this.model.countDocuments(query).exec()
+  }
+
   distinct<K extends keyof mongo.WithId<Adopter>>(
     property: K,
     query?: QueryFilter<Adopter>,

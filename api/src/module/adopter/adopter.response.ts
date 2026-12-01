@@ -12,6 +12,7 @@ class PetAdopterResponse {
 
 export class AdopterResponse {
   readonly id: string
+  readonly create: Date
   readonly name: string
   readonly phone: string
   readonly pet: PetAdopterResponse
@@ -20,8 +21,17 @@ export class AdopterResponse {
     const { pet } = adopter
 
     this.id = adopter.id
+    this.create = adopter.create
     this.name = adopter.name
     this.phone = adopter.phone
     this.pet = new PetAdopterResponse(pet)
+  }
+}
+
+export class AmountAdopterResponse {
+  readonly amount: number
+
+  constructor(amount: number) {
+    this.amount = amount
   }
 }

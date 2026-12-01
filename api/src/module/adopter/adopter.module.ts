@@ -7,6 +7,7 @@ import { PetModule } from '@/module/pet/pet.module'
 import { AdopterController } from './adopter.controller'
 import { RemoveAdopterListener } from './listener/remove.adopter.listener'
 import { AdopterProvider } from './provider'
+import { AmountAdopterProvider } from './provider/amount.adopter.provider'
 import { CreateAdopterProvider } from './provider/create.adopter.provider'
 import { ListAdopterProvider } from './provider/list.adopter.provider'
 import { AdopterRepository } from './repository/adopter.repository'
@@ -23,6 +24,7 @@ import { Adopter, AdopterSchema } from './repository/adopter.schema'
   providers: [
     AdopterProvider,
     AdopterRepository,
+    AmountAdopterProvider,
     CreateAdopterProvider,
     ListAdopterProvider,
     RemoveAdopterListener

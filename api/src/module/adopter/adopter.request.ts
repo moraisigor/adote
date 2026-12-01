@@ -11,6 +11,12 @@ export class ListAdopterRequest extends PageRequest {
   readonly organization?: string
 }
 
+export class AmountAdopterRequest {
+  @IsMongoId({ message: 'the organization is not valid' })
+  @IsOptional()
+  readonly organization?: string
+}
+
 export class CreateAdopterRequest {
   @IsString()
   @Length(2, 40)
