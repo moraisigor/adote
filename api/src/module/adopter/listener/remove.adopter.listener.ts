@@ -12,8 +12,8 @@ export class RemoveAdopterListener {
   constructor(private readonly repository: AdopterRepository) {}
 
   @OnEvent(PetEvent.REMOVE, { suppressErrors: false })
-  async pet(pet: string) {
-    await this.repository.remove({ pet })
+  async pet(list: string[]) {
+    await this.repository.remove({ pet: { $in: list } })
   }
 
   @OnEvent(UserEvent.REMOVE, { suppressErrors: false })

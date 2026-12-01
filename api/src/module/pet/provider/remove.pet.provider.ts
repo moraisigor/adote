@@ -20,7 +20,7 @@ export class RemovePetProvider {
 
     await this.permission.resource.run(current, find)
 
-    await this.event.emitAsync(PetEvent.REMOVE, id)
+    await this.event.emitAsync(PetEvent.REMOVE, [id])
 
     await this.repository.remove({ _id: id })
 
