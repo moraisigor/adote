@@ -1,7 +1,11 @@
 import { ContactResponse } from '@/module/contact/contact.response'
 import { LocationResponse } from '@/module/location/location.response'
+import { OrganizationResponse } from '@/module/organization/organization.response'
+import type { OrganizationView } from '@/module/organization/repository/organization.schema'
+import { OrganizationRole } from '@/module/organization/type/organization.role'
 
 import { url } from '@/helper/image'
+import { id } from '@/helper/repository'
 
 import type { UserView } from './repository/user.schema'
 
@@ -31,11 +35,25 @@ export class UserResponse {
 
 export class CurrentUserResponse extends UserResponse {
   readonly phone: string
+  readonly fav: string[]
 
   constructor(user: UserView) {
     super(user)
 
     this.phone = user.phone
+    this.fav = user.fav.map((e) => String(e))
+  }
+}
+
+export class OrganizationUserResponse extends OrganizationResponse {
+  readonly role: OrganizationRole
+
+  constructor(organization: OrganizationView, current: string) {
+    super(organization)
+
+    const member = organization.member.find((e) => id(e.user) === current)
+
+    this.role = member?.role ?? OrganizationRole.MEMBER
   }
 }
 

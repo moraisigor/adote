@@ -2,16 +2,16 @@ import { Injectable } from '@nestjs/common'
 
 import { Types } from 'mongoose'
 
-import { OrganizationResponse } from '@/module/organization/organization.response'
 import { OrganizationRepository } from '@/module/organization/repository/organization.repository'
 
 import { ListOrganizationUserRequest } from '../user.request'
+import { OrganizationUserResponse } from '../user.response'
 
 @Injectable()
 export class ListOrganizationUserProvider {
   constructor(private readonly repository: OrganizationRepository) {}
 
-  async run(request: ListOrganizationUserRequest, current: string): Promise<OrganizationResponse[]> {
+  async run(request: ListOrganizationUserRequest, current: string): Promise<OrganizationUserResponse[]> {
     const { page, amount } = request
 
     const skip = (page - 1) * amount
@@ -20,6 +20,6 @@ export class ListOrganizationUserProvider {
       'member.user': new Types.ObjectId(current)
     })
 
-    return list.map((e) => new OrganizationResponse(e))
+    return list.map((e) => new OrganizationUserResponse(e, current))
   }
 }

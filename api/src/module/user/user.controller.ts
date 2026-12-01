@@ -6,7 +6,6 @@ import { Current } from '@/decorator/current.decorator'
 import { Permission } from '@/decorator/permission.decorator'
 import { Public } from '@/decorator/public.decorator'
 
-import type { OrganizationResponse } from '@/module/organization/organization.response'
 import type { PostResponse } from '@/module/post/post.response'
 
 import { UserProvider } from './provider'
@@ -19,7 +18,12 @@ import {
   SaveImageUserRequest,
   SaveUserRequest
 } from './user.request'
-import { CurrentUserResponse, RemoveUserResponse, UserResponse } from './user.response'
+import {
+  CurrentUserResponse,
+  OrganizationUserResponse,
+  RemoveUserResponse,
+  UserResponse
+} from './user.response'
 
 @Controller()
 export class UserController {
@@ -53,7 +57,7 @@ export class UserController {
   organization(
     @Query() request: ListOrganizationUserRequest,
     @Current() session: Session
-  ): Promise<OrganizationResponse[]> {
+  ): Promise<OrganizationUserResponse[]> {
     const {
       user: { id }
     } = session
