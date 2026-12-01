@@ -10,6 +10,7 @@ export type AdopterDocument = HydratedDocument<Adopter>
 export type AdopterView = MergeType<
   AdopterDocument,
   {
+    create: Date
     pet: Pick<PetDocument, 'id' | 'name'>
   }
 >
@@ -42,6 +43,10 @@ AdopterSchema.index({ pet: 1, phone: 1 }, { unique: true })
 
 AdopterSchema.index({ user: 1, _id: 1 })
 
+AdopterSchema.index({ user: 1, create: -1, _id: -1 })
+
 AdopterSchema.index({ organization: 1, _id: 1 })
+
+AdopterSchema.index({ organization: 1, create: -1, _id: -1 })
 
 AdopterSchema.plugin(lean)
