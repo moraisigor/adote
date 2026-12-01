@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common'
+import { Body, Controller, Delete, Get, Param, Put, Query } from '@nestjs/common'
 
 import type { Session } from '@/type/token'
 
@@ -6,16 +6,13 @@ import { Current } from '@/decorator/current.decorator'
 import { Public } from '@/decorator/public.decorator'
 
 import {
-  CreatePostRequest,
   GetPostParam,
   ListPostRequest,
-  PublishPostParam,
-  PublishPostRequest,
   RemovePostParam,
   SavePostParam,
   SavePostRequest
 } from './post.request'
-import type { PostResponse, PublishPostResponse, RemovePostResponse } from './post.response'
+import type { PostResponse, RemovePostResponse } from './post.response'
 import { PostProvider } from './provider'
 
 @Controller('post')
@@ -36,15 +33,6 @@ export class PostController {
     return this.provider.get.run(id)
   }
 
-  @Post()
-  create(@Body() request: CreatePostRequest, @Current() session: Session): Promise<PostResponse> {
-    const {
-      user: { id }
-    } = session
-
-    return this.provider.create.run(request, id)
-  }
-
   @Put(':id')
   save(
     @Param() param: SavePostParam,
@@ -57,21 +45,6 @@ export class PostController {
     } = session
 
     return this.provider.save.run(id, request, user)
-  }
-
-  @Put(':id/publish')
-  publish(
-    @Param() param: PublishPostParam,
-    @Body() request: PublishPostRequest,
-    @Current() session: Session
-  ): Promise<PublishPostResponse> {
-    const { id } = param
-    const { publish } = request
-    const {
-      user: { id: user }
-    } = session
-
-    return this.provider.publish.run(id, publish, user)
   }
 
   @Delete(':id')
