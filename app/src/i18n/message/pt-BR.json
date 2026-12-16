@@ -1,0 +1,632 @@
+{
+  "locale": {
+    "label": "Idioma",
+    "pt-BR": "Português",
+    "en": "English",
+    "description": "O idioma das telas do Adote neste navegador."
+  },
+  "pet": {
+    "kind": {
+      "cat": "Gato",
+      "dog": "Cachorro"
+    },
+    "size": {
+      "small": "Pequeno",
+      "medium": "Médio",
+      "large": "Grande"
+    },
+    "gender": {
+      "male": "Macho",
+      "female": "Fêmea"
+    },
+    "age": {
+      "year": "{count, plural, one {# ano} other {# anos}}",
+      "month": "{count, plural, one {# mês} other {# meses}}",
+      "both": "{year} e {month}",
+      "newborn": "Menos de 1 mês",
+      "about": "Cerca de {age}"
+    }
+  },
+  "SitePage": {
+    "title": "Pets para adoção",
+    "error": {
+      "load": "Não foi possível carregar os pets.",
+      "loadMore": "Não foi possível carregar mais pets."
+    },
+    "retry": "Tentar de novo",
+    "empty": {
+      "filter": "Nenhum pet com esses filtros ainda.",
+      "city": "Nenhum pet nessas cidades ainda.",
+      "all": "Nenhum pet publicado ainda."
+    },
+    "clearFilter": "Limpar filtros",
+    "allCity": "Ver todas as cidades",
+    "loadingMore": "Carregando mais pets",
+    "end": "Você viu todos os pets"
+  },
+  "PostPage": {
+    "back": "Pets para adoção",
+    "title": "{name} para adoção · Adote",
+    "gone": {
+      "head": "Este pet não está mais disponível",
+      "text": "Ele pode ter sido adotado, ou quem publicou tirou o anúncio do ar.",
+      "other": "Ver outros pets"
+    },
+    "error": {
+      "head": "Não foi possível abrir este pet",
+      "text": "Confira sua conexão e tente de novo.",
+      "loading": "Carregando…",
+      "retry": "Tentar de novo"
+    },
+    "fact": {
+      "gender": "Sexo",
+      "age": "Idade",
+      "size": "Porte",
+      "breed": "Raça"
+    },
+    "sent": "Pedido enviado",
+    "adopt": "Quero adotar",
+    "location": "{kind} em {city}, {state}",
+    "poster": {
+      "organization": "Organização",
+      "user": "Perfil pessoal",
+      "fallback": "Quem publicou {gender, select, female {a} other {o}} {name}"
+    },
+    "call": "{poster} vai ligar ou mandar mensagem para o número <strong>{phone}</strong>."
+  },
+  "ContactPage": {
+    "head": "Fale com a Adote",
+    "description": "Dúvidas, sugestões, parcerias ou um problema no site. A resposta chega no seu <nowrap>e-mail</nowrap>.",
+    "name": {
+      "label": "Nome",
+      "error": "O nome precisa ter de {min} a {max} letras."
+    },
+    "mail": {
+      "label": "E-mail",
+      "error": "Digite um e-mail válido, para podermos responder."
+    },
+    "subject": {
+      "label": "Assunto",
+      "placeholder": "Escolha um assunto",
+      "error": "Escolha um assunto.",
+      "option": {
+        "adoption": "Adoção",
+        "organization": "Abrigos e ONGs",
+        "problem": "Problema no site",
+        "other": "Outro"
+      }
+    },
+    "text": {
+      "label": "Mensagem",
+      "error": "Escreva pelo menos {min} letras."
+    },
+    "send": "Enviar mensagem",
+    "sending": "Enviando…",
+    "error": {
+      "limit": "Você enviou muitas mensagens. Tente de novo daqui a uma hora.",
+      "fail": "Não foi possível enviar. Tente de novo."
+    },
+    "sent": {
+      "head": "Mensagem enviada",
+      "text": "Obrigado por escrever. A resposta vai para <strong>{mail}</strong>.",
+      "again": "Enviar outra mensagem"
+    }
+  },
+  "SiteLayout": {
+    "contact": "Contato"
+  },
+  "Footer": {
+    "navigation": "Rodapé"
+  },
+  "AdoptDialog": {
+    "poster": "Quem publicou {gender, select, female {a} other {o}} {name}",
+    "head": "Quer adotar {gender, select, female {a} other {o}} {name}?",
+    "description": "Deixe seu nome e celular. {poster} recebe o pedido e entra em contato com você. Não precisa criar conta.",
+    "name": {
+      "label": "Seu nome",
+      "error": "Digite seu nome, com pelo menos {min} letras."
+    },
+    "phone": {
+      "label": "Celular",
+      "error": "Digite o DDD e o celular, 11 dígitos."
+    },
+    "error": {
+      "limit": "Você enviou muitos pedidos. Tente de novo daqui a uma hora.",
+      "gone": "Este pet não está mais disponível para adoção.",
+      "fail": "Não foi possível enviar o pedido. Tente de novo."
+    },
+    "cancel": "Cancelar",
+    "send": "Enviar pedido",
+    "sending": "Enviando…",
+    "sent": {
+      "head": "Pedido enviado",
+      "description": "{poster} recebeu seu pedido e vai ligar ou mandar mensagem para o número <strong>{phone}</strong>.",
+      "close": "Fechar"
+    }
+  },
+  "SignPage": {
+    "home": "Adote, página inicial",
+    "title": "Entrar",
+    "description": "Vamos mandar um código pelo WhatsApp. No primeiro acesso, a conta é criada com esse número.",
+    "phone": "Celular",
+    "sending": "Enviando…",
+    "send": "Enviar código",
+    "error": {
+      "required": "Digite o DDD e o celular, 11 dígitos.",
+      "tooMany": "Muitos códigos pedidos para esse número. Tente de novo mais tarde.",
+      "invalid": "Confira o número: DDD e celular, 11 dígitos.",
+      "whatsApp": "Não foi possível mandar o código pelo WhatsApp. Confira se o número tem WhatsApp e tente de novo.",
+      "default": "Não foi possível enviar o código. Tente de novo."
+    }
+  },
+  "VerifyPage": {
+    "home": "Adote, página inicial",
+    "title": "Digite o código",
+    "description": "Enviamos um código de {length} dígitos pelo WhatsApp para <strong>{phone}</strong>.",
+    "code": "Código",
+    "signingIn": "Entrando…",
+    "signIn": "Entrar",
+    "resendIn": "Reenviar em {wait}s",
+    "resending": "Reenviando…",
+    "resend": "Reenviar código",
+    "change": "Trocar número",
+    "error": {
+      "tooMany": "Muitas tentativas. Espere um pouco e tente de novo.",
+      "invalid": "Código incorreto ou expirado. Confira a mensagem no WhatsApp ou peça um novo.",
+      "default": "Não foi possível entrar. Tente de novo.",
+      "resendTooMany": "Muitos códigos pedidos para esse número. Tente de novo mais tarde.",
+      "resendWhatsApp": "Não foi possível mandar o código pelo WhatsApp. Tente de novo.",
+      "resend": "Não foi possível reenviar o código. Tente de novo."
+    }
+  },
+  "WelcomePage": {
+    "title": "Como podemos te chamar?",
+    "description": "Seu nome aparece nos seus posts, para quem quer adotar.",
+    "name": "Nome",
+    "saving": "Salvando…",
+    "continue": "Continuar",
+    "error": {
+      "length": "O nome precisa ter de {min} a {max} letras.",
+      "save": "Não foi possível salvar o nome. Tente de novo."
+    }
+  },
+  "Header": {
+    "navigation": "Navegação principal",
+    "closeMenu": "Fechar menu",
+    "account": "Sua conta",
+    "dashboard": "Painel",
+    "saved": "Salvos",
+    "profile": "Conta",
+    "signOut": "Sair",
+    "menu": "Menu",
+    "signIn": "Entrar",
+    "post": "Anunciar um pet",
+    "contact": "Contato"
+  },
+  "PrivacyNotice": {
+    "accept": "Aceitar",
+    "reject": "Recusar"
+  },
+  "PostFilter": {
+    "filter": "Filtros",
+    "active": "{count, plural, one {ativo} other {ativos}}",
+    "activeFilter": "Filtros ativos",
+    "remove": "Remover {label}",
+    "kind": {
+      "label": "Espécie",
+      "cat": "Gatos",
+      "dog": "Cachorros"
+    },
+    "gender": {
+      "label": "Sexo",
+      "male": "Machos",
+      "female": "Fêmeas"
+    },
+    "clear": "Limpar",
+    "apply": "Ver pets"
+  },
+  "CitySelect": {
+    "title": "Filtrar por cidade",
+    "limit": "Você pode escolher até {max} cidades",
+    "searching": "Buscando cidades…",
+    "empty": "Nenhuma cidade encontrada",
+    "remove": "Remover {city}",
+    "placeholder": {
+      "search": "Buscar cidade",
+      "change": "Trocar",
+      "add": "Adicionar cidade"
+    }
+  },
+  "NavBarMenu": {
+    "account": "Conta",
+    "signOut": "Sair"
+  },
+  "SideBarMenu": {
+    "personal": "Pessoal",
+    "organizationData": "Dados da organização",
+    "organizationCreate": "Nova organização…",
+    "home": "Início",
+    "pet": "Pets",
+    "adopter": "Pedidos de adoção",
+    "adopterCount": "{count, plural, one {pedido} other {pedidos}}",
+    "fav": "Salvos",
+    "organization": "Organização",
+    "account": "Conta",
+    "signOut": "Sair"
+  },
+  "HomePage": {
+    "title": "Início",
+    "petCreate": "Novo pet",
+    "postCreate": "Novo post",
+    "adopter": {
+      "title": "Pedidos de adoção",
+      "all": "Ver todos",
+      "error": "Não foi possível carregar os pedidos.",
+      "loading": "Carregando pedidos…",
+      "empty": "Nenhum pedido recebido ainda.",
+      "name": "Nome",
+      "phone": "Telefone",
+      "pet": "Pet"
+    },
+    "post": {
+      "title": "Meus posts",
+      "error": "Não foi possível carregar os posts.",
+      "loading": "Carregando posts…",
+      "empty": "Nenhum post criado ainda."
+    }
+  },
+  "FavPage": {
+    "title": "Salvos",
+    "error": "Não foi possível carregar os pets salvos.",
+    "retry": "Tentar de novo",
+    "empty": "Você ainda não salvou nenhum pet. Toque em Salvar na página de um pet para guardá-lo aqui.",
+    "browse": "Ver pets para adoção",
+    "more": "Carregar mais"
+  },
+  "AdopterPage": {
+    "title": "Pedidos de adoção",
+    "count": "{count, plural, one {# pedido} other {# pedidos}}",
+    "error": "Não foi possível carregar os pedidos.",
+    "retry": "Tentar de novo",
+    "empty": "Nenhum pedido recebido ainda. Quando alguém pedir para adotar um pet publicado, o nome e o celular aparecem aqui.",
+    "want": "quer adotar <link>{name}</link>",
+    "more": "Carregar mais"
+  },
+  "OrganizationDialog": {
+    "title": "Nova organização",
+    "description": "Para abrigos, ONGs e grupos de resgate que publicam pets em equipe. Você entra como gestor.",
+    "name": "Nome",
+    "nameDescription": "Aparece nos posts, para quem quer adotar.",
+    "nameInvalid": "O nome precisa ter de {min} a {max} letras.",
+    "conflict": "Já existe uma organização com esse nome. Tente outro.",
+    "error": "Não foi possível criar a organização. Tente de novo.",
+    "cancel": "Cancelar",
+    "creating": "Criando…",
+    "create": "Criar organização"
+  },
+  "OrganizationRemove": {
+    "title": "Excluir organização",
+    "description": "Apaga a organização e tudo o que ela publicou. Não dá para desfazer.",
+    "remove": "Excluir organização",
+    "alertTitle": "Excluir {name}?",
+    "alertDescription": "Os pets, posts e pedidos de adoção da organização serão apagados, e todos os membros saem dela. Não dá para desfazer.",
+    "error": "Não foi possível excluir a organização. Tente de novo.",
+    "cancel": "Cancelar",
+    "removing": "Excluindo…"
+  },
+  "OrganizationDetail": {
+    "member": "Você é membro. Só gestores podem editar estes dados.",
+    "city": "Cidade",
+    "mail": "E-mail",
+    "social": "Instagram ou site",
+    "empty": "Não informado"
+  },
+  "OrganizationForm": {
+    "head": "Dados da organização",
+    "description": "Só gestores podem editar. Os membros veem estes dados.",
+    "logo": {
+      "legend": "Logo",
+      "error": "O logo não foi enviado. Toque nele para tentar de novo ou escolha outro.",
+      "uploading": "Enviando logo…"
+    },
+    "name": {
+      "label": "Nome",
+      "description": "Aparece nos posts, para quem quer adotar.",
+      "error": "O nome precisa ter de {min} a {max} letras."
+    },
+    "city": {
+      "label": "Cidade",
+      "description": "Os posts novos da organização começam nessa cidade."
+    },
+    "document": {
+      "label": "CNPJ",
+      "description": "Opcional, para ONGs e abrigos com registro.",
+      "error": "Digite os 14 dígitos do CNPJ."
+    },
+    "contact": {
+      "legend": "Contato",
+      "description": "Todos são opcionais."
+    },
+    "phone": {
+      "label": "WhatsApp",
+      "error": "Digite o DDD e o celular, 11 dígitos."
+    },
+    "mail": {
+      "label": "E-mail",
+      "error": "Digite um e-mail válido."
+    },
+    "social": {
+      "label": "Instagram ou site",
+      "placeholder": "@abrigo ou abrigo.org.br",
+      "error": "Digite o @ do Instagram ou o endereço do site."
+    },
+    "save": "Salvar",
+    "saving": "Salvando…",
+    "saved": "Alterações salvas.",
+    "error": {
+      "conflict": "Esse nome ou CNPJ já é de outra organização.",
+      "save": "Não foi possível salvar. Tente de novo.",
+      "logo": "Não foi possível salvar o logo. Tente de novo."
+    }
+  },
+  "UserForm": {
+    "head": "Sua conta",
+    "description": "Você entra com o celular {phone}.",
+    "photo": {
+      "legend": "Foto",
+      "error": "A foto não foi enviada. Toque nela para tentar de novo ou escolha outra.",
+      "uploading": "Enviando foto…"
+    },
+    "name": {
+      "label": "Nome",
+      "error": "O nome precisa ter de {min} a {max} letras."
+    },
+    "city": {
+      "label": "Cidade",
+      "description": "Seus posts novos começam nessa cidade."
+    },
+    "contact": {
+      "legend": "Contato",
+      "description": "Aparece nos seus posts, para quem quer adotar. Todos são opcionais."
+    },
+    "phone": {
+      "label": "WhatsApp",
+      "error": "Digite o DDD e o celular, 11 dígitos."
+    },
+    "mail": {
+      "label": "E-mail",
+      "error": "Digite um e-mail válido."
+    },
+    "social": {
+      "label": "Instagram ou site",
+      "placeholder": "@seuperfil ou seusite.com.br",
+      "error": "Digite o @ do Instagram ou o endereço do site."
+    },
+    "save": "Salvar",
+    "saving": "Salvando…",
+    "saved": "Alterações salvas.",
+    "error": "Não foi possível salvar. Tente de novo."
+  },
+  "UserRemove": {
+    "head": "Excluir conta",
+    "description": "Apaga sua conta e tudo o que você publicou. Não dá para desfazer.",
+    "remove": "Excluir conta",
+    "alert": {
+      "title": "Excluir sua conta?",
+      "description": "Seus pets, posts e pedidos de adoção serão apagados, e você sai das organizações. As organizações em que você é o único gestor também serão apagadas, com os pets delas. Não dá para desfazer.",
+      "error": "Não foi possível excluir a conta. Tente de novo.",
+      "cancel": "Cancelar",
+      "removing": "Excluindo…"
+    }
+  },
+  "AvatarImage": {
+    "photo": {
+      "uploading": "Enviando foto",
+      "retry": "Tentar enviar a foto de novo",
+      "change": "Trocar foto",
+      "add": "Adicionar foto"
+    },
+    "logo": {
+      "uploading": "Enviando logo",
+      "retry": "Tentar enviar o logo de novo",
+      "change": "Trocar logo",
+      "add": "Adicionar logo"
+    }
+  },
+  "CropDialog": {
+    "head": "Ajustar foto",
+    "zoom": "Zoom",
+    "description": "Arraste para enquadrar. Use dois dedos ou a barra para aproximar.",
+    "error": "Não foi possível usar essa foto. Tente outra.",
+    "cancel": "Cancelar",
+    "preparing": "Preparando…",
+    "confirm": "Usar foto"
+  },
+  "PetPage": {
+    "title": "Pets",
+    "create": "Novo pet",
+    "loadError": "Não foi possível carregar os pets.",
+    "retry": "Tentar de novo",
+    "empty": "Nenhum pet cadastrado ainda. Cadastre um pet e depois publique com fotos e a cidade.",
+    "loadMore": "Carregar mais"
+  },
+  "PetCreatePage": {
+    "title": "Novo pet",
+    "description": "Mais fotos e a cidade vêm depois, no post.",
+    "photo": {
+      "label": "Foto",
+      "required": "Adicione uma foto do pet.",
+      "failed": "A foto não foi enviada. Toque nela para tentar de novo ou remova."
+    },
+    "kind": {
+      "label": "Espécie",
+      "required": "Escolha gato ou cachorro."
+    },
+    "name": {
+      "label": "Nome",
+      "length": "O nome precisa ter de {min} a {max} letras."
+    },
+    "breed": {
+      "label": "Raça",
+      "hintKind": "Escolha a espécie primeiro",
+      "hintLoading": "Carregando raças…",
+      "hint": "Buscar raça",
+      "loadError": "Não foi possível carregar as raças.",
+      "retry": "Tentar de novo",
+      "required": "Escolha a raça."
+    },
+    "size": {
+      "label": "Porte",
+      "required": "Escolha o porte."
+    },
+    "gender": {
+      "label": "Sexo",
+      "required": "Escolha o sexo."
+    },
+    "birth": {
+      "label": "Idade",
+      "mode": {
+        "date": "Sei a data",
+        "estimate": "Idade aproximada"
+      },
+      "day": "Dia",
+      "month": "Mês",
+      "year": "Ano",
+      "years": "Anos",
+      "months": "Meses",
+      "hint": {
+        "date": "Sem o dia, a idade é contada pelo mês.",
+        "estimate": "Uma estimativa basta, como a do veterinário."
+      },
+      "required": "Diga se sabe a data de nascimento ou a idade aproximada.",
+      "date": "Escolha o mês e o ano em que nasceu.",
+      "future": "A data de nascimento não pode ser no futuro.",
+      "estimate": "Escolha quantos anos o pet tem, mesmo que seja 0."
+    },
+    "submit": {
+      "idle": "Cadastrar pet",
+      "busy": "Cadastrando…",
+      "uploading": "Enviando foto…",
+      "error": "Não foi possível cadastrar o pet. Tente de novo."
+    }
+  },
+  "PetDetailPage": {
+    "notFound": "Pet não encontrado.",
+    "list": "Ver pets",
+    "loadError": "Não foi possível carregar este pet.",
+    "retry": "Tentar de novo",
+    "created": {
+      "title": "{name} foi cadastrado.",
+      "text": "Quer publicar agora? Adotantes só encontram {name} depois que o post tiver fotos e a cidade.",
+      "add": "Adicionar fotos e publicar",
+      "dismiss": "Agora não"
+    },
+    "coverAlt": "{name}, foto de capa",
+    "kind": "Espécie",
+    "breed": "Raça",
+    "size": "Porte",
+    "gender": "Sexo",
+    "age": "Idade",
+    "post": {
+      "title": "Post",
+      "empty": "Sem fotos ainda. Adicione fotos e a cidade para publicar {name}.",
+      "add": "Adicionar fotos e publicar",
+      "photoAlt": "{name}, foto {number}",
+      "edit": "Editar fotos e cidade"
+    }
+  },
+  "PetPostPage": {
+    "missing": "Escolha qual pet você quer publicar.",
+    "list": "Ver pets",
+    "loadError": "Não foi possível carregar o pet.",
+    "retry": "Tentar de novo"
+  },
+  "PetSave": {
+    "save": "Salvar",
+    "saved": "Salvo",
+    "error": "Não foi possível salvar.",
+    "errorFull": "Você já salvou 100 pets."
+  },
+  "PetPublish": {
+    "status": {
+      "public": "Publicado",
+      "adopt": "Adotado",
+      "draft": "Rascunho",
+      "empty": "Sem fotos"
+    },
+    "publish": {
+      "idle": "Publicar",
+      "busy": "Publicando…",
+      "error": "Não foi possível publicar. Tente de novo."
+    },
+    "unpublish": {
+      "idle": "Despublicar",
+      "busy": "Despublicando…",
+      "error": "Não foi possível despublicar. Tente de novo."
+    }
+  },
+  "PetGallery": {
+    "label": "Fotos de {name}",
+    "roleDescription": "carrossel",
+    "hint": "Deslize para ver as fotos",
+    "slide": {
+      "roleDescription": "foto",
+      "label": "{index} de {total}"
+    },
+    "alt": "{name}, foto {index} de {total}",
+    "previous": "Foto anterior",
+    "next": "Próxima foto",
+    "view": "Ver foto {index}"
+  },
+  "PostForm": {
+    "title": {
+      "edit": "Post de {name}",
+      "create": "Publicar {name}"
+    },
+    "description": "A capa é a foto do pet. Adicione até 4 fotos e arraste para mudar a ordem.",
+    "photo": {
+      "label": "Fotos",
+      "error": "Uma foto não foi enviada. Toque nela para tentar de novo ou remova."
+    },
+    "city": {
+      "label": "Cidade",
+      "error": "Escolha a cidade onde o pet está."
+    },
+    "saving": "Salvando…",
+    "uploading": "Enviando fotos…",
+    "save": "Salvar",
+    "publish": "Publicar",
+    "draft": "Salvar rascunho",
+    "error": {
+      "state": "O post foi salvo, mas não foi publicado. Tente de novo.",
+      "save": "Não foi possível salvar o post. Tente de novo."
+    }
+  },
+  "PostImage": {
+    "uploading": "Enviando {label}",
+    "retry": "Tentar de novo",
+    "tile": {
+      "default": "Foto {index}. Arraste para mudar a ordem.",
+      "cover": "Foto {index}, capa. Arraste para mudar a ordem.",
+      "name": "foto {index}",
+      "remove": "Remover foto {index}"
+    },
+    "cover": {
+      "badge": "Capa",
+      "alt": "Foto do pet, capa",
+      "name": "a capa",
+      "replace": "Trocar foto de capa"
+    },
+    "drag": {
+      "start": "Foto {position} selecionada.",
+      "over": "Sobre a posição {position}.",
+      "end": "Foto movida para a posição {position}.",
+      "cancel": "Ordem mantida.",
+      "instructions": "Para mudar a ordem, aperte espaço, use as setas e aperte espaço de novo. Esc cancela."
+    },
+    "add": {
+      "cover": "Adicionar foto de capa",
+      "photo": "Adicionar foto"
+    }
+  }
+}

@@ -1,0 +1,632 @@
+{
+  "locale": {
+    "label": "Language",
+    "pt-BR": "Português",
+    "en": "English",
+    "description": "The language of Adote screens in this browser."
+  },
+  "pet": {
+    "kind": {
+      "cat": "Cat",
+      "dog": "Dog"
+    },
+    "size": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "age": {
+      "year": "{count, plural, one {# year} other {# years}}",
+      "month": "{count, plural, one {# month} other {# months}}",
+      "both": "{year} and {month}",
+      "newborn": "Under 1 month",
+      "about": "About {age}"
+    }
+  },
+  "SitePage": {
+    "title": "Pets for adoption",
+    "error": {
+      "load": "Couldn't load the pets.",
+      "loadMore": "Couldn't load more pets."
+    },
+    "retry": "Try again",
+    "empty": {
+      "filter": "No pets match these filters yet.",
+      "city": "No pets in these cities yet.",
+      "all": "No pets posted yet."
+    },
+    "clearFilter": "Clear filters",
+    "allCity": "See all cities",
+    "loadingMore": "Loading more pets",
+    "end": "You've seen all the pets"
+  },
+  "PostPage": {
+    "back": "Pets for adoption",
+    "title": "{name} for adoption · Adote",
+    "gone": {
+      "head": "This pet is no longer available",
+      "text": "They may have been adopted, or the poster took the listing down.",
+      "other": "See other pets"
+    },
+    "error": {
+      "head": "Couldn't open this pet",
+      "text": "Check your connection and try again.",
+      "loading": "Loading…",
+      "retry": "Try again"
+    },
+    "fact": {
+      "gender": "Sex",
+      "age": "Age",
+      "size": "Size",
+      "breed": "Breed"
+    },
+    "sent": "Request sent",
+    "adopt": "I want to adopt",
+    "location": "{kind} in {city}, {state}",
+    "poster": {
+      "organization": "Organization",
+      "user": "Personal profile",
+      "fallback": "Whoever posted {name}"
+    },
+    "call": "{poster} will call or text you at <strong>{phone}</strong>."
+  },
+  "ContactPage": {
+    "head": "Contact Adote",
+    "description": "Questions, suggestions, partnerships or a problem with the site. The reply goes to your <nowrap>email</nowrap>.",
+    "name": {
+      "label": "Name",
+      "error": "Your name must be {min} to {max} letters long."
+    },
+    "mail": {
+      "label": "Email",
+      "error": "Enter a valid email so we can reply."
+    },
+    "subject": {
+      "label": "Subject",
+      "placeholder": "Choose a subject",
+      "error": "Choose a subject.",
+      "option": {
+        "adoption": "Adoption",
+        "organization": "Shelters and NGOs",
+        "problem": "Problem with the site",
+        "other": "Other"
+      }
+    },
+    "text": {
+      "label": "Message",
+      "error": "Write at least {min} letters."
+    },
+    "send": "Send message",
+    "sending": "Sending…",
+    "error": {
+      "limit": "You've sent too many messages. Try again in an hour.",
+      "fail": "Couldn't send. Try again."
+    },
+    "sent": {
+      "head": "Message sent",
+      "text": "Thanks for writing. The reply will go to <strong>{mail}</strong>.",
+      "again": "Send another message"
+    }
+  },
+  "SiteLayout": {
+    "contact": "Contact"
+  },
+  "Footer": {
+    "navigation": "Footer"
+  },
+  "AdoptDialog": {
+    "poster": "Whoever posted {name}",
+    "head": "Want to adopt {name}?",
+    "description": "Leave your name and mobile number. {poster} gets the request and will contact you. No account needed.",
+    "name": {
+      "label": "Your name",
+      "error": "Enter your name, at least {min} letters."
+    },
+    "phone": {
+      "label": "Mobile",
+      "error": "Enter the area code and mobile number, 11 digits."
+    },
+    "error": {
+      "limit": "You've sent too many requests. Try again in an hour.",
+      "gone": "This pet is no longer available for adoption.",
+      "fail": "Couldn't send the request. Try again."
+    },
+    "cancel": "Cancel",
+    "send": "Send request",
+    "sending": "Sending…",
+    "sent": {
+      "head": "Request sent",
+      "description": "{poster} got your request and will call or text you at <strong>{phone}</strong>.",
+      "close": "Close"
+    }
+  },
+  "SignPage": {
+    "home": "Adote, home page",
+    "title": "Sign in",
+    "description": "We'll send you a code on WhatsApp. On your first sign in, your account is created with this number.",
+    "phone": "Mobile number",
+    "sending": "Sending…",
+    "send": "Send code",
+    "error": {
+      "required": "Enter the area code and mobile number, 11 digits.",
+      "tooMany": "Too many codes requested for this number. Try again later.",
+      "invalid": "Check the number: area code and mobile, 11 digits.",
+      "whatsApp": "We couldn't send the code on WhatsApp. Make sure the number has WhatsApp and try again.",
+      "default": "We couldn't send the code. Try again."
+    }
+  },
+  "VerifyPage": {
+    "home": "Adote, home page",
+    "title": "Enter the code",
+    "description": "We sent a {length}-digit code on WhatsApp to <strong>{phone}</strong>.",
+    "code": "Code",
+    "signingIn": "Signing in…",
+    "signIn": "Sign in",
+    "resendIn": "Resend in {wait}s",
+    "resending": "Resending…",
+    "resend": "Resend code",
+    "change": "Change number",
+    "error": {
+      "tooMany": "Too many attempts. Wait a moment and try again.",
+      "invalid": "Wrong or expired code. Check the WhatsApp message or request a new one.",
+      "default": "We couldn't sign you in. Try again.",
+      "resendTooMany": "Too many codes requested for this number. Try again later.",
+      "resendWhatsApp": "We couldn't send the code on WhatsApp. Try again.",
+      "resend": "We couldn't resend the code. Try again."
+    }
+  },
+  "WelcomePage": {
+    "title": "What should we call you?",
+    "description": "Your name appears on your posts, for people looking to adopt.",
+    "name": "Name",
+    "saving": "Saving…",
+    "continue": "Continue",
+    "error": {
+      "length": "Your name must be {min} to {max} letters long.",
+      "save": "We couldn't save your name. Try again."
+    }
+  },
+  "Header": {
+    "navigation": "Main navigation",
+    "closeMenu": "Close menu",
+    "account": "Your account",
+    "dashboard": "Dashboard",
+    "saved": "Saved",
+    "profile": "Account",
+    "signOut": "Sign out",
+    "menu": "Menu",
+    "signIn": "Sign in",
+    "post": "List a pet",
+    "contact": "Contact"
+  },
+  "PrivacyNotice": {
+    "accept": "Accept",
+    "reject": "Decline"
+  },
+  "PostFilter": {
+    "filter": "Filters",
+    "active": "active",
+    "activeFilter": "Active filters",
+    "remove": "Remove {label}",
+    "kind": {
+      "label": "Species",
+      "cat": "Cats",
+      "dog": "Dogs"
+    },
+    "gender": {
+      "label": "Sex",
+      "male": "Males",
+      "female": "Females"
+    },
+    "clear": "Clear",
+    "apply": "Show pets"
+  },
+  "CitySelect": {
+    "title": "Filter by city",
+    "limit": "You can choose up to {max} cities",
+    "searching": "Searching cities…",
+    "empty": "No cities found",
+    "remove": "Remove {city}",
+    "placeholder": {
+      "search": "Search city",
+      "change": "Change",
+      "add": "Add city"
+    }
+  },
+  "NavBarMenu": {
+    "account": "Account",
+    "signOut": "Sign out"
+  },
+  "SideBarMenu": {
+    "personal": "Personal",
+    "organizationData": "Organization details",
+    "organizationCreate": "New organization…",
+    "home": "Home",
+    "pet": "Pets",
+    "adopter": "Adoption requests",
+    "adopterCount": "{count, plural, one {request} other {requests}}",
+    "fav": "Saved",
+    "organization": "Organization",
+    "account": "Account",
+    "signOut": "Sign out"
+  },
+  "HomePage": {
+    "title": "Home",
+    "petCreate": "New pet",
+    "postCreate": "New post",
+    "adopter": {
+      "title": "Adoption requests",
+      "all": "View all",
+      "error": "Couldn't load the requests.",
+      "loading": "Loading requests…",
+      "empty": "No requests received yet.",
+      "name": "Name",
+      "phone": "Phone",
+      "pet": "Pet"
+    },
+    "post": {
+      "title": "My posts",
+      "error": "Couldn't load the posts.",
+      "loading": "Loading posts…",
+      "empty": "No posts created yet."
+    }
+  },
+  "FavPage": {
+    "title": "Saved",
+    "error": "Couldn't load your saved pets.",
+    "retry": "Try again",
+    "empty": "You haven't saved any pets yet. Tap Save on a pet's page to keep it here.",
+    "browse": "See pets for adoption",
+    "more": "Load more"
+  },
+  "AdopterPage": {
+    "title": "Adoption requests",
+    "count": "{count, plural, one {# request} other {# requests}}",
+    "error": "Couldn't load the requests.",
+    "retry": "Try again",
+    "empty": "No requests received yet. When someone asks to adopt a published pet, their name and phone number show up here.",
+    "want": "wants to adopt <link>{name}</link>",
+    "more": "Load more"
+  },
+  "OrganizationDialog": {
+    "title": "New organization",
+    "description": "For shelters, NGOs and rescue groups that publish pets as a team. You join as a manager.",
+    "name": "Name",
+    "nameDescription": "Shown on posts, to people who want to adopt.",
+    "nameInvalid": "The name must be {min} to {max} characters long.",
+    "conflict": "An organization with this name already exists. Try another one.",
+    "error": "Couldn't create the organization. Try again.",
+    "cancel": "Cancel",
+    "creating": "Creating…",
+    "create": "Create organization"
+  },
+  "OrganizationRemove": {
+    "title": "Delete organization",
+    "description": "Deletes the organization and everything it published. This can't be undone.",
+    "remove": "Delete organization",
+    "alertTitle": "Delete {name}?",
+    "alertDescription": "The organization's pets, posts and adoption requests will be deleted, and all members will leave it. This can't be undone.",
+    "error": "Couldn't delete the organization. Try again.",
+    "cancel": "Cancel",
+    "removing": "Deleting…"
+  },
+  "OrganizationDetail": {
+    "member": "You're a member. Only managers can edit these details.",
+    "city": "City",
+    "mail": "Email",
+    "social": "Instagram or website",
+    "empty": "Not provided"
+  },
+  "OrganizationForm": {
+    "head": "Organization details",
+    "description": "Only managers can edit. Members can see these details.",
+    "logo": {
+      "legend": "Logo",
+      "error": "The logo wasn't uploaded. Tap it to try again or choose another one.",
+      "uploading": "Uploading logo…"
+    },
+    "name": {
+      "label": "Name",
+      "description": "Shown on posts, to people who want to adopt.",
+      "error": "The name must have {min} to {max} letters."
+    },
+    "city": {
+      "label": "City",
+      "description": "The organization's new posts start in this city."
+    },
+    "document": {
+      "label": "CNPJ",
+      "description": "Optional, for registered NGOs and shelters.",
+      "error": "Enter the 14 digits of the CNPJ."
+    },
+    "contact": {
+      "legend": "Contact",
+      "description": "All are optional."
+    },
+    "phone": {
+      "label": "WhatsApp",
+      "error": "Enter the area code and mobile number, 11 digits."
+    },
+    "mail": {
+      "label": "Email",
+      "error": "Enter a valid email."
+    },
+    "social": {
+      "label": "Instagram or website",
+      "placeholder": "@shelter or shelter.org",
+      "error": "Enter the Instagram @ or the website address."
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Changes saved.",
+    "error": {
+      "conflict": "This name or CNPJ already belongs to another organization.",
+      "save": "Couldn't save. Try again.",
+      "logo": "Couldn't save the logo. Try again."
+    }
+  },
+  "UserForm": {
+    "head": "Your account",
+    "description": "You sign in with the mobile number {phone}.",
+    "photo": {
+      "legend": "Photo",
+      "error": "The photo wasn't uploaded. Tap it to try again or choose another one.",
+      "uploading": "Uploading photo…"
+    },
+    "name": {
+      "label": "Name",
+      "error": "The name must have {min} to {max} letters."
+    },
+    "city": {
+      "label": "City",
+      "description": "Your new posts start in this city."
+    },
+    "contact": {
+      "legend": "Contact",
+      "description": "Shown on your posts, to people who want to adopt. All are optional."
+    },
+    "phone": {
+      "label": "WhatsApp",
+      "error": "Enter the area code and mobile number, 11 digits."
+    },
+    "mail": {
+      "label": "Email",
+      "error": "Enter a valid email."
+    },
+    "social": {
+      "label": "Instagram or website",
+      "placeholder": "@yourprofile or yoursite.com",
+      "error": "Enter the Instagram @ or the website address."
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Changes saved.",
+    "error": "Couldn't save. Try again."
+  },
+  "UserRemove": {
+    "head": "Delete account",
+    "description": "Deletes your account and everything you've posted. This can't be undone.",
+    "remove": "Delete account",
+    "alert": {
+      "title": "Delete your account?",
+      "description": "Your pets, posts and adoption requests will be deleted, and you'll leave your organizations. Organizations where you're the only manager will also be deleted, along with their pets. This can't be undone.",
+      "error": "Couldn't delete the account. Try again.",
+      "cancel": "Cancel",
+      "removing": "Deleting…"
+    }
+  },
+  "AvatarImage": {
+    "photo": {
+      "uploading": "Uploading photo",
+      "retry": "Try uploading the photo again",
+      "change": "Change photo",
+      "add": "Add photo"
+    },
+    "logo": {
+      "uploading": "Uploading logo",
+      "retry": "Try uploading the logo again",
+      "change": "Change logo",
+      "add": "Add logo"
+    }
+  },
+  "CropDialog": {
+    "head": "Adjust photo",
+    "zoom": "Zoom",
+    "description": "Drag to frame it. Use two fingers or the slider to zoom in.",
+    "error": "Couldn't use this photo. Try another one.",
+    "cancel": "Cancel",
+    "preparing": "Preparing…",
+    "confirm": "Use photo"
+  },
+  "PetPage": {
+    "title": "Pets",
+    "create": "New pet",
+    "loadError": "Couldn't load the pets.",
+    "retry": "Try again",
+    "empty": "No pets yet. Add a pet, then publish it with photos and the city.",
+    "loadMore": "Load more"
+  },
+  "PetCreatePage": {
+    "title": "New pet",
+    "description": "More photos and the city come later, in the post.",
+    "photo": {
+      "label": "Photo",
+      "required": "Add a photo of the pet.",
+      "failed": "The photo wasn't uploaded. Tap it to try again, or remove it."
+    },
+    "kind": {
+      "label": "Species",
+      "required": "Choose cat or dog."
+    },
+    "name": {
+      "label": "Name",
+      "length": "The name must be {min} to {max} letters long."
+    },
+    "breed": {
+      "label": "Breed",
+      "hintKind": "Choose the species first",
+      "hintLoading": "Loading breeds…",
+      "hint": "Search breed",
+      "loadError": "Couldn't load the breeds.",
+      "retry": "Try again",
+      "required": "Choose the breed."
+    },
+    "size": {
+      "label": "Size",
+      "required": "Choose the size."
+    },
+    "gender": {
+      "label": "Sex",
+      "required": "Choose the sex."
+    },
+    "birth": {
+      "label": "Age",
+      "mode": {
+        "date": "I know the date",
+        "estimate": "Approximate age"
+      },
+      "day": "Day",
+      "month": "Month",
+      "year": "Year",
+      "years": "Years",
+      "months": "Months",
+      "hint": {
+        "date": "Without the day, the age counts from the month.",
+        "estimate": "An estimate is enough, like the vet's."
+      },
+      "required": "Say whether you know the birth date or the approximate age.",
+      "date": "Choose the month and year it was born.",
+      "future": "The birth date can't be in the future.",
+      "estimate": "Choose how many years old the pet is, even if it's 0."
+    },
+    "submit": {
+      "idle": "Add pet",
+      "busy": "Adding…",
+      "uploading": "Uploading photo…",
+      "error": "Couldn't add the pet. Try again."
+    }
+  },
+  "PetDetailPage": {
+    "notFound": "Pet not found.",
+    "list": "See pets",
+    "loadError": "Couldn't load this pet.",
+    "retry": "Try again",
+    "created": {
+      "title": "{name} was added.",
+      "text": "Publish now? Adopters can only find {name} once the post has photos and the city.",
+      "add": "Add photos and publish",
+      "dismiss": "Not now"
+    },
+    "coverAlt": "{name}, cover photo",
+    "kind": "Species",
+    "breed": "Breed",
+    "size": "Size",
+    "gender": "Sex",
+    "age": "Age",
+    "post": {
+      "title": "Post",
+      "empty": "No photos yet. Add photos and the city to publish {name}.",
+      "add": "Add photos and publish",
+      "photoAlt": "{name}, photo {number}",
+      "edit": "Edit photos and city"
+    }
+  },
+  "PetPostPage": {
+    "missing": "Choose which pet you want to publish.",
+    "list": "See pets",
+    "loadError": "Couldn't load the pet.",
+    "retry": "Try again"
+  },
+  "PetSave": {
+    "save": "Save",
+    "saved": "Saved",
+    "error": "Couldn't save.",
+    "errorFull": "You've already saved 100 pets."
+  },
+  "PetPublish": {
+    "status": {
+      "public": "Published",
+      "adopt": "Adopted",
+      "draft": "Draft",
+      "empty": "No photos"
+    },
+    "publish": {
+      "idle": "Publish",
+      "busy": "Publishing…",
+      "error": "Couldn't publish. Try again."
+    },
+    "unpublish": {
+      "idle": "Unpublish",
+      "busy": "Unpublishing…",
+      "error": "Couldn't unpublish. Try again."
+    }
+  },
+  "PetGallery": {
+    "label": "Photos of {name}",
+    "roleDescription": "carousel",
+    "hint": "Swipe to see the photos",
+    "slide": {
+      "roleDescription": "photo",
+      "label": "{index} of {total}"
+    },
+    "alt": "{name}, photo {index} of {total}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "view": "View photo {index}"
+  },
+  "PostForm": {
+    "title": {
+      "edit": "Post for {name}",
+      "create": "Publish {name}"
+    },
+    "description": "The cover is the pet's photo. Add up to 4 photos and drag to change the order.",
+    "photo": {
+      "label": "Photos",
+      "error": "A photo wasn't uploaded. Tap it to try again or remove it."
+    },
+    "city": {
+      "label": "City",
+      "error": "Choose the city where the pet is."
+    },
+    "saving": "Saving…",
+    "uploading": "Uploading photos…",
+    "save": "Save",
+    "publish": "Publish",
+    "draft": "Save draft",
+    "error": {
+      "state": "The post was saved, but not published. Try again.",
+      "save": "Couldn't save the post. Try again."
+    }
+  },
+  "PostImage": {
+    "uploading": "Uploading {label}",
+    "retry": "Try again",
+    "tile": {
+      "default": "Photo {index}. Drag to change the order.",
+      "cover": "Photo {index}, cover. Drag to change the order.",
+      "name": "photo {index}",
+      "remove": "Remove photo {index}"
+    },
+    "cover": {
+      "badge": "Cover",
+      "alt": "Pet photo, cover",
+      "name": "the cover",
+      "replace": "Change cover photo"
+    },
+    "drag": {
+      "start": "Photo {position} selected.",
+      "over": "Over position {position}.",
+      "end": "Photo moved to position {position}.",
+      "cancel": "Order kept.",
+      "instructions": "To change the order, press space, use the arrow keys and press space again. Esc cancels."
+    },
+    "add": {
+      "cover": "Add cover photo",
+      "photo": "Add photo"
+    }
+  }
+}
