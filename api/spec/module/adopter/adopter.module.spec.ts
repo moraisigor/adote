@@ -35,6 +35,7 @@ describe('adopter module', async () => {
 
       expect(response).toContainEqual({
         id: expect.any(String),
+        create: expect.any(String),
         name: 'Name',
         phone: '+5511999999999',
         pet: {
@@ -64,6 +65,7 @@ describe('adopter module', async () => {
 
       expect(response).toContainEqual({
         id: expect.any(String),
+        create: expect.any(String),
         name: 'Name',
         phone: '+5511999999999',
         pet: {

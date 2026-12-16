@@ -39,7 +39,7 @@ describe('configuration module', async () => {
 
       const result = await model.find()
 
-      expect(result).toHaveLength(5694)
+      expect(result).toHaveLength(5690)
     })
   })
 

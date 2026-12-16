@@ -1,7 +1,8 @@
 import { isNil } from 'lodash-es'
 
-import type { Token } from '@/module/auth/type/token'
 import { Role } from '@/module/user/type/role'
+
+import type { Token } from './token'
 
 export type Session = {
   id: string
