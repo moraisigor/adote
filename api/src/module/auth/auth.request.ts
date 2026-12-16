@@ -1,16 +1,16 @@
 import { Transform } from 'class-transformer'
 import { IsNumberString, IsPhoneNumber, Length } from 'class-validator'
 
-import { format } from '@/helper/phone'
+import { format, REGION } from '@/helper/phone'
 
 export class AuthRequest {
-  @IsPhoneNumber('BR')
+  @IsPhoneNumber(REGION)
   @Transform(({ value }) => format(value))
   readonly phone!: string
 }
 
 export class VerifyRequest {
-  @IsPhoneNumber('BR')
+  @IsPhoneNumber(REGION)
   @Transform(({ value }) => format(value))
   readonly phone!: string
 

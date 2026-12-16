@@ -9,7 +9,7 @@ import { UserRepository } from '@/module/user/repository/user.repository'
 
 import { unique } from '@/helper/id'
 
-import { Option, RenewOption } from '../type/cookie'
+import { OPTION, RENEW_OPTION } from '../type/cookie'
 
 @Injectable()
 export class ExpireAuthProvider {
@@ -26,8 +26,8 @@ export class ExpireAuthProvider {
   }
 
   async run(reply: FastifyReply, renew?: string): Promise<void> {
-    reply.clearCookie('token', Option)
-    reply.clearCookie('renew', RenewOption)
+    reply.clearCookie('token', OPTION)
+    reply.clearCookie('renew', RENEW_OPTION)
 
     if (renew) {
       const token = await this.token

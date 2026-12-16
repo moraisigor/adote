@@ -2,7 +2,7 @@ import { Transform } from 'class-transformer'
 import { IsMongoId, IsOptional, IsPhoneNumber, IsString, Length } from 'class-validator'
 
 import { PageRequest } from '@/helper/page'
-import { format } from '@/helper/phone'
+import { format, REGION } from '@/helper/phone'
 import { trim } from '@/helper/string'
 
 export class ListAdopterRequest extends PageRequest {
@@ -23,7 +23,7 @@ export class CreateAdopterRequest {
   @Transform(({ value }) => trim(value))
   readonly name!: string
 
-  @IsPhoneNumber('BR')
+  @IsPhoneNumber(REGION)
   @Transform(({ value }) => format(value))
   readonly phone!: string
 

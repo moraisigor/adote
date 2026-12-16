@@ -3,7 +3,6 @@ import { InjectModel } from '@nestjs/mongoose'
 
 import type {
   Model,
-  mongo,
   PopulateOptions,
   ProjectionType,
   QueryFilter,
@@ -35,14 +34,6 @@ export class AdopterRepository {
 
   count(query: QueryFilter<Adopter>): Promise<number> {
     return this.model.countDocuments(query).exec()
-  }
-
-  distinct<K extends keyof mongo.WithId<Adopter>>(
-    property: K,
-    query?: QueryFilter<Adopter>,
-    options?: QueryOptions<Adopter>
-  ) {
-    return this.model.distinct(property, query, options).exec()
   }
 
   list(

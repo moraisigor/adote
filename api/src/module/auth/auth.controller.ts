@@ -30,7 +30,7 @@ export class AuthController {
   @Public()
   @HttpCode(HttpStatus.NO_CONTENT)
   @Throttle({ default: { ttl: hours(2), limit: 10 } })
-  code(@Body() request: VerifyRequest, @Res({ passthrough: true }) reply: FastifyReply): Promise<void> {
+  verify(@Body() request: VerifyRequest, @Res({ passthrough: true }) reply: FastifyReply): Promise<void> {
     const { phone, code } = request
 
     return this.provider.verify.run(phone, code, reply)

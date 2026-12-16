@@ -32,7 +32,7 @@ export class AdopterController {
       user: { id }
     } = session
 
-    return this.provider.count.run(request, id)
+    return this.provider.amount.run(request, id)
   }
 
   @Post()
