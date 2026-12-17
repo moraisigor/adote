@@ -1,0 +1,643 @@
+{
+  "$comment": "TODO: need review",
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T21:00:00-03:00",
+  "title": "Design System: Adote",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-primary"
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Shelter Gray",
+        "canonical": "oklch(98.5% 0 0)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-secondary"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Graphite",
+        "canonical": "oklch(21% 0.006 285.885)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-accent"
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(14.1% 0.005 285.823)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-text-primary"
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(55.2% 0.016 285.938)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-text-secondary"
+      },
+      "text-accent": {
+        "role": "primary",
+        "displayName": "Graphite Text",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-text-accent"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-border"
+      },
+      "primary-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark)",
+        "canonical": "oklch(21% 0.006 285.885)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-primary"
+      },
+      "secondary-dark": {
+        "role": "neutral",
+        "displayName": "Shelter Gray (dark)",
+        "canonical": "oklch(27.4% 0.006 286.033)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-secondary"
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Graphite (dark)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-accent"
+      },
+      "text-primary-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-text-primary"
+      },
+      "text-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ink (dark)",
+        "canonical": "oklch(70.5% 0.015 286.067)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-text-secondary"
+      },
+      "text-accent-dark": {
+        "role": "primary",
+        "displayName": "Graphite Text (dark)",
+        "canonical": "oklch(14.1% 0.005 285.823)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-text-accent"
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "color-mix(in oklab, #ffffff 10%, transparent)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ],
+        "cssVar": "--color-border"
+      },
+      "focus-blue": {
+        "role": "functional",
+        "displayName": "Focus Blue",
+        "canonical": "oklch(62.3% 0.214 259.815)",
+        "tonalRamp": [
+          "oklch(37.9% 0.146 265.522)",
+          "oklch(48.8% 0.243 264.376)",
+          "oklch(54.6% 0.245 262.881)",
+          "oklch(62.3% 0.214 259.815)",
+          "oklch(70.7% 0.165 254.624)",
+          "oklch(80.9% 0.105 251.813)",
+          "oklch(93.2% 0.032 255.585)",
+          "oklch(97% 0.014 254.604)"
+        ]
+      },
+      "alert-red": {
+        "role": "functional",
+        "displayName": "Alert Red",
+        "canonical": "oklch(63.7% 0.237 25.331)",
+        "tonalRamp": [
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(70.4% 0.191 22.216)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(93.6% 0.032 17.717)",
+          "oklch(97.1% 0.013 17.38)"
+        ]
+      },
+      "alert-red-dark": {
+        "role": "functional",
+        "displayName": "Alert Red Dark",
+        "canonical": "oklch(57.7% 0.245 27.325)",
+        "tonalRamp": [
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(70.4% 0.191 22.216)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(93.6% 0.032 17.717)",
+          "oklch(97.1% 0.013 17.38)"
+        ]
+      },
+      "photo-scrim": {
+        "role": "neutral",
+        "displayName": "Photo Scrim",
+        "canonical": "rgb(0 0 0 / 0.6)",
+        "tonalRamp": [
+          "rgb(0 0 0 / 0.8)",
+          "rgb(0 0 0 / 0.6)",
+          "rgb(0 0 0 / 0.5)"
+        ]
+      },
+      "photo-stage": {
+        "role": "neutral",
+        "displayName": "Photo Stage",
+        "canonical": "oklch(14.1% 0.005 285.823)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(44.2% 0.017 285.786)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(87.1% 0.006 286.286)",
+          "oklch(96.7% 0.001 286.375)",
+          "oklch(98.5% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page headings and the pet name on the public pet page, on phones."
+      },
+      "headline-desktop": {
+        "displayName": "Headline (sm+)",
+        "purpose": "Page headings from the sm breakpoint."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Pet names on cards and dialog titles (among them the adoption request and its sent state), on phones."
+      },
+      "title-desktop": {
+        "displayName": "Title (sm+)",
+        "purpose": "Pet names and dialog titles from sm."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and control text on phones."
+      },
+      "body-desktop": {
+        "displayName": "Body (sm+)",
+        "purpose": "Running text and control text from sm."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and fieldset legends, choice segments, sidebar items, fact values and the poster name on phones; buttons and the Pedido enviado status use it at 600."
+      },
+      "label-desktop": {
+        "displayName": "Label (sm+)",
+        "purpose": "Labels and segments from sm."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Location and poster lines on a post card; the poster type line on the pet page."
+      },
+      "chip-desktop": {
+        "displayName": "Chip (sm+)",
+        "purpose": "Selected-city chips, the feed's active-filter chips and status badges from sm (0.875rem on phones); fact terms use the same sizes at 400."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-lift",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05), 0 0 0 1px color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent)",
+        "purpose": "Desktop content panel and the mobile sidebar sheet, light mode."
+      },
+      {
+        "name": "control-lift",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Behind Estopinha solid buttons (plus inset 0 1px 0 rgb(255 255 255 / 0.15)) and text fields, light mode only."
+      },
+      {
+        "name": "floating-layer",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1), 0 0 0 1px var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent))",
+        "purpose": "Menus, combobox and city options, dialogs, the privacy notice; a dragged photo tile takes it without the ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "overlay-fade",
+        "value": "opacity 100ms ease-out in / ease-in out",
+        "purpose": "Dialog backdrop, menu and option-list enter and leave."
+      },
+      {
+        "name": "dialog-enter",
+        "value": "translateY(48px) to 0 on phones, scale(0.95) to 1 from sm, 100ms ease-out",
+        "purpose": "Dialog entrance."
+      },
+      {
+        "name": "sheet-slide",
+        "value": "translateX(-100%) to 0, 300ms ease-in-out; backdrop black 30% fading 300ms in, 200ms out",
+        "purpose": "Mobile sidebar sheet."
+      },
+      {
+        "name": "segment-color",
+        "value": "color and background-color 150ms",
+        "purpose": "Choice group segment hover and checked change."
+      },
+      {
+        "name": "photo-dim",
+        "value": "filter brightness(0.95), 200ms",
+        "purpose": "Post card photo on hover."
+      },
+      {
+        "name": "current-indicator",
+        "value": "shared layout animation (motion layoutId)",
+        "purpose": "The 2px bar gliding to the current sidebar or navbar item."
+      },
+      {
+        "name": "photo-sort",
+        "value": "dnd-kit sortable transform with its default transition; mouse after 4px, touch after a 200ms press",
+        "purpose": "Reordering photo slots; the lifted tile rises with the floating-layer shadow."
+      },
+      {
+        "name": "upload-spin",
+        "value": "animate-spin (1s linear infinite), motion-safe only",
+        "purpose": "Upload spinner on a photo slot."
+      },
+      {
+        "name": "slot-color",
+        "value": "color and background-color 150ms",
+        "purpose": "Empty photo slot hover."
+      },
+      {
+        "name": "gallery-snap",
+        "value": "native scroll-snap (x mandatory, snap-always); programmatic scroll smooth, auto under reduced motion",
+        "purpose": "Pet gallery swipe, arrows and thumbnails."
+      },
+      {
+        "name": "gallery-state",
+        "value": "color, opacity and ring 150ms",
+        "purpose": "Gallery dots, arrow hover and thumbnail selection."
+      },
+      {
+        "name": "toggle-color",
+        "value": "color and background-color 150ms",
+        "purpose": "Toggle chip hover and pressed change."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "theme": {
+      "darkMode": "class",
+      "darkSelector": ".dark on <html>, set from prefers-color-scheme by a beforeInteractive script and kept in sync on change",
+      "tokenSource": "app/node_modules/@hollowsoft/estopinha/dist/theme.css (Estopinha 0.4.0)"
+    }
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Default action: Graphite fill (white in dark mode) with control lift and an inner top highlight.",
+      "html": "<button class=\"ds-btn-solid\">Cadastrar pet</button>",
+      "css": ".ds-btn-solid { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid color-mix(in oklab, var(--color-accent, oklch(21% 0.006 285.885)), black 10%); border-radius: 8px; background: var(--color-accent, oklch(21% 0.006 285.885)); color: var(--color-text-accent, #fff); font: 600 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.15); cursor: default; } .ds-btn-solid:hover { background: color-mix(in oklab, var(--color-accent, oklch(21% 0.006 285.885)), var(--color-text-accent, #fff) 10%); } .ds-btn-solid:focus-visible { outline: 2px solid var(--color-accent, oklch(21% 0.006 285.885)); outline-offset: 2px; } .ds-btn-solid:disabled { opacity: 0.5; box-shadow: none; } @media (min-width: 640px) { .ds-btn-solid { padding: 5px 11px; font-size: 14px; } }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action with a Hairline border, used for retry and reset actions on the feed.",
+      "html": "<button class=\"ds-btn-outline\">Tentar de novo</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); border-radius: 8px; background: transparent; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 600 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; cursor: default; } .ds-btn-outline:hover { background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 2.5%, transparent); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-accent, oklch(21% 0.006 285.885)); outline-offset: 2px; } @media (min-width: 640px) { .ds-btn-outline { padding: 5px 11px; font-size: 14px; } }"
+    },
+    {
+      "name": "Plain Button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "Borderless tertiary action with a soft Ink wash on hover.",
+      "html": "<button class=\"ds-btn-plain\">Ver mais</button>",
+      "css": ".ds-btn-plain { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 600 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; cursor: default; } .ds-btn-plain:hover { background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); } .ds-btn-plain:focus-visible { outline: 2px solid var(--color-accent, oklch(21% 0.006 285.885)); outline-offset: 2px; } @media (min-width: 640px) { .ds-btn-plain { padding: 5px 11px; font-size: 14px; } }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Transparent field with a Hairline border, control lift and an inset focus ring.",
+      "html": "<input class=\"ds-input\" placeholder=\"Nome\" />",
+      "css": ".ds-input { display: block; width: 100%; padding: 9px 13px; border: 1px solid var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); border-radius: 8px; background: transparent; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 400 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); } .ds-input::placeholder { color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } .ds-input:hover { border-color: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 20%, transparent); } .ds-input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-accent, oklch(21% 0.006 285.885)); } .ds-input[aria-invalid=\"true\"] { border-color: oklch(63.7% 0.237 25.331); } @media (min-width: 640px) { .ds-input { padding: 5px 11px; font-size: 14px; } }"
+    },
+    {
+      "name": "Choice Group",
+      "kind": "custom",
+      "refersTo": "choice-group",
+      "description": "Segmented control for two or three fixed options; the checked segment is raised by tone and a hairline ring, never a shadow.",
+      "html": "<div class=\"ds-choice\" role=\"radiogroup\" aria-label=\"Porte\"><button class=\"ds-choice-seg\" role=\"radio\" aria-checked=\"false\">Pequeno</button><button class=\"ds-choice-seg\" role=\"radio\" aria-checked=\"true\">Médio</button><button class=\"ds-choice-seg\" role=\"radio\" aria-checked=\"false\">Grande</button></div>",
+      "css": ".ds-choice { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 8px; background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-choice[data-invalid] { box-shadow: 0 0 0 1px oklch(63.7% 0.237 25.331); } .ds-choice-seg { padding: 10px 12px; border: 0; border-radius: 6px; background: transparent; color: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 70%, transparent); font: 500 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; text-align: center; cursor: default; transition: color 150ms, background-color 150ms; } .ds-choice-seg:hover { color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-choice-seg[aria-checked=\"true\"] { background: var(--color-primary, #fff); color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); box-shadow: 0 0 0 1px var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); } .ds-choice-seg:focus-visible { outline: 2px solid oklch(62.3% 0.214 259.815); outline-offset: 2px; } @media (min-width: 640px) { .ds-choice-seg { padding: 4px 12px; font-size: 14px; } }"
+    },
+    {
+      "name": "City Field",
+      "kind": "input",
+      "refersTo": "city-chip",
+      "description": "Multi-select search field: chosen cities sit inside it as removable chips.",
+      "html": "<div class=\"ds-city\"><svg class=\"ds-city-icon\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z\" clip-rule=\"evenodd\"/></svg><span class=\"ds-chip\">Curitiba, PR<button class=\"ds-chip-x\" aria-label=\"Remover Curitiba, PR\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z\"/></svg></button></span><input class=\"ds-city-input\" placeholder=\"Adicionar cidade\" /></div>",
+      "css": ".ds-city { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 6px; min-height: 44px; padding: 6px 8px 6px 40px; border: 1px solid var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); border-radius: 8px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-city:hover { border-color: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 20%, transparent); } .ds-city:focus-within { border-color: transparent; box-shadow: 0 0 0 2px oklch(62.3% 0.214 259.815); } .ds-city-icon { position: absolute; top: 12px; left: 14px; width: 20px; height: 20px; color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } .ds-chip { display: inline-flex; align-items: center; gap: 2px; padding: 2px 2px 2px 8px; border-radius: 6px; background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 500 14px/20px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-chip-x { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } .ds-chip-x svg { width: 16px; height: 16px; } .ds-chip-x:hover { background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-chip-x:focus-visible { outline: 2px solid oklch(62.3% 0.214 259.815); } .ds-city-input { flex: 1; min-width: 128px; padding: 0 4px; border: 0; background: transparent; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 400 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; outline: none; } .ds-city-input::placeholder { color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } @media (min-width: 640px) { .ds-city { min-height: 36px; padding-top: 4px; padding-bottom: 4px; } .ds-city-icon { top: 10px; width: 16px; height: 16px; } .ds-chip { font-size: 12px; } .ds-chip-x { width: 20px; height: 20px; } .ds-chip-x svg { width: 14px; height: 14px; } .ds-city-input { font-size: 14px; } }"
+    },
+    {
+      "name": "Post Card",
+      "kind": "card",
+      "refersTo": "post-card-photo",
+      "description": "Feed card: a 4:3 photo leads, facts sit below with no border or shadow.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-photo\"></div><div class=\"ds-card-body\"><h2>Mingau</h2><p class=\"ds-card-facts\">Sem Raça Definida · Pequeno · Fêmea</p><p class=\"ds-card-city\">Curitiba, PR</p><p class=\"ds-card-poster\">Abrigo Patinhas</p></div></a>",
+      "css": ".ds-card { display: block; width: 280px; border-radius: 12px; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); text-decoration: none; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-card:focus-visible { outline: 2px solid oklch(62.3% 0.214 259.815); outline-offset: 4px; } .ds-card-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--color-secondary, oklch(98.5% 0 0)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); transition: filter 200ms; } .ds-card:hover .ds-card-photo { filter: brightness(0.95); } .ds-card-body { padding: 12px 2px 0; } .ds-card h2 { margin: 0; font: 600 18px/24px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-card-facts { margin: 2px 0 0; font: 400 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-card-city { margin: 2px 0 0; font: 500 14px/20px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-card-poster { margin: 0; font: 400 14px/20px Inter, ui-sans-serif, system-ui, sans-serif; color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } @media (min-width: 640px) { .ds-card h2 { font-size: 16px; } .ds-card-facts { font-size: 14px; } }"
+    },
+    {
+      "name": "Sidebar Item",
+      "kind": "nav",
+      "refersTo": "sidebar-item",
+      "description": "Navigation row with a Muted Ink icon, an Ink wash on hover and a 2px bar on the current item (set from the route); Pedidos de adoção carries a neutral Ink-5% count pill with the total.",
+      "html": "<a class=\"ds-side-item\" href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 20 20\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M9.293 2.293a1 1 0 0 1 1.414 0l7 7A1 1 0 0 1 17 11h-1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6H3a1 1 0 0 1-.707-1.707l7-7Z\" clip-rule=\"evenodd\"/></svg>Início</a><a class=\"ds-side-item\" href=\"#\"><svg viewBox=\"0 0 20 20\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M1 11.27c0-.246.033-.492.099-.73l1.523-5.521A2.75 2.75 0 0 1 5.273 3h9.454a2.75 2.75 0 0 1 2.651 2.019l1.523 5.52c.066.239.099.485.099.732V15a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-3.73Zm3.068-5.852A1.25 1.25 0 0 1 5.273 4.5h9.454a1.25 1.25 0 0 1 1.205.918l1.523 5.52c.006.02.01.041.015.062H14a1 1 0 0 0-.86.49l-.606 1.02a1 1 0 0 1-.86.49H8.236a1 1 0 0 1-.894-.553l-.448-.894A1 1 0 0 0 6 11H2.53l.015-.062 1.523-5.52Z\" clip-rule=\"evenodd\"/></svg>Pedidos de adoção<span class=\"ds-side-count\">3<span class=\"ds-sr\"> pedidos</span></span></a>",
+      "css": ".ds-side-item { position: relative; display: flex; align-items: center; gap: 12px; margin-left: 16px; padding: 10px 8px; border-radius: 8px; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 500 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; text-decoration: none; } .ds-side-item svg { width: 24px; height: 24px; flex: none; color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } .ds-side-item:hover { background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); } .ds-side-item:hover svg, .ds-side-item[aria-current=\"page\"] svg { color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-side-item[aria-current=\"page\"]::before { content: \"\"; position: absolute; top: 8px; bottom: 8px; left: -16px; width: 2px; border-radius: 9999px; background: var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-side-item:focus-visible { outline: 2px solid var(--color-accent, oklch(21% 0.006 285.885)); outline-offset: 2px; } @media (min-width: 640px) { .ds-side-item { padding: 8px; font-size: 14px; line-height: 20px; } .ds-side-item svg { width: 20px; height: 20px; } } .ds-side-count { margin-left: auto; padding: 0 8px; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 500 12px/20px Inter, ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }"
+    },
+    {
+      "name": "Menu",
+      "kind": "custom",
+      "refersTo": "menu",
+      "description": "Floating menu: translucent Shelter Gray with blur, Hairline ring and the floating-layer shadow; the highlighted item inverts to Graphite.",
+      "html": "<div class=\"ds-menu\" role=\"menu\"><button class=\"ds-menu-item\" role=\"menuitem\">Conta</button><button class=\"ds-menu-item ds-active\" role=\"menuitem\">Sair</button></div>",
+      "css": ".ds-menu { display: grid; min-width: 224px; padding: 4px; border-radius: 12px; background: color-mix(in oklab, var(--color-secondary, oklch(98.5% 0 0)) 75%, transparent); backdrop-filter: blur(24px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1), 0 0 0 1px var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-menu-item { padding: 10px 14px; border: 0; border-radius: 8px; background: transparent; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 400 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; text-align: left; cursor: default; } .ds-menu-item:hover, .ds-menu-item.ds-active { background: var(--color-accent, oklch(21% 0.006 285.885)); color: var(--color-text-accent, #fff); } @media (min-width: 640px) { .ds-menu-item { padding: 6px 12px; font-size: 14px; } }"
+    },
+    {
+      "name": "Photo Slots",
+      "kind": "custom",
+      "refersTo": "photo-slot",
+      "description": "Sortable 4:3 photo slots in the post editor: cover label, remove, upload spinner and empty slots.",
+      "html": "<ul class=\"ds-slots\"><li class=\"ds-slot\"><div class=\"ds-slot-photo\" tabindex=\"0\" aria-label=\"Foto 1, capa\"></div><span class=\"ds-slot-label\">Capa</span><button class=\"ds-slot-x\" aria-label=\"Remover foto 1\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z\"/></svg></button></li><li class=\"ds-slot\"><div class=\"ds-slot-photo ds-slot-busy\"></div><span class=\"ds-slot-spin\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"3\"/><path d=\"M21 12a9 9 0 0 0-9-9\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg></span><button class=\"ds-slot-x\" aria-label=\"Remover foto 2\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z\"/></svg></button></li><li><button class=\"ds-slot-empty\" aria-label=\"Adicionar foto\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z\"/></svg></button></li></ul>",
+      "css": ".ds-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 320px; margin: 0; padding: 0; list-style: none; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-slot { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; } .ds-slot-photo { width: 100%; height: 100%; border-radius: 12px; cursor: grab; background: linear-gradient(135deg, oklch(80% 0.06 70), oklch(60% 0.08 50)); box-shadow: inset 0 0 0 1px var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); } .ds-slot-photo:focus-visible, .ds-slot-x:focus-visible, .ds-slot-empty:focus-visible { outline: 2px solid oklch(62.3% 0.214 259.815); outline-offset: 2px; } .ds-slot-busy { opacity: 0.5; } .ds-slot-label { position: absolute; top: 6px; left: 6px; padding: 0 6px; border-radius: 6px; background: rgb(0 0 0 / 0.6); color: #fff; font: 500 12px/20px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-slot-x { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 9999px; background: rgb(0 0 0 / 0.6); color: #fff; } .ds-slot-x:hover { background: rgb(0 0 0 / 0.8); } .ds-slot-x svg { width: 16px; height: 16px; } .ds-slot-spin { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; padding: 6px; border-radius: 9999px; background: rgb(0 0 0 / 0.6); color: #fff; } .ds-slot-spin svg { width: 20px; height: 20px; } @media (prefers-reduced-motion: no-preference) { .ds-slot-spin svg { animation: ds-spin 1s linear infinite; } } @keyframes ds-spin { to { transform: rotate(360deg); } } .ds-slot-empty { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 12px; background: var(--color-secondary, oklch(98.5% 0 0)); color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); box-shadow: inset 0 0 0 1px var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); transition: color 150ms, background-color 150ms; } .ds-slot-empty:hover { background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-slot-empty svg { width: 20px; height: 20px; } @media (min-width: 640px) { .ds-slots { gap: 12px; } }"
+    },
+    {
+      "name": "Crop Stage",
+      "kind": "custom",
+      "refersTo": "crop-stage",
+      "description": "Square dark stage with a 4:3 crop frame and a token-styled zoom slider, inside the kit dialog.",
+      "html": "<div class=\"ds-crop\"><div class=\"ds-crop-stage\"><div class=\"ds-crop-frame\"></div></div><input class=\"ds-crop-zoom\" type=\"range\" min=\"1\" max=\"4\" step=\"0.01\" value=\"1.6\" aria-label=\"Zoom\" /></div>",
+      "css": ".ds-crop { width: 280px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-crop-stage { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: oklch(14.1% 0.005 285.823); } .ds-crop-frame { position: absolute; top: 50%; left: 0; right: 0; aspect-ratio: 4 / 3; translate: 0 -50%; background: linear-gradient(135deg, oklch(80% 0.06 70), oklch(60% 0.08 50)); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5), 0 0 0 9999px rgb(0 0 0 / 0.5); } .ds-crop-zoom { display: block; width: 100%; height: 44px; margin: 8px 0 0; background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none; } .ds-crop-zoom:focus-visible { outline: none; } .ds-crop-zoom::-webkit-slider-runnable-track { height: 4px; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 10%, transparent); } .ds-crop-zoom::-moz-range-track { height: 4px; border-radius: 9999px; background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 10%, transparent); } .ds-crop-zoom::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border: 0; border-radius: 9999px; background: var(--color-accent, oklch(21% 0.006 285.885)); } .ds-crop-zoom::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 9999px; background: var(--color-accent, oklch(21% 0.006 285.885)); } .ds-crop-zoom:focus-visible::-webkit-slider-thumb { outline: 2px solid oklch(62.3% 0.214 259.815); outline-offset: 2px; } .ds-crop-zoom:focus-visible::-moz-range-thumb { outline: 2px solid oklch(62.3% 0.214 259.815); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "status-badge-published",
+      "description": "Post state on a pet: Publicado in accent, Rascunho and Sem fotos in zinc.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge ds-badge-on\">Publicado</span><span class=\"ds-badge ds-badge-off\">Rascunho</span><span class=\"ds-badge ds-badge-off\">Sem fotos</span></div>",
+      "css": ".ds-badges { display: flex; gap: 8px; } .ds-badge { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 6px; font: 500 14px/20px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-badge-on { background: color-mix(in oklab, var(--color-accent, oklch(21% 0.006 285.885)) 15%, transparent); color: var(--color-accent, oklch(21% 0.006 285.885)); } .ds-badge-off { background: color-mix(in oklab, oklch(44.2% 0.017 285.786) 10%, transparent); color: oklch(37% 0.013 285.805); } @media (min-width: 640px) { .ds-badge { font-size: 12px; } }"
+    },
+    {
+      "name": "Pet Gallery",
+      "kind": "custom",
+      "refersTo": "gallery-track",
+      "description": "Public pet page carousel: a 4:3 scroll-snap photo with Photo Scrim arrows, a dots pill on phones and a 5-column thumbnail row from sm, current thumbnail selected by tone.",
+      "html": "<section class=\"ds-gal\" aria-label=\"Fotos\"><div class=\"ds-gal-stage\"><div class=\"ds-gal-photo\" tabindex=\"0\"></div><span class=\"ds-gal-ring\"></span><span class=\"ds-gal-dots\"><i class=\"on\"></i><i></i><i></i></span><button class=\"ds-gal-arrow ds-gal-next\" aria-label=\"Próxima foto\"><svg viewBox=\"0 0 20 20\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z\" clip-rule=\"evenodd\"/></svg></button></div><ul class=\"ds-gal-thumbs\"><li><button class=\"ds-gal-thumb\" aria-current=\"true\"></button></li><li><button class=\"ds-gal-thumb\"></button></li><li><button class=\"ds-gal-thumb\"></button></li><li><button class=\"ds-gal-thumb\"></button></li><li><button class=\"ds-gal-thumb\"></button></li></ul></section>",
+      "css": ".ds-gal { width: 320px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-gal-stage { position: relative; } .ds-gal-photo { aspect-ratio: 4 / 3; border-radius: 12px; background: linear-gradient(135deg, oklch(80% 0.06 70), oklch(60% 0.08 50)); } .ds-gal-photo:focus-visible { outline: 2px solid oklch(62.3% 0.214 259.815); outline-offset: 2px; } .ds-gal-ring { position: absolute; inset: 0; border-radius: 12px; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); } .ds-gal-dots { position: absolute; bottom: 12px; left: 50%; translate: -50% 0; display: flex; gap: 6px; padding: 6px 8px; border-radius: 9999px; background: rgb(0 0 0 / 0.6); } .ds-gal-dots i { width: 6px; height: 6px; border-radius: 9999px; background: rgb(255 255 255 / 0.45); transition: background-color 150ms; } .ds-gal-dots i.on { background: #fff; } .ds-gal-arrow { position: absolute; top: 50%; translate: 0 -50%; display: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 9999px; background: rgb(0 0 0 / 0.6); color: #fff; transition: background-color 150ms; } .ds-gal-arrow svg { width: 20px; height: 20px; } .ds-gal-arrow:hover { background: rgb(0 0 0 / 0.8); } .ds-gal-arrow:focus-visible { outline: 2px solid oklch(62.3% 0.214 259.815); outline-offset: 2px; } .ds-gal-next { right: 12px; } .ds-gal-thumbs { display: none; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; } .ds-gal-thumb { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 8px; background: linear-gradient(135deg, oklch(80% 0.06 70), oklch(60% 0.08 50)); opacity: 0.7; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); transition: opacity 150ms, box-shadow 150ms; } .ds-gal-thumb:hover { opacity: 1; } .ds-gal-thumb[aria-current=\"true\"] { opacity: 1; box-shadow: inset 0 0 0 1px var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-gal-thumb:focus-visible { outline: 2px solid oklch(62.3% 0.214 259.815); outline-offset: 2px; } @media (min-width: 640px) { .ds-gal-dots { display: none; } .ds-gal-arrow { display: grid; } .ds-gal-thumbs { display: grid; } }"
+    },
+    {
+      "name": "Facts Track",
+      "kind": "custom",
+      "refersTo": "fact-track",
+      "description": "Read-only pet facts in a choice-group track: three raised Paper cells, term in Muted Ink over the value in Label.",
+      "html": "<dl class=\"ds-facts\"><div class=\"ds-fact\"><dt>Sexo</dt><dd>Fêmea</dd></div><div class=\"ds-fact\"><dt>Porte</dt><dd>Pequeno</dd></div><div class=\"ds-fact\"><dt>Raça</dt><dd>Sem Raça Definida</dd></div></dl>",
+      "css": ".ds-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 320px; margin: 0; padding: 4px; border-radius: 8px; background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-fact { min-width: 0; padding: 8px 12px; border-radius: 6px; background: var(--color-primary, #fff); box-shadow: 0 0 0 1px var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); } .ds-fact dt { font: 400 14px/20px Inter, ui-sans-serif, system-ui, sans-serif; color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } .ds-fact dd { margin: 0; font: 500 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); overflow-wrap: break-word; } @media (min-width: 640px) { .ds-fact dt { font-size: 12px; } .ds-fact dd { font-size: 14px; } }"
+    },
+    {
+      "name": "Adoption Action",
+      "kind": "custom",
+      "refersTo": "action-bar",
+      "description": "Public pet page call to action: outline Salvar beside a solid Quero adotar; pinned to the bottom on phones, inline from lg; after sending, Quero adotar becomes a Pedido enviado status.",
+      "html": "<div class=\"ds-act-bar\"><div class=\"ds-act\"><button class=\"ds-act-save\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z\"/></svg>Salvar</button><button class=\"ds-act-adopt\">Quero adotar</button></div><div class=\"ds-act\"><button class=\"ds-act-save\">Salvar</button><p class=\"ds-act-sent\" role=\"status\"><svg viewBox=\"0 0 20 20\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z\" clip-rule=\"evenodd\"/></svg>Pedido enviado</p></div></div>",
+      "css": ".ds-act-bar { display: grid; gap: 12px; width: 360px; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); background: var(--color-primary, #fff); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-act { display: flex; align-items: flex-start; gap: 12px; } .ds-act-save, .ds-act-adopt { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border-radius: 8px; font: 600 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; cursor: default; } .ds-act-save { border: 1px solid var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); background: transparent; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-act-save svg { width: 20px; height: 20px; color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } .ds-act-save:hover { background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 2.5%, transparent); } .ds-act-adopt { flex: 1; border: 1px solid color-mix(in oklab, var(--color-accent, oklch(21% 0.006 285.885)), black 10%); background: var(--color-accent, oklch(21% 0.006 285.885)); color: var(--color-text-accent, #fff); box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.15); } .ds-act-adopt:hover { background: color-mix(in oklab, var(--color-accent, oklch(21% 0.006 285.885)), var(--color-text-accent, #fff) 10%); } .ds-act-save:focus-visible, .ds-act-adopt:focus-visible { outline: 2px solid var(--color-accent, oklch(21% 0.006 285.885)); outline-offset: 2px; } .ds-act-sent { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; margin: 0; border-radius: 8px; background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 600 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-act-sent svg { width: 20px; height: 20px; } @media (min-width: 640px) { .ds-act-bar { padding-left: 24px; padding-right: 24px; } .ds-act-save, .ds-act-adopt { padding: 5px 11px; font-size: 14px; } .ds-act-save svg { width: 16px; height: 16px; } .ds-act-sent { height: 36px; font-size: 14px; } .ds-act-sent svg { width: 16px; height: 16px; } }"
+    },
+    {
+      "name": "Feed Filter",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Feed filter: the outline Filtros button with a Graphite count badge for species and sex, the active ones as removable chips beside it, and the Espécie/Sexo toggle chips of its dialog; a pressed toggle inverts to Graphite.",
+      "html": "<div class=\"ds-flt\"><button class=\"ds-flt-btn\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6.5 2.25a.75.75 0 0 0-1.5 0v3a.75.75 0 0 0 1.5 0V4.5h6.75a.75.75 0 0 0 0-1.5H6.5v-.75ZM11 6.5a.75.75 0 0 0-1.5 0v3a.75.75 0 0 0 1.5 0v-.75h2.25a.75.75 0 0 0 0-1.5H11V6.5ZM5.75 10a.75.75 0 0 1 .75.75v.75h6.75a.75.75 0 0 1 0 1.5H6.5v.75a.75.75 0 0 1-1.5 0v-3a.75.75 0 0 1 .75-.75ZM2.75 7.25H8.5v1.5H2.75a.75.75 0 0 1 0-1.5ZM4 3H2.75a.75.75 0 0 0 0 1.5H4V3ZM2.75 11.5H4V13H2.75a.75.75 0 0 1 0-1.5Z\"/></svg>Filtros<span class=\"ds-flt-count\">2</span></button><ul class=\"ds-fchips\" aria-label=\"Filtros ativos\"><li class=\"ds-fchip\">Gatos<button class=\"ds-fchip-x\" aria-label=\"Remover Gatos\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z\"/></svg></button></li><li class=\"ds-fchip\">Fêmeas<button class=\"ds-fchip-x\" aria-label=\"Remover Fêmeas\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z\"/></svg></button></li></ul><div class=\"ds-tg\" role=\"group\" aria-label=\"Espécie\"><button class=\"ds-tg-chip\" aria-pressed=\"true\">Gatos</button><button class=\"ds-tg-chip\" aria-pressed=\"false\">Cachorros</button></div></div>",
+      "css": ".ds-flt { display: grid; gap: 16px; justify-items: start; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-flt-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); border-radius: 8px; background: transparent; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 600 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; cursor: default; } .ds-flt-btn svg { width: 20px; height: 20px; color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } .ds-flt-btn:hover { background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 2.5%, transparent); } .ds-flt-btn:focus-visible { outline: 2px solid var(--color-accent, oklch(21% 0.006 285.885)); outline-offset: 2px; } .ds-flt-count { display: grid; place-items: center; min-width: 20px; margin: -2px 0; padding: 0 6px; border-radius: 9999px; background: var(--color-accent, oklch(21% 0.006 285.885)); color: var(--color-text-accent, #fff); font: 600 12px/20px Inter, ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-tg { display: flex; gap: 8px; } .ds-tg-chip { padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; box-shadow: inset 0 0 0 1px var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); color: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 70%, transparent); font: 500 14px/24px Inter, ui-sans-serif, system-ui, sans-serif; cursor: default; transition: color 150ms, background-color 150ms; } .ds-tg-chip:hover { background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-tg-chip[aria-pressed=\"true\"] { background: var(--color-accent, oklch(21% 0.006 285.885)); color: var(--color-text-accent, #fff); box-shadow: inset 0 0 0 1px var(--color-accent, oklch(21% 0.006 285.885)); } .ds-tg-chip:focus-visible { outline: 2px solid oklch(62.3% 0.214 259.815); outline-offset: 2px; } .ds-fchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-fchip { display: inline-flex; align-items: center; gap: 2px; padding: 4px 4px 4px 10px; border-radius: 6px; background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 500 14px/20px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-fchip-x { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); } .ds-fchip-x svg { width: 16px; height: 16px; } .ds-fchip-x:hover { background: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 5%, transparent); color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-fchip-x:focus-visible { outline: 2px solid oklch(62.3% 0.214 259.815); } @media (min-width: 640px) { .ds-fchip { padding-top: 2px; padding-bottom: 2px; font-size: 12px; } .ds-fchip-x { width: 20px; height: 20px; } .ds-fchip-x svg { width: 14px; height: 14px; } .ds-flt-btn { padding: 5px 11px; font-size: 14px; } .ds-flt-btn svg { width: 16px; height: 16px; } .ds-tg-chip { padding-top: 6px; padding-bottom: 6px; } }"
+    },
+    {
+      "name": "Request Row",
+      "kind": "custom",
+      "description": "One adoption request in the hairline-divided request list: adopter name in Label, a Meta line with the pet link and relative time, and the phone as a tel: link at the far end (its own line on phones).",
+      "html": "<ul class=\"ds-req\"><li class=\"ds-req-row\"><div class=\"ds-req-text\"><p class=\"ds-req-name\">Ana Souza</p><p class=\"ds-req-meta\">quer adotar <a class=\"ds-req-link\" href=\"#\">Paçoca</a> · <time datetime=\"2026-11-25T14:00:00Z\">há 4 horas</time></p></div><a class=\"ds-req-link ds-req-phone\" href=\"tel:+5511987654321\">(11) 98765-4321</a></li><li class=\"ds-req-row\"><div class=\"ds-req-text\"><p class=\"ds-req-name\">Bruno Lima</p><p class=\"ds-req-meta\">quer adotar <a class=\"ds-req-link\" href=\"#\">Tobias</a> · <time datetime=\"2026-11-24T10:00:00Z\">ontem</time></p></div><a class=\"ds-req-link ds-req-phone\" href=\"tel:+5521991234567\">(21) 99123-4567</a></li></ul>",
+      "css": ".ds-req { list-style: none; margin: 0; padding: 0; max-width: 768px; } .ds-req-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 16px 0; } .ds-req-row + .ds-req-row { border-top: 1px solid var(--color-border, color-mix(in oklab, oklch(14.1% 0.005 285.823) 10%, transparent)); } .ds-req-text { flex-basis: 100%; min-width: 0; } .ds-req-name { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font: 500 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-req-meta { margin: 0; color: var(--color-text-secondary, oklch(55.2% 0.016 285.938)); font: 400 14px/20px Inter, ui-sans-serif, system-ui, sans-serif; } .ds-req-link { border-radius: 2px; color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-text-primary, oklch(14.1% 0.005 285.823)) 20%, transparent); text-underline-offset: 2px; } .ds-req-link:hover { text-decoration-color: var(--color-text-primary, oklch(14.1% 0.005 285.823)); } .ds-req-link:focus-visible { outline: 2px solid var(--color-focus-blue, oklch(62.3% 0.214 259.815)); outline-offset: 2px; } .ds-req-phone { margin: -10px 0; padding: 10px 0; font: 500 16px/24px Inter, ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; } @media (min-width: 640px) { .ds-req-row { flex-wrap: nowrap; } .ds-req-text { flex: 1; flex-basis: auto; } .ds-req-name, .ds-req-phone { font-size: 14px; } .ds-req-phone { margin: 0; padding: 0; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Shelter",
+    "overview": "Adote's interface is calm, neutral chrome that steps back so the animals lead. Every surface comes from one cool zinc ramp, named by role (page, raised surface, ink, muted ink, hairline), with hairline rings in place of heavy borders and shadow kept for things that float. The chrome is the shelter's clean, quiet room; the color, warmth and personality in any screen come from the pet photos and the facts about each animal, not from the interface around them.\n\nThe system is the Estopinha component kit (`@hollowsoft/estopinha` 0.4.0) on Tailwind v4. The kit's theme defines the role tokens (`primary`, `secondary`, `accent`, `text-primary`, `text-secondary`, `text-accent`, `border`) and swaps them under a `.dark` class; the app sets that class on `<html>` from `prefers-color-scheme` before first paint, so light and dark follow the device. Density is phone-first: controls and text are 16px with 44px touch targets on phones and tighten to 14px from `sm`. The kit's \"accent\" role is ink (near-black in light, white in dark), not a hue; Adote still has no chromatic brand color, and the only chromatic tokens are functional (focus blue, alert red).\n\nThe public header is Paper closed by a Hairline bottom rule; the indigo it used to carry is gone.",
+    "keyCharacteristics": [
+      "One cool zinc ramp for every neutral, always referenced through Estopinha's role tokens; white page in light mode, zinc-900 page in dark.",
+      "Ink is the strongest color in the chrome: solid buttons, highlighted menu options and the kit focus ring are ink in light mode and white in dark.",
+      "Flat surfaces separated by hairline rings and tonal washes; real shadow only on floating layers.",
+      "Gently rounded controls (8px), 6px inner segments and chips, 12px photos and floating layers, 16px dialogs.",
+      "Inter throughout: semibold headings and buttons, medium labels.",
+      "Phone-first sizing that tightens at the `sm` breakpoint."
+    ],
+    "rules": [
+      {
+        "name": "The Pets Bring The Color Rule",
+        "body": "Interface chrome stays in the zinc ramp. Saturated color on a screen comes from pet photography, not from headers, footers or panels.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ramp Rule",
+        "body": "Every neutral resolves to zinc through a role token (`primary`, `secondary`, `text-primary`, `text-secondary`, `border`, or an Ink alpha wash). App code names the role, never a raw `zinc-*` or `gray-*` step, so dark mode follows automatically. The one exception frames a photo: the Photo Scrim and Photo Stage stay dark in both modes because they sit on or around imagery, never on chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unclaimed Accent Rule",
+        "body": "No brand hue exists yet; the kit's `accent` is ink. Don't introduce one (indigo, green or otherwise) inside a component or a refinement; it is chosen once, in new-work, and then added here. The kit's colored button, badge and switch variants are not part of Adote's palette; only the neutral `accent` and `zinc` badges are in use.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shrink At Small Rule",
+        "body": "Text and control sizes are larger on phones and step down one size at the `sm` breakpoint (640px). New components follow the same pairing (`text-base/6 sm:text-sm/6`) and keep a 44px touch target on phones.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Until It Floats Rule",
+        "body": "Only something that floats above the page gets a real shadow. In-flow surfaces carry at most the kit's own faint lift; components built in this project add no shadow and show state with tone and hairline instead.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separation uses the Hairline token or Ink at 5%, as rings, dividers and borders, never a solid gray line.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build new screens from Estopinha components first; create a missing component in this project from the same role tokens.",
+      "**Do** name neutrals by role (`primary`, `secondary`, `text-primary`, `text-secondary`, `border`, Ink alpha washes) so dark mode follows the `.dark` class.",
+      "**Do** pair sizes as phone-large, `sm`-smaller (`text-base/6 sm:text-sm/6`) and keep 44px touch targets on phones.",
+      "**Do** separate surfaces with the Hairline token or Ink at 5%.",
+      "**Do** show selection with tone and a hairline ring, as the choice group does, rather than with color or shadow.",
+      "**Do** give every interactive element a 2px keyboard-focus outline offset 2px.",
+      "**Do** mark the current place with a 2px Ink bar that glides between positions, as the sidebar does, and drop the glide under reduced motion.",
+      "**Do** keep controls laid on a photo on the Photo Scrim with white content, and give every shown photo the inset Ink-at-5% ring (10% in dark).",
+      "**Do** give the sidebar one item per real job and mark totals with the neutral Ink-5% count pill, never Graphite or a hue.",
+      "**Do** show phones in national format as tel: links and times as relative pt-BR phrases inside a <time> element."
+    ],
+    "donts": [
+      "**Don't** use indigo, green or any other hue in chrome.",
+      "**Don't** use raw `zinc-*` or `gray-*` classes in app code; the Photo Stage is the one exception.",
+      "**Don't** add shadows to project-built components that sit in the page flow; the kit's own faint lifts are the only in-flow shadow.",
+      "**Don't** pick a brand accent inside a component change; that decision belongs to new-work."
+    ]
+  }
+}
