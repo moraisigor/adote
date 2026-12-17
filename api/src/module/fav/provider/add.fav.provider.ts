@@ -18,14 +18,14 @@ export class AddFavProvider {
     private readonly repository: UserRepository
   ) {}
 
-  async run(post: string, current: string): Promise<FavResponse> {
-    const exists = await this._pet.exists({ _id: post, state: State.PUBLIC })
+  async run(pet: string, current: string): Promise<FavResponse> {
+    const exists = await this._pet.exists({ _id: pet, state: State.PUBLIC })
 
     if (!exists) {
       throw new NotFoundException()
     }
 
-    const fav = new Types.ObjectId(post)
+    const fav = new Types.ObjectId(pet)
 
     const result = await this.repository.save(
       { _id: new Types.ObjectId(current), $or: [{ [`fav.${LIMIT - 1}`]: { $exists: false } }, { fav }] },
@@ -38,6 +38,6 @@ export class AddFavProvider {
       throw new BadRequestException()
     }
 
-    return new FavResponse(post)
+    return new FavResponse(pet)
   }
 }

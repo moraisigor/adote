@@ -3,13 +3,13 @@ import { IsMongoId } from 'class-validator'
 import { PageRequest } from '@/helper/page'
 
 export class AddFavParam {
-  @IsMongoId({ message: 'the post is not valid' })
-  readonly post!: string
+  @IsMongoId({ message: 'the pet is not valid' })
+  readonly pet!: string
 }
 
 export class RemoveFavParam {
-  @IsMongoId({ message: 'the post is not valid' })
-  readonly post!: string
+  @IsMongoId({ message: 'the pet is not valid' })
+  readonly pet!: string
 }
 
 export class ListFavRequest extends PageRequest {}

@@ -23,24 +23,24 @@ export class FavController {
     return this.provider.list.run(request, id)
   }
 
-  @Post(':post')
+  @Post(':pet')
   @HttpCode(HttpStatus.OK)
   add(@Param() param: AddFavParam, @Current() session: Session): Promise<FavResponse> {
-    const { post } = param
+    const { pet } = param
     const {
       user: { id }
     } = session
 
-    return this.provider.add.run(post, id)
+    return this.provider.add.run(pet, id)
   }
 
-  @Delete(':post')
+  @Delete(':pet')
   remove(@Param() param: RemoveFavParam, @Current() session: Session): Promise<FavResponse> {
-    const { post } = param
+    const { pet } = param
     const {
       user: { id }
     } = session
 
-    return this.provider.remove.run(post, id)
+    return this.provider.remove.run(pet, id)
   }
 }

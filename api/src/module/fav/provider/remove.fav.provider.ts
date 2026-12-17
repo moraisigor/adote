@@ -11,8 +11,8 @@ import { FavResponse } from '../fav.response'
 export class RemoveFavProvider {
   constructor(private readonly repository: UserRepository) {}
 
-  async run(post: string, current: string): Promise<FavResponse> {
-    const fav = new Types.ObjectId(post)
+  async run(pet: string, current: string): Promise<FavResponse> {
+    const fav = new Types.ObjectId(pet)
 
     const result = await this.repository.save(
       { _id: new Types.ObjectId(current), fav },
@@ -24,6 +24,6 @@ export class RemoveFavProvider {
       throw new NotFoundException()
     }
 
-    return new FavResponse(post)
+    return new FavResponse(pet)
   }
 }
