@@ -4,7 +4,7 @@ import { Cron, CronExpression } from '@nestjs/schedule'
 import { difference, first, groupBy as group, map, split } from 'lodash-es'
 
 import { ImageProvider } from '@/module/image/provider'
-import { ImageKind } from '@/module/image/type/image'
+import { ImageKind } from '@/module/image/type/image.kind'
 import { MemoryProvider } from '@/module/memory/provider'
 import { OrganizationRepository } from '@/module/organization/repository/organization.repository'
 import { PetRepository } from '@/module/pet/repository/pet.repository'
