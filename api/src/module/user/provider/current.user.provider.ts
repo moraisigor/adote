@@ -6,7 +6,7 @@ import { UserRepository } from '../repository/user.repository'
 import { CurrentUserResponse } from '../user.response'
 
 @Injectable()
-export class GetCurrentProvider {
+export class CurrentUserProvider {
   constructor(private readonly repository: UserRepository) {}
 
   async run(id: string): Promise<CurrentUserResponse> {

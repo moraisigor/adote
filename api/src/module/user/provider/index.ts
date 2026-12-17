@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 
-import { GetCurrentProvider } from './get.current.provider'
+import { CurrentUserProvider } from './current.user.provider'
 import { GetUserProvider } from './get.user.provider'
 import { ListOrganizationUserProvider } from './list.organization.user.provider'
 import { ListPostUserProvider } from './list.post.user.provider'
@@ -13,7 +13,7 @@ import { SaveUserProvider } from './save.user.provider'
 export class UserProvider {
   constructor(
     readonly get: GetUserProvider,
-    readonly current: GetCurrentProvider,
+    readonly current: CurrentUserProvider,
     readonly list: ListUserProvider,
     readonly post: ListPostUserProvider,
     readonly organization: ListOrganizationUserProvider,

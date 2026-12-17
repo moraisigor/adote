@@ -14,9 +14,7 @@ import {
 
 import { LEAN } from '@/helper/repository'
 
-import { User, type UserDocument, type UserView } from './user.schema'
-
-import type { Role } from '../type/role'
+import { User, type UserView } from './user.schema'
 
 const POPULATE: PopulateOptions[] = [
   {
@@ -69,15 +67,6 @@ export class UserRepository {
     return this.model
       .findOne<UserView>(query, projection, Object.assign({ lean: LEAN, populate: POPULATE }, options))
       .exec()
-  }
-
-  // prettier-ignore
-  create(user: {
-    name?: string
-    phone: string
-    role?: Role
-  }): Promise<UserDocument> {
-    return this.model.create(user)
   }
 
   async update(query: QueryFilter<User>, update: UpdateQuery<User>): Promise<boolean> {

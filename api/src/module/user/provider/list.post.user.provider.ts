@@ -20,7 +20,13 @@ export class ListPostUserProvider {
 
     const scope = await this.permission.scope.run(current, organization)
 
-    const list = await this.repository.list(skip, amount, Object.assign({ post: { $exists: true } }, scope))
+    const list = await this.repository.list(
+      skip,
+      amount,
+      Object.assign({ post: { $exists: true } }, scope),
+      {},
+      { sort: { _id: -1 } }
+    )
 
     return list.map((e) => new PostResponse(e as PostView))
   }

@@ -1,4 +1,4 @@
-import { Role } from '@/module/user/type/role'
+import type { Role } from '@/module/user/type/role'
 
 export type User = {
   readonly id: string

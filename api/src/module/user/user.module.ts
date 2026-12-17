@@ -7,7 +7,7 @@ import { PermissionModule } from '@/module/permission/permission.module'
 import { PetModule } from '@/module/pet/pet.module'
 
 import { UserProvider } from './provider'
-import { GetCurrentProvider } from './provider/get.current.provider'
+import { CurrentUserProvider } from './provider/current.user.provider'
 import { GetUserProvider } from './provider/get.user.provider'
 import { ListOrganizationUserProvider } from './provider/list.organization.user.provider'
 import { ListPostUserProvider } from './provider/list.post.user.provider'
@@ -30,7 +30,7 @@ import { UserController } from './user.controller'
   ],
   exports: [UserRepository],
   providers: [
-    GetCurrentProvider,
+    CurrentUserProvider,
     GetUserProvider,
     ListOrganizationUserProvider,
     ListPostUserProvider,
