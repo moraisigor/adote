@@ -12,6 +12,10 @@ export class RemoveImageProvider {
   constructor(private readonly storage: ImageStorage) {}
 
   async run(keys: string[]) {
+    if (isEmpty(keys)) {
+      return
+    }
+
     const { Errors: error = [] } = await this.storage.client.send(
       new DeleteObjectsCommand({
         Bucket: this.storage.name,

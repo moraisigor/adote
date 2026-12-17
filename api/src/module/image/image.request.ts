@@ -1,10 +1,12 @@
 import { Type } from 'class-transformer'
-import { IsIn, IsInt, Max, Min } from 'class-validator'
+import { IsEnum, IsIn, IsInt, Max, Min } from 'class-validator'
 
-import { IMAGE_SIZE, ImageExtension, ImageKind } from './type/image'
+import { IMAGE_SIZE } from './type/image'
+import { ImageExtension } from './type/image.extension'
+import { ImageKind } from './type/image.kind'
 
 export class SaveImageRequest {
-  @IsIn(Object.values(ImageKind), { message: 'the kind is not valid' })
+  @IsEnum(ImageKind)
   readonly kind!: ImageKind
 
   @IsInt()

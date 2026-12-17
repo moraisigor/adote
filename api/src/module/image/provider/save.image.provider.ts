@@ -8,7 +8,7 @@ import { unique } from '@/helper/id'
 import { SaveImageRequest } from '../image.request'
 import { ImageResponse } from '../image.response'
 import { ImageStorage } from '../image.storage'
-import { ImageExtension } from '../type/image'
+import { ImageExtension } from '../type/image.extension'
 
 const USER = 'x-amz-meta-user'
 

@@ -26,8 +26,13 @@ export class ListImageProvider {
         .filter((e) => {
           const { Key: key, LastModified: modify } = e
 
-          if (isNil(key)) return false
-          if (isNil(modify)) return false
+          if (isNil(key)) {
+            return false
+          }
+
+          if (isNil(modify)) {
+            return false
+          }
 
           if (isBefore(modify, before)) {
             return IMAGE_PATTERN.test(key)

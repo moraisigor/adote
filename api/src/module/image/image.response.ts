@@ -1,6 +1,9 @@
 export class ImageResponse {
-  constructor(
-    readonly key: string,
-    readonly url: string
-  ) {}
+  readonly key: string
+  readonly url: string
+
+  constructor(key: string, url: string) {
+    this.key = key
+    this.url = url
+  }
 }
