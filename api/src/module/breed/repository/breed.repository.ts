@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import { InjectModel } from '@nestjs/mongoose'
 
-import { Model, type mongo, type ProjectionType, type QueryFilter, type QueryOptions } from 'mongoose'
+import type { Model, mongo, ProjectionType, QueryFilter, QueryOptions } from 'mongoose'
 
 import { LEAN } from '@/helper/repository'
 
@@ -17,14 +17,6 @@ export class BreedRepository {
     const result = await this.model.exists(query).exec()
 
     return Boolean(result)
-  }
-
-  distinct<K extends keyof mongo.WithId<Breed>>(
-    property: K,
-    query?: QueryFilter<Breed>,
-    options?: QueryOptions<Breed>
-  ) {
-    return this.model.distinct(property, query, options).exec()
   }
 
   list(
