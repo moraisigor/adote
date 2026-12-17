@@ -3,7 +3,7 @@ import { HttpStatus } from '@nestjs/common'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
 import type { ImageResponse } from '@/module/image/image.response'
-import { ImageKind } from '@/module/image/type/image'
+import { ImageKind } from '@/module/image/type/image.kind'
 
 import { Spec } from '../spec'
 
