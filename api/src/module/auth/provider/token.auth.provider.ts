@@ -6,7 +6,7 @@ import type { FastifyReply } from 'fastify'
 
 import type { UserDocument } from '@/module/user/repository/user.schema'
 
-import { Option, RenewOption } from '../type/cookie'
+import { OPTION, RENEW_OPTION } from '../type/cookie'
 
 type Param = {
   token: {
@@ -67,12 +67,12 @@ export class TokenAuthProvider {
     }
 
     reply.setCookie('token', token.hash, {
-      ...Option,
+      ...OPTION,
       expires: new Date(Date.now() + token.expire * 1000)
     })
 
     reply.setCookie('renew', renew.hash, {
-      ...RenewOption,
+      ...RENEW_OPTION,
       expires: new Date(Date.now() + renew.expire * 1000)
     })
   }
