@@ -1,71 +1,41 @@
-'use client'
-
+// TODO: need review
 import './style.css'
 
-import { ReactNode, useMemo } from 'react'
+import type { ReactNode } from 'react'
 
-import { useRouter } from 'next/navigation'
-
-import { Footer, Header } from '@/component'
-
-import { useTokenStore } from '@/store/token.store'
+import { NextIntlClientProvider } from 'next-intl'
+import { getLocale } from 'next-intl/server'
+import Script from 'next/script'
 
 import { Font } from './font'
 import { Provider } from './provider'
 
-const main = []
+const THEME = `
+  const media = matchMedia('(prefers-color-scheme: dark)')
+  const apply = () => document.documentElement.classList.toggle('dark', media.matches)
+  apply()
+  media.addEventListener('change', apply)
+`
 
-const social = []
-
-export default function Layout({ children }: { children: ReactNode }) {
-  const router = useRouter()
-
-  const { token } = useTokenStore()
-
-  const option = useMemo(() => {
-    if (token) {
-      return {
-        sign: 'Sair',
-        onSign: () => {}
-      }
-    }
-
-    return {
-      sign: 'Entrar',
-      onSign: () => router.push('/sign')
-    }
-  }, [token, router])
-
-  const navigation = useMemo(() => {
-    if (token) {
-      return []
-    }
-
-    return []
-  }, [token])
+export default async function Layout({ children }: { children: ReactNode }) {
+  const locale = await getLocale()
 
   return (
     <html
-      lang='en'
-      class={`h-full bg-white dark:bg-gray-950 scheme-light dark:scheme-dark ${Font.className}`}>
-      <body class='h-full flex flex-col'>
-        <Provider>
-          <Header
-            option={{
-              url: '/',
-              name: 'Adote',
-              children: '',
-              sign: option
-            }}
-            navigation={navigation}
-          />
-          <main class='flex-1'>{children}</main>
-          <Footer
-            main={[]}
-            social={[]}
-            message={''}
-          />
-        </Provider>
+      lang={locale}
+      class={`bg-primary scheme-light dark:scheme-dark ${Font.className}`}
+      suppressHydrationWarning>
+      <head>
+        <Script
+          id='theme'
+          strategy='beforeInteractive'>
+          {THEME}
+        </Script>
+      </head>
+      <body class='min-h-dvh'>
+        <NextIntlClientProvider>
+          <Provider>{children}</Provider>
+        </NextIntlClientProvider>
       </body>
     </html>
   )
