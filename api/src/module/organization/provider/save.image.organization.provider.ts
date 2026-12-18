@@ -4,7 +4,7 @@ import { isNil } from 'lodash-es'
 import { Types } from 'mongoose'
 
 import { ImageProvider } from '@/module/image/provider'
-import { ImageKind } from '@/module/image/type/image'
+import { ImageKind } from '@/module/image/type/image.kind'
 
 import { OrganizationResponse } from '../organization.response'
 import { OrganizationRepository } from '../repository/organization.repository'
