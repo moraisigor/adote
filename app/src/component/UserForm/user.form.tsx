@@ -17,6 +17,7 @@ import {
   InputMask,
   Text
 } from '@hollowsoft/estopinha'
+import { useTranslations } from 'next-intl'
 
 import { AvatarImage } from '@/component/AvatarImage'
 import { CitySelect } from '@/component/CitySelect'
@@ -52,6 +53,8 @@ const local = (phone?: string) => (phone ? national(digits(phone).slice(-DIGITS)
 const link = (value: string) => (HANDLE.test(value) ? `https://instagram.com/${value.slice(1)}` : value)
 
 export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormProps) => {
+  const t = useTranslations('UserForm')
+
   const photo = useUpload(ImageKind.USER, user.image ? [user.image] : [])
 
   const [current] = photo.items
@@ -126,11 +129,11 @@ export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormPro
       onSubmit={onSubmit}
       onChange={() => setSaved(false)}>
       <div class='border-b border-border pb-6'>
-        <Head>Sua conta</Head>
-        <Text class='mt-1'>Você entra com o celular {local(user.phone)}.</Text>
+        <Head>{t('head')}</Head>
+        <Text class='mt-1'>{t('description', { phone: local(user.phone) })}</Text>
       </div>
       <FormSet class='mt-8'>
-        <FormLegend>Foto</FormLegend>
+        <FormLegend>{t('photo.legend')}</FormLegend>
         <div class='mt-3'>
           <AvatarImage
             name={name || user.name}
@@ -144,14 +147,14 @@ export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormPro
           <p
             role='alert'
             class='mt-3 text-base/6 text-red-600 sm:text-sm/6 dark:text-red-500'>
-            A foto não foi enviada. Toque nela para tentar de novo ou escolha outra.
+            {t('photo.error')}
           </p>
         )}
       </FormSet>
       <FormSet class='mt-8'>
         <FormGroup>
           <FormElement>
-            <FormLabel>Nome</FormLabel>
+            <FormLabel>{t('name.label')}</FormLabel>
             <Input
               name='name'
               autoComplete='name'
@@ -162,17 +165,15 @@ export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormPro
               onChange={(e) => setName(e.target.value)}
             />
             {submit && error.name && (
-              <FormError>
-                O nome precisa ter de {MIN} a {MAX} letras.
-              </FormError>
+              <FormError>{t('name.error', { min: MIN, max: MAX })}</FormError>
             )}
           </FormElement>
           <FormElement>
-            <FormLabel>Cidade</FormLabel>
-            <FormDescription>Seus posts novos começam nessa cidade.</FormDescription>
+            <FormLabel>{t('city.label')}</FormLabel>
+            <FormDescription>{t('city.description')}</FormDescription>
             <CitySelect
               max={1}
-              title='Cidade'
+              title={t('city.label')}
               value={location}
               onChange={(e) => {
                 setLocation(e)
@@ -183,11 +184,11 @@ export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormPro
         </FormGroup>
       </FormSet>
       <FormSet class='mt-8'>
-        <FormLegend>Contato</FormLegend>
-        <Text class='mt-1'>Aparece nos seus posts, para quem quer adotar. Todos são opcionais.</Text>
+        <FormLegend>{t('contact.legend')}</FormLegend>
+        <Text class='mt-1'>{t('contact.description')}</Text>
         <FormGroup class='mt-6'>
           <FormElement>
-            <FormLabel>WhatsApp</FormLabel>
+            <FormLabel>{t('phone.label')}</FormLabel>
             <InputMask
               mask='(__) _____-____'
               replacement={{ _: /\d/ }}
@@ -199,10 +200,10 @@ export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormPro
               invalid={submit && error.phone}
               onChange={(e) => setPhone(e.target.value)}
             />
-            {submit && error.phone && <FormError>Digite o DDD e o celular, 11 dígitos.</FormError>}
+            {submit && error.phone && <FormError>{t('phone.error')}</FormError>}
           </FormElement>
           <FormElement>
-            <FormLabel>E-mail</FormLabel>
+            <FormLabel>{t('mail.label')}</FormLabel>
             <Input
               name='mail'
               type='email'
@@ -211,20 +212,20 @@ export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormPro
               invalid={submit && error.mail}
               onChange={(e) => setMail(e.target.value)}
             />
-            {submit && error.mail && <FormError>Digite um e-mail válido.</FormError>}
+            {submit && error.mail && <FormError>{t('mail.error')}</FormError>}
           </FormElement>
           <FormElement>
-            <FormLabel>Instagram ou site</FormLabel>
+            <FormLabel>{t('social.label')}</FormLabel>
             <Input
               name='social'
               autoCapitalize='none'
               autoComplete='url'
-              placeholder='@seuperfil ou seusite.com.br'
+              placeholder={t('social.placeholder')}
               value={social}
               invalid={submit && error.social}
               onChange={(e) => setSocial(e.target.value)}
             />
-            {submit && error.social && <FormError>Digite o @ do Instagram ou o endereço do site.</FormError>}
+            {submit && error.social && <FormError>{t('social.error')}</FormError>}
           </FormElement>
         </FormGroup>
       </FormSet>
@@ -232,19 +233,19 @@ export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormPro
         <Button
           type='submit'
           disabled={pending || photo.uploading}>
-          {pending ? 'Salvando…' : photo.uploading ? 'Enviando foto…' : 'Salvar'}
+          {pending ? t('saving') : photo.uploading ? t('photo.uploading') : t('save')}
         </Button>
         {isImageError || isSaveError ? (
           <p
             role='alert'
             class='text-base/6 text-red-600 sm:mr-auto sm:text-sm/6 dark:text-red-500'>
-            Não foi possível salvar. Tente de novo.
+            {t('error')}
           </p>
         ) : (
           <p
             role='status'
             class='text-base/6 text-secondary sm:mr-auto sm:text-sm/6'>
-            {saved && 'Alterações salvas.'}
+            {saved && t('saved')}
           </p>
         )}
       </div>
