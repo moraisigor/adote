@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
-import { APP_FILTER, APP_GUARD, RouterModule } from '@nestjs/core'
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, RouterModule } from '@nestjs/core'
 import { EventEmitterModule } from '@nestjs/event-emitter'
 import { MongooseModule } from '@nestjs/mongoose'
 import { ScheduleModule } from '@nestjs/schedule'
@@ -34,6 +34,7 @@ import { validate } from './env.configuration'
 import { RepositoryConfigFactory } from './repository.config.factory'
 import { RequestConfigFactory } from './request.config.factory'
 import { RouteConfig } from './router.config.factory'
+import { DuplicateInterceptor } from '@/interceptor/duplicate.interceptor'
 
 @Module({
   imports: [
@@ -76,7 +77,8 @@ import { RouteConfig } from './router.config.factory'
     { provide: APP_GUARD, useClass: TokenGuard },
     { provide: APP_GUARD, useClass: PermissionGuard },
     { provide: APP_GUARD, useClass: OrganizationPermissionGuard },
-    { provide: APP_FILTER, useClass: SentryGlobalFilter }
+    { provide: APP_FILTER, useClass: SentryGlobalFilter },
+    { provide: APP_INTERCEPTOR, useClass: DuplicateInterceptor }
   ]
 })
 export class AppModule {}
