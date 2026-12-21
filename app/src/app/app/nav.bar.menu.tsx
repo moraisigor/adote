@@ -1,3 +1,5 @@
+// TODO: need review
+
 'use client'
 
 import type { FunctionComponent } from 'react'
@@ -16,14 +18,23 @@ import {
   NavBarSection,
   NavBarSpacer
 } from '@hollowsoft/estopinha'
+import { useTranslations } from 'next-intl'
 
 type NavBarMenuProps = {
   user?: {
     name?: string
+    image?: string
   }
+  onSignOut?: () => void
 }
 
-export const NavBarMenu: FunctionComponent<NavBarMenuProps> = ({ user, ...props }: NavBarMenuProps) => {
+export const NavBarMenu: FunctionComponent<NavBarMenuProps> = ({
+  user,
+  onSignOut,
+  ...props
+}: NavBarMenuProps) => {
+  const t = useTranslations('NavBarMenu')
+
   return (
     <NavBar {...props}>
       <NavBarSpacer />
@@ -31,19 +42,22 @@ export const NavBarMenu: FunctionComponent<NavBarMenuProps> = ({ user, ...props 
         {user && (
           <DropDown>
             <DropDownButton as={NavBarItem}>
-              <AvatarView name={user.name} />
+              <AvatarView
+                name={user.name}
+                image={user.image}
+              />
             </DropDownButton>
             <DropDownMenu
               class='min-w-64'
               anchor='bottom end'>
-              <DropDownItem href='/account'>
+              <DropDownItem href='/app/user'>
                 <UserIcon />
-                <DropDownLabel>Conta</DropDownLabel>
+                <DropDownLabel>{t('account')}</DropDownLabel>
               </DropDownItem>
               <DropDownDivider />
-              <DropDownItem href='/logout'>
+              <DropDownItem onClick={onSignOut}>
                 <ArrowRightStartOnRectangleIcon />
-                <DropDownLabel>Sair</DropDownLabel>
+                <DropDownLabel>{t('signOut')}</DropDownLabel>
               </DropDownItem>
             </DropDownMenu>
           </DropDown>
