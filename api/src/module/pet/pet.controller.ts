@@ -9,8 +9,12 @@ import {
   GetPetParam,
   ListPetRequest,
   RemovePetParam,
+  SaveImagePetParam,
+  SaveImagePetRequest,
   SavePetParam,
-  SavePetRequest
+  SavePetRequest,
+  SaveStatePetParam,
+  SaveStatePetRequest
 } from './pet.request'
 import type { PetResponse, RemovePetResponse } from './pet.response'
 import { PetProvider } from './provider'
@@ -59,6 +63,36 @@ export class PetController {
     } = session
 
     return this.provider.save.run(id, request, user)
+  }
+
+  @Put(':id/image')
+  image(
+    @Param() param: SaveImagePetParam,
+    @Body() request: SaveImagePetRequest,
+    @Current() session: Session
+  ): Promise<PetResponse> {
+    const { id } = param
+    const { image } = request
+    const {
+      user: { id: user }
+    } = session
+
+    return this.provider.image.run(id, image, user)
+  }
+
+  @Put(':id/state')
+  state(
+    @Param() param: SaveStatePetParam,
+    @Body() request: SaveStatePetRequest,
+    @Current() session: Session
+  ): Promise<PetResponse> {
+    const { id } = param
+    const { state } = request
+    const {
+      user: { id: user }
+    } = session
+
+    return this.provider.state.run(id, state, user)
   }
 
   @Delete(':id')
