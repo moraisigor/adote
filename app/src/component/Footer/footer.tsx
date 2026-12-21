@@ -1,4 +1,9 @@
+// TODO: need review
 import type { ComponentProps, ComponentType, FunctionComponent, SVGProps } from 'react'
+
+import { useTranslations } from 'next-intl'
+
+import { LocaleSelect } from '@/component/LocaleSelect'
 
 type FooterProps = {
   main: {
@@ -14,20 +19,23 @@ type FooterProps = {
 } & ComponentProps<'div'>
 
 export const Footer: FunctionComponent<FooterProps> = ({ main, social, message, ...props }: FooterProps) => {
+  const t = useTranslations('Footer')
+
   return (
+    // the deep cerulean bar takes the dark tokens, so the locale field reads light on it in both modes
     <footer
       {...props}
-      class='bg-white dark:bg-green-500'>
-      <div class='mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8'>
+      class='dark bg-cerulean-900'>
+      <div class='mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8'>
         <nav
           class='-mb-6 flex flex-wrap justify-center gap-x-12 gap-y-3 text-sm/6'
-          aria-label='footer'>
+          aria-label={t('navigation')}>
           {main.map((e) => {
             const { url, name } = e
 
             return (
               <a
-                class='text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
+                class='text-white/75 hover:text-white'
                 key={name}
                 href={url}>
                 {name}
@@ -41,7 +49,7 @@ export const Footer: FunctionComponent<FooterProps> = ({ main, social, message, 
 
             return (
               <a
-                class='text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white'
+                class='text-white/75 hover:text-white'
                 key={name}
                 href={url}>
                 <span class='sr-only'>{name}</span>
@@ -53,7 +61,10 @@ export const Footer: FunctionComponent<FooterProps> = ({ main, social, message, 
             )
           })}
         </div>
-        <p class='mt-10 text-center text-sm/6 text-gray-600 dark:text-gray-400'>{message}</p>
+        <p class='mt-10 text-center text-sm/6 text-white/75'>{message}</p>
+        <div class='mx-auto mt-6 max-w-48'>
+          <LocaleSelect />
+        </div>
       </div>
     </footer>
   )
