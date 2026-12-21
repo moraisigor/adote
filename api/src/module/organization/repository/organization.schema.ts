@@ -1,3 +1,4 @@
+// TODO: need review
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose'
 
 import { SchemaTypes, type HydratedDocument, type MergeType, type Types } from 'mongoose'
@@ -44,7 +45,7 @@ export class Organization {
 
 export const OrganizationSchema = SchemaFactory.createForClass(Organization)
 
-OrganizationSchema.index({ name: 1 }, { unique: true })
+OrganizationSchema.index({ name: 1 }, { unique: true, collation: { locale: 'pt', strength: 2 } })
 
 OrganizationSchema.index({ document: 1 }, { unique: true, sparse: true })
 
