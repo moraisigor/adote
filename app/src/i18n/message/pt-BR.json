@@ -74,47 +74,6 @@
     },
     "call": "{poster} vai ligar ou mandar mensagem para o número <strong>{phone}</strong>."
   },
-  "ContactPage": {
-    "head": "Fale com a Adote",
-    "description": "Dúvidas, sugestões, parcerias ou um problema no site. A resposta chega no seu <nowrap>e-mail</nowrap>.",
-    "name": {
-      "label": "Nome",
-      "error": "O nome precisa ter de {min} a {max} letras."
-    },
-    "mail": {
-      "label": "E-mail",
-      "error": "Digite um e-mail válido, para podermos responder."
-    },
-    "subject": {
-      "label": "Assunto",
-      "placeholder": "Escolha um assunto",
-      "error": "Escolha um assunto.",
-      "option": {
-        "adoption": "Adoção",
-        "organization": "Abrigos e ONGs",
-        "problem": "Problema no site",
-        "other": "Outro"
-      }
-    },
-    "text": {
-      "label": "Mensagem",
-      "error": "Escreva pelo menos {min} letras."
-    },
-    "send": "Enviar mensagem",
-    "sending": "Enviando…",
-    "error": {
-      "limit": "Você enviou muitas mensagens. Tente de novo daqui a uma hora.",
-      "fail": "Não foi possível enviar. Tente de novo."
-    },
-    "sent": {
-      "head": "Mensagem enviada",
-      "text": "Obrigado por escrever. A resposta vai para <strong>{mail}</strong>.",
-      "again": "Enviar outra mensagem"
-    }
-  },
-  "SiteLayout": {
-    "contact": "Contato"
-  },
   "Footer": {
     "navigation": "Rodapé"
   },
@@ -200,8 +159,7 @@
     "signOut": "Sair",
     "menu": "Menu",
     "signIn": "Entrar",
-    "post": "Anunciar um pet",
-    "contact": "Contato"
+    "post": "Anunciar um pet"
   },
   "PrivacyNotice": {
     "accept": "Aceitar",
@@ -264,7 +222,7 @@
     "reviewCount": "{count, plural, one {organização para revisar} other {organizações para revisar}}",
     "state": {
       "review": "Em análise",
-      "rejected": "Recusada"
+      "deny": "Recusada"
     }
   },
   "HomePage": {
@@ -380,7 +338,7 @@
       "cancel": "Cancelar pedido",
       "close": "Entendi"
     },
-    "rejected": {
+    "deny": {
       "title": "{name} foi recusada",
       "description": "A equipe do Adote deixou este motivo. Remova o pedido para enviar de novo com os dados corrigidos.",
       "remove": "Remover pedido"

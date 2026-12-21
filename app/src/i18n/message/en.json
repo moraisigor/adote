@@ -74,47 +74,6 @@
     },
     "call": "{poster} will call or text you at <strong>{phone}</strong>."
   },
-  "ContactPage": {
-    "head": "Contact Adote",
-    "description": "Questions, suggestions, partnerships or a problem with the site. The reply goes to your <nowrap>email</nowrap>.",
-    "name": {
-      "label": "Name",
-      "error": "Your name must be {min} to {max} letters long."
-    },
-    "mail": {
-      "label": "Email",
-      "error": "Enter a valid email so we can reply."
-    },
-    "subject": {
-      "label": "Subject",
-      "placeholder": "Choose a subject",
-      "error": "Choose a subject.",
-      "option": {
-        "adoption": "Adoption",
-        "organization": "Shelters and NGOs",
-        "problem": "Problem with the site",
-        "other": "Other"
-      }
-    },
-    "text": {
-      "label": "Message",
-      "error": "Write at least {min} letters."
-    },
-    "send": "Send message",
-    "sending": "Sending…",
-    "error": {
-      "limit": "You've sent too many messages. Try again in an hour.",
-      "fail": "Couldn't send. Try again."
-    },
-    "sent": {
-      "head": "Message sent",
-      "text": "Thanks for writing. The reply will go to <strong>{mail}</strong>.",
-      "again": "Send another message"
-    }
-  },
-  "SiteLayout": {
-    "contact": "Contact"
-  },
   "Footer": {
     "navigation": "Footer"
   },
@@ -200,8 +159,7 @@
     "signOut": "Sign out",
     "menu": "Menu",
     "signIn": "Sign in",
-    "post": "List a pet",
-    "contact": "Contact"
+    "post": "List a pet"
   },
   "PrivacyNotice": {
     "accept": "Accept",
@@ -264,7 +222,7 @@
     "reviewCount": "{count, plural, one {organization to review} other {organizations to review}}",
     "state": {
       "review": "In review",
-      "rejected": "Rejected"
+      "deny": "Rejected"
     }
   },
   "HomePage": {
@@ -380,7 +338,7 @@
       "cancel": "Cancel request",
       "close": "Got it"
     },
-    "rejected": {
+    "deny": {
       "title": "{name} was rejected",
       "description": "The Adote team left this reason. Remove the request to send it again with the details fixed.",
       "remove": "Remove request"
