@@ -14,9 +14,17 @@ import {
   PlusIcon,
   UserIcon
 } from '@heroicons/react/16/solid'
-import { BuildingOfficeIcon, HeartIcon, HomeIcon, InboxIcon, Squares2X2Icon } from '@heroicons/react/20/solid'
+import {
+  BuildingOfficeIcon,
+  HeartIcon,
+  HomeIcon,
+  InboxIcon,
+  ShieldCheckIcon,
+  Squares2X2Icon
+} from '@heroicons/react/20/solid'
 import {
   AvatarView,
+  BadgeView,
   DropDown,
   DropDownButton,
   DropDownDivider,
@@ -35,14 +43,18 @@ import { useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
 
 import type { Organization } from '@/type/organization'
+import { OrganizationState } from '@/type/organization.state'
+import { Role } from '@/type/role'
 
 import { useAmountAdopter } from '@/http/adopter'
+import { useAmountReviewOrganization } from '@/http/organization'
 
 type SideBarMenuProps = {
   user?: {
     name?: string
     phone: string
     image?: string
+    role: Role
   }
   current?: Organization
   organization?: Organization[]
@@ -69,6 +81,11 @@ export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
 
   // the same scope as the requests page: the user's own, or the organization's when acting as one
   const { data: count } = useAmountAdopter({ organization: current?.id })
+
+  // the platform manager reviews new organizations
+  const manager = user?.role === Role.MANAGER
+
+  const { data: review } = useAmountReviewOrganization(manager)
 
   const at = (href: string) => path === href || path.startsWith(`${href}/`)
 
@@ -125,7 +142,7 @@ export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
                 )}
               </DropDownItem>
               {organization?.map((e) => {
-                const { id, name, image } = e
+                const { id, name, image, state } = e
 
                 return (
                   <DropDownItem
@@ -141,6 +158,14 @@ export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
                     {id === current?.id && (
                       <span class='col-start-5'>
                         <CheckIcon class='size-4' />
+                      </span>
+                    )}
+                    {/* not active yet: the click opens its notice instead of switching */}
+                    {state !== OrganizationState.APPROVE && (
+                      <span class='col-start-5'>
+                        <BadgeView color={state === OrganizationState.DENY ? 'red' : 'zinc'}>
+                          {t(`state.${state}`)}
+                        </BadgeView>
                       </span>
                     )}
                   </DropDownItem>
@@ -196,6 +221,21 @@ export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
             <HeartIcon />
             <SideBarLabel>{t('fav')}</SideBarLabel>
           </SideBarItem>
+          {manager && (
+            <SideBarItem
+              href='/app/review'
+              current={at('/app/review')}>
+              <ShieldCheckIcon />
+              <SideBarLabel>{t('review')}</SideBarLabel>
+              {review !== undefined && review > 0 && (
+                <span class='ml-auto rounded-full bg-text-primary/5 px-2 text-xs/5 font-medium text-primary tabular-nums dark:bg-text-primary/10'>
+                  <span class='sr-only'>, </span>
+                  {review}
+                  <span class='sr-only'> {t('reviewCount', { count: review })}</span>
+                </span>
+              )}
+            </SideBarItem>
+          )}
           {current && (
             <SideBarItem
               href='/app/organization'
