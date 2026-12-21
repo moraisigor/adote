@@ -12,10 +12,12 @@ export class CreateOrganizationProvider {
   constructor(private readonly repository: OrganizationRepository) {}
 
   async run(request: CreateOrganizationRequest, current: string): Promise<OrganizationResponse> {
-    const { name } = request
+    const { key, name, document } = request
 
     const organization = await this.repository.create({
+      key,
       name,
+      document,
       member: [
         {
           user: new Types.ObjectId(current),

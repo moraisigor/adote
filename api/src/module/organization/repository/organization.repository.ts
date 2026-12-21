@@ -35,6 +35,10 @@ export class OrganizationRepository {
     return Boolean(result)
   }
 
+  count(query: QueryFilter<Organization>): Promise<number> {
+    return this.model.countDocuments(query).exec()
+  }
+
   distinct<K extends keyof mongo.WithId<Organization>>(
     property: K,
     query?: QueryFilter<Organization>,
@@ -76,7 +80,9 @@ export class OrganizationRepository {
   }
 
   create(organization: {
+    key: string
     name: string
+    document: string
     member: {
       user: Types.ObjectId
       role: OrganizationRole
