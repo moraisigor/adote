@@ -1,16 +1,20 @@
+// TODO: need review
+
 'use client'
 
 import type { FunctionComponent } from 'react'
 
+import { useClose } from '@headlessui/react'
 import {
   ArrowRightStartOnRectangleIcon,
+  CheckIcon,
   ChevronDownIcon,
   ChevronUpIcon,
-  Cog8ToothIcon,
+  Cog6ToothIcon,
   PlusIcon,
   UserIcon
 } from '@heroicons/react/16/solid'
-import { HomeIcon, Square2StackIcon, TicketIcon } from '@heroicons/react/20/solid'
+import { BuildingOfficeIcon, HeartIcon, HomeIcon, InboxIcon, Squares2X2Icon } from '@heroicons/react/20/solid'
 import {
   AvatarView,
   DropDown,
@@ -27,21 +31,24 @@ import {
   SideBarLabel,
   SideBarSection
 } from '@hollowsoft/estopinha'
+import { useTranslations } from 'next-intl'
+import { usePathname } from 'next/navigation'
+
+import type { Organization } from '@/type/organization'
+
+import { useAmountAdopter } from '@/http/adopter'
 
 type SideBarMenuProps = {
   user?: {
     name?: string
     phone: string
+    image?: string
   }
-  current?: {
-    id: string
-    name: string
-  }
-  organization?: {
-    id: string
-    name: string
-  }[]
-  onOrganizationChange?: (organization: string) => void
+  current?: Organization
+  organization?: Organization[]
+  onOrganizationChange?: (organization?: string) => void
+  onOrganizationCreate?: () => void
+  onSignOut?: () => void
 }
 
 export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
@@ -49,48 +56,108 @@ export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
   current,
   organization,
   onOrganizationChange,
+  onOrganizationCreate,
+  onSignOut,
   ...props
 }: SideBarMenuProps) => {
+  const t = useTranslations('SideBarMenu')
+
+  // on phones the menu lives in a drawer: picking an organization closes it; no-op on desktop
+  const close = useClose()
+
+  const path = usePathname()
+
+  // the same scope as the requests page: the user's own, or the organization's when acting as one
+  const { data: count } = useAmountAdopter({ organization: current?.id })
+
+  const at = (href: string) => path === href || path.startsWith(`${href}/`)
+
+  const onChange = (organization?: string) => {
+    close()
+    onOrganizationChange?.(organization)
+  }
+
+  const onCreate = () => {
+    close()
+    onOrganizationCreate?.()
+  }
+
   return (
     <SideBar {...props}>
       <SideBarHeader>
-        {current && (
+        {/* who the user is acting as: their personal space or one of their organizations */}
+        {user && (
           <DropDown>
             <DropDownButton
               as={SideBarItem}
-              key={current.id}
               class='lg:mb-2.5'>
-              <AvatarView name={current.name} />
-              <SideBarLabel>{current.name}</SideBarLabel>
+              {current ? (
+                <AvatarView
+                  square
+                  name={current.name}
+                  image={current.image}
+                />
+              ) : (
+                <AvatarView
+                  name={user.name}
+                  image={user.image}
+                />
+              )}
+              <SideBarLabel>{current?.name ?? t('personal')}</SideBarLabel>
               <ChevronDownIcon />
             </DropDownButton>
             <DropDownMenu
               class='min-w-80 lg:min-w-64'
               anchor='bottom start'>
-              <DropDownItem href='/teams/1/settings'>
-                <Cog8ToothIcon />
-                <DropDownLabel>Settings</DropDownLabel>
+              <DropDownItem
+                aria-current={!current || undefined}
+                onClick={() => onChange()}>
+                <AvatarView
+                  name={user.name}
+                  image={user.image}
+                />
+                <DropDownLabel>{t('personal')}</DropDownLabel>
+                {!current && (
+                  // wrapped: a direct svg child is taken as the item icon and pinned to the first column
+                  <span class='col-start-5'>
+                    <CheckIcon class='size-4' />
+                  </span>
+                )}
               </DropDownItem>
-              <DropDownDivider />
               {organization?.map((e) => {
-                const { id, name } = e
+                const { id, name, image } = e
 
                 return (
                   <DropDownItem
                     key={id}
-                    onClick={() => onOrganizationChange?.(id)}>
+                    aria-current={id === current?.id || undefined}
+                    onClick={() => onChange(id)}>
                     <AvatarView
-                      slot='icon'
+                      square
                       name={name}
+                      image={image}
                     />
                     <DropDownLabel>{name}</DropDownLabel>
+                    {id === current?.id && (
+                      <span class='col-start-5'>
+                        <CheckIcon class='size-4' />
+                      </span>
+                    )}
                   </DropDownItem>
                 )
               })}
               <DropDownDivider />
-              <DropDownItem href='/app/space/create'>
+              {current && (
+                <DropDownItem
+                  href='/app/organization'
+                  onClick={() => close()}>
+                  <Cog6ToothIcon />
+                  <DropDownLabel>{t('organizationData')}</DropDownLabel>
+                </DropDownItem>
+              )}
+              <DropDownItem onClick={onCreate}>
                 <PlusIcon />
-                <DropDownLabel>New team&hellip;</DropDownLabel>
+                <DropDownLabel>{t('organizationCreate')}</DropDownLabel>
               </DropDownItem>
             </DropDownMenu>
           </DropDown>
@@ -98,18 +165,45 @@ export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
       </SideBarHeader>
       <SideBarBody>
         <SideBarSection>
-          <SideBarItem href='/app/home'>
+          <SideBarItem
+            href='/app/home'
+            current={at('/app/home')}>
             <HomeIcon />
-            <SideBarLabel>Home</SideBarLabel>
+            <SideBarLabel>{t('home')}</SideBarLabel>
           </SideBarItem>
-          <SideBarItem href='/app/patient'>
-            <Square2StackIcon />
-            <SideBarLabel>Paciente</SideBarLabel>
+          <SideBarItem
+            href='/app/pet'
+            current={at('/app/pet')}>
+            <Squares2X2Icon />
+            <SideBarLabel>{t('pet')}</SideBarLabel>
           </SideBarItem>
-          <SideBarItem href='/app/appointment'>
-            <TicketIcon />
-            <SideBarLabel>Consulta</SideBarLabel>
+          <SideBarItem
+            href='/app/adopter'
+            current={at('/app/adopter')}>
+            <InboxIcon />
+            <SideBarLabel>{t('adopter')}</SideBarLabel>
+            {count !== undefined && count > 0 && (
+              <span class='ml-auto rounded-full bg-text-primary/5 px-2 text-xs/5 font-medium text-primary tabular-nums dark:bg-text-primary/10'>
+                <span class='sr-only'>, </span>
+                {count}
+                <span class='sr-only'> {t('adopterCount', { count })}</span>
+              </span>
+            )}
           </SideBarItem>
+          <SideBarItem
+            href='/app/fav'
+            current={at('/app/fav')}>
+            <HeartIcon />
+            <SideBarLabel>{t('fav')}</SideBarLabel>
+          </SideBarItem>
+          {current && (
+            <SideBarItem
+              href='/app/organization'
+              current={at('/app/organization')}>
+              <BuildingOfficeIcon />
+              <SideBarLabel>{t('organization')}</SideBarLabel>
+            </SideBarItem>
+          )}
         </SideBarSection>
       </SideBarBody>
       <SideBarFooter class='max-lg:hidden'>
@@ -119,15 +213,12 @@ export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
               <span class='flex min-w-0 items-center gap-3'>
                 <AvatarView
                   name={user.name}
+                  image={user.image}
                   class='size-10'
                 />
                 <span class='min-w-0'>
-                  <span class='block truncate text-sm/5 font-medium text-zinc-950 dark:text-white'>
-                    {user.name}
-                  </span>
-                  <span class='block truncate text-xs/5 font-normal text-zinc-500 dark:text-zinc-400'>
-                    {user.phone}
-                  </span>
+                  <span class='block truncate text-sm/5 font-medium text-primary'>{user.name}</span>
+                  <span class='block truncate text-xs/5 font-normal text-secondary'>{user.phone}</span>
                 </span>
               </span>
               <ChevronUpIcon />
@@ -135,14 +226,14 @@ export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
             <DropDownMenu
               class='min-w-64'
               anchor='top start'>
-              <DropDownItem href='/account'>
+              <DropDownItem href='/app/user'>
                 <UserIcon />
-                <DropDownLabel>Conta</DropDownLabel>
+                <DropDownLabel>{t('account')}</DropDownLabel>
               </DropDownItem>
               <DropDownDivider />
-              <DropDownItem href='/logout'>
+              <DropDownItem onClick={onSignOut}>
                 <ArrowRightStartOnRectangleIcon />
-                <DropDownLabel>Sair</DropDownLabel>
+                <DropDownLabel>{t('signOut')}</DropDownLabel>
               </DropDownItem>
             </DropDownMenu>
           </DropDown>
