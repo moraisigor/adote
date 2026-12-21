@@ -1,8 +1,9 @@
-import { ReactNode, useState, type ComponentProps, type FunctionComponent } from 'react'
+// TODO: need review
+import type { ComponentProps, FunctionComponent, ReactNode } from 'react'
 
-import { Dialog } from './dialog'
+import { useTranslations } from 'next-intl'
 
-import { AvatarIcon } from '../AvatarIcon'
+import { Menu } from './menu'
 
 type HeaderProps = {
   option: {
@@ -10,54 +11,29 @@ type HeaderProps = {
     name: string
     children: ReactNode
   }
-  navigation?: {
-    key: string
-    name: string
-  }[]
-  onNavigation?: (key: string) => void
 } & ComponentProps<'header'>
 
-export const Header: FunctionComponent<HeaderProps> = ({
-  option,
-  navigation,
-  onNavigation,
-  ...props
-}: HeaderProps) => {
+export const Header: FunctionComponent<HeaderProps> = ({ option, ...props }: HeaderProps) => {
+  const t = useTranslations('Header')
+
   const { url, name, children } = option
 
-  const [open, setOpen] = useState<boolean>(false)
-
   return (
+    // the deep cerulean bar takes the dark tokens, so the logo, avatar and focus ring read light on it in both modes
     <header
       {...props}
-      class='bg-indigo-600 dark:bg-indigo-900'>
+      class='dark bg-cerulean-900'>
       <nav
         class='mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8'
-        aria-label='global'>
-        <div class='flex'>
-          <a
-            class='-m-1.5 p-1.5'
-            href={url}>
-            <span class='sr-only'>{name}</span>
-            {children}
-          </a>
-        </div>
-        <div class='flex'>
-          <div
-            class='h-10 -m-1 -p-1'
-            onClick={() => setOpen(true)}>
-            <span class='sr-only'>open menu</span>
-            <AvatarIcon />
-          </div>
-        </div>
+        aria-label={t('navigation')}>
+        <a
+          class='-m-1.5 p-1.5'
+          href={url}>
+          <span class='sr-only'>{name}</span>
+          {children}
+        </a>
+        <Menu />
       </nav>
-      <Dialog
-        open={open}
-        option={option}
-        navigation={navigation}
-        setOpen={setOpen}
-        onNavigation={onNavigation}
-      />
     </header>
   )
 }

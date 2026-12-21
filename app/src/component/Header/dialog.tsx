@@ -1,7 +1,10 @@
+// TODO: need review
+
 import type { FunctionComponent, ReactNode } from 'react'
 
 import { Dialog as DialogComponent, DialogPanel } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
+import { useTranslations } from 'next-intl'
 
 type DialogProps = {
   open: boolean
@@ -25,12 +28,14 @@ export const Dialog: FunctionComponent<DialogProps> = ({
   setOpen,
   onNavigation
 }: DialogProps) => {
+  const t = useTranslations('Header')
+
   return (
     <DialogComponent
       open={open}
       onClose={setOpen}>
       <div class='fixed inset-0 z-50' />
-      <DialogPanel class='fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 dark:bg-gray-900 dark:sm:ring-gray-100/10'>
+      <DialogPanel class='fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-primary p-6 sm:max-w-sm sm:ring-1 sm:ring-border'>
         <div class='flex items-center justify-between'>
           <a
             class='-m-1.5 p-1.5'
@@ -39,10 +44,10 @@ export const Dialog: FunctionComponent<DialogProps> = ({
             {children}
           </a>
           <button
-            class='-m-2.5 rounded-md p-2.5 text-gray-700 dark:text-gray-400'
+            class='-m-2.5 rounded-md p-2.5 text-secondary'
             type='button'
             onClick={() => setOpen(false)}>
-            <span class='sr-only'>close menu</span>
+            <span class='sr-only'>{t('closeMenu')}</span>
             <XMarkIcon
               class='size-6'
               aria-hidden='true'
@@ -50,14 +55,14 @@ export const Dialog: FunctionComponent<DialogProps> = ({
           </button>
         </div>
         <div class='mt-6 flow-root'>
-          <div class='-my-6 divide-y divide-gray-500/10 dark:divide-gray-500/20'>
+          <div class='-my-6 divide-y divide-border'>
             <div class='space-y-2 py-6'>
               {navigation?.map((e) => {
                 const { key, name } = e
 
                 return (
                   <span
-                    class='-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5'
+                    class='-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-primary hover:bg-secondary'
                     key={key}
                     onClick={() => onNavigation?.(key)}>
                     {name}
