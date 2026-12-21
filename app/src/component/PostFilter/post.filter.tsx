@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl'
 import { CitySelect } from '@/component/CitySelect'
 import { ToggleGroup } from '@/component/ToggleGroup'
 
+import { Age } from '@/type/age'
 import { Gender } from '@/type/gender'
 import { Kind } from '@/type/kind'
 import type { Location } from '@/type/location'
@@ -18,6 +19,7 @@ export type Filter = {
   location: Location[]
   kind?: Kind
   gender?: Gender
+  age?: Age
 }
 
 type PostFilterProps = {
@@ -47,7 +49,7 @@ const Chip = ({ label, onRemove }: { label: string; onRemove: () => void }) => {
   )
 }
 
-// the city search stays in the bar and applies at once; species and sex live in a dialog that applies on "Ver pets"
+// the city search stays in the bar and applies at once; species, sex and age live in a dialog that applies on "Ver pets"
 export const PostFilter: FunctionComponent<PostFilterProps> = ({ value, onChange }: PostFilterProps) => {
   const t = useTranslations('PostFilter')
 
@@ -61,15 +63,21 @@ export const PostFilter: FunctionComponent<PostFilterProps> = ({ value, onChange
     { value: Gender.FEMALE, label: t('gender.female') }
   ]
 
+  const AGE = [
+    { value: Age.PUPPY, label: t('age.puppy') },
+    { value: Age.ADULT, label: t('age.adult') },
+    { value: Age.SENIOR, label: t('age.senior') }
+  ]
+
   const [open, setOpen] = useState(false)
 
-  const [draft, setDraft] = useState<Pick<Filter, 'kind' | 'gender'>>({})
+  const [draft, setDraft] = useState<Pick<Filter, 'kind' | 'gender' | 'age'>>({})
 
-  const count = (value.kind ? 1 : 0) + (value.gender ? 1 : 0)
+  const count = [value.kind, value.gender, value.age].filter(Boolean).length
 
   // the dialog starts from what the feed shows, so closing without applying discards the draft
   const onOpen = () => {
-    setDraft({ kind: value.kind, gender: value.gender })
+    setDraft({ kind: value.kind, gender: value.gender, age: value.age })
     setOpen(true)
   }
 
@@ -119,6 +127,12 @@ export const PostFilter: FunctionComponent<PostFilterProps> = ({ value, onChange
               onRemove={() => onChange({ ...value, gender: undefined })}
             />
           )}
+          {value.age && (
+            <Chip
+              label={name(AGE, value.age)}
+              onRemove={() => onChange({ ...value, age: undefined })}
+            />
+          )}
         </ul>
       )}
       <Dialog
@@ -148,11 +162,23 @@ export const PostFilter: FunctionComponent<PostFilterProps> = ({ value, onChange
               />
             </div>
           </fieldset>
+          <fieldset>
+            <legend class='text-base/6 font-medium text-primary sm:text-sm/6'>{t('age.label')}</legend>
+            <p class='mt-1 text-base/6 text-secondary sm:text-sm/6'>{t('age.hint')}</p>
+            <div class='mt-3'>
+              <ToggleGroup
+                label={t('age.label')}
+                value={draft.age}
+                options={AGE}
+                onChange={(age) => setDraft((e) => ({ ...e, age }))}
+              />
+            </div>
+          </fieldset>
         </DialogBody>
         <DialogAction>
           <Button
             plain
-            disabled={!draft.kind && !draft.gender}
+            disabled={!draft.kind && !draft.gender && !draft.age}
             onClick={() => setDraft({})}>
             {t('clear')}
           </Button>
