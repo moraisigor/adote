@@ -1,10 +1,21 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+// TODO: need review
+
+import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
+import { isAxiosError } from 'axios'
 
 import { Post } from '@/type/post'
 
-import { CreatePostRequest, ListPostRequest, SavePostRequest } from './request'
+import { ListPostRequest, SavePostRequest } from './request'
 
 import { client } from '../http.client'
+import { query } from '../query.client'
+
+const invalidate = () =>
+  Promise.all(
+    ['ListPetPage', 'GetPet', 'ListPostUser', 'ListPostPage'].map((e) =>
+      query.invalidateQueries({ queryKey: [e] })
+    )
+  )
 
 export const useListPost = (request: ListPostRequest) => {
   return useQuery({
@@ -13,17 +24,28 @@ export const useListPost = (request: ListPostRequest) => {
   })
 }
 
-export const useGetPost = (id: string) => {
-  return useQuery({
-    queryFn: () => client.get<Post>(`/post/${id}`).then((r) => r.data),
-    queryKey: ['GetPost', id]
+export const useListPostPage = (request: Omit<ListPostRequest, 'page'>) => {
+  return useInfiniteQuery({
+    queryFn: ({ pageParam }) =>
+      client
+        .get<Post[]>('/post', {
+          params: { ...request, page: pageParam },
+          paramsSerializer: { indexes: null }
+        })
+        .then((r) => r.data),
+    queryKey: ['ListPostPage', request],
+    initialPageParam: 1,
+    getNextPageParam: (last, _, page) => (last.length < request.amount ? undefined : page + 1)
   })
 }
 
-export const useCreatePost = () => {
-  return useMutation({
-    mutationFn: (post: CreatePostRequest) => client.post<Post>('/post', post).then((r) => r.data),
-    mutationKey: ['CreatePost']
+export const useGetPost = (id: string) => {
+  return useQuery({
+    queryFn: () => client.get<Post>(`/post/${id}`).then((r) => r.data),
+    queryKey: ['GetPost', id],
+    // a pet that is gone or not public answers 404 (400 for a malformed id), which a retry won't change
+    retry: (count, error) =>
+      !(isAxiosError(error) && [400, 404].includes(error.response?.status ?? 0)) && count < 3
   })
 }
 
@@ -31,7 +53,8 @@ export const useSavePost = () => {
   return useMutation({
     mutationFn: ({ id, post }: { id: string; post: SavePostRequest }) =>
       client.put<Post>(`/post/${id}`, post).then((r) => r.data),
-    mutationKey: ['SavePost']
+    mutationKey: ['SavePost'],
+    onSuccess: invalidate
   })
 }
 
