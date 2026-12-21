@@ -7,9 +7,9 @@ import type { Pet } from '@/type/pet'
 import { Precision } from '@/type/precision'
 import type { Size } from '@/type/size'
 
-// whole months from birth to now; birth is a calendar day sent as utc midnight
-const month = (birth: string, now: Date = new Date()) => {
-  const date = new Date(birth)
+// whole months from the birth date to now; it is a calendar day sent as utc midnight
+const month = (age: string, now: Date = new Date()) => {
+  const date = new Date(age)
 
   const count =
     (now.getFullYear() - date.getUTCFullYear()) * 12 +
@@ -28,9 +28,9 @@ export const usePetLabel = () => {
   const size = (value: Size) => t(`size.${value}`)
   const gender = (value: Gender) => t(`gender.${value}`)
 
-  // "2 anos e 3 meses"; an estimated birth rounds to years and reads "cerca de 2 anos"
-  const age = ({ birth, precision }: Pick<Pet, 'birth' | 'precision'>) => {
-    const count = month(birth)
+  // "2 anos e 3 meses"; an estimated age rounds to years and reads "cerca de 2 anos"
+  const age = ({ age, precision }: Pick<Pet, 'age' | 'precision'>) => {
+    const count = month(age)
 
     const year = Math.floor(count / 12)
     const rest = count % 12
