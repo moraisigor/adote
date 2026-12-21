@@ -7,6 +7,7 @@ import { HeartIcon as HeartOutlineIcon } from '@heroicons/react/24/outline'
 import { HeartIcon } from '@heroicons/react/24/solid'
 import { Button } from '@hollowsoft/estopinha'
 import { isAxiosError } from 'axios'
+import { useTranslations } from 'next-intl'
 
 import { useAddFav, useRemoveFav } from '@/http/fav'
 import { useGetCurrentUser } from '@/http/user'
@@ -15,18 +16,15 @@ type PetSaveProps = {
   id: string
 }
 
-const message = (error: unknown) => {
-  if (isAxiosError(error) && error.response?.status === 400) {
-    return 'Você já salvou 100 pets.'
-  }
-
-  return 'Não foi possível salvar.'
-}
+// the api answers 400 once the fav list is full
+const full = (error: unknown) => isAxiosError(error) && error.response?.status === 400
 
 const icon = 'size-5 sm:size-4'
 
 // a signed-out visitor signs in first and comes back to this pet
 export const PetSave: FunctionComponent<PetSaveProps> = ({ id }: PetSaveProps) => {
+  const t = useTranslations('PetSave')
+
   const { data: user, isPending: isUserPending } = useGetCurrentUser()
 
   const add = useAddFav()
@@ -43,7 +41,7 @@ export const PetSave: FunctionComponent<PetSaveProps> = ({ id }: PetSaveProps) =
           data-slot='icon'
           class={icon}
         />
-        Salvar
+        {t('save')}
       </Button>
     )
   }
@@ -71,7 +69,7 @@ export const PetSave: FunctionComponent<PetSaveProps> = ({ id }: PetSaveProps) =
         {saved ? (
           <HeartIcon
             data-slot='icon'
-            class={`${icon} text-primary!`}
+            class={`${icon} text-tangerine-600! dark:text-tangerine-400!`}
           />
         ) : (
           <HeartOutlineIcon
@@ -79,13 +77,13 @@ export const PetSave: FunctionComponent<PetSaveProps> = ({ id }: PetSaveProps) =
             class={icon}
           />
         )}
-        {saved ? 'Salvo' : 'Salvar'}
+        {saved ? t('saved') : t('save')}
       </Button>
       {error && (
         <p
           role='alert'
           class='text-sm/5 text-red-600 dark:text-red-500'>
-          {message(error)}
+          {full(error) ? t('errorFull') : t('error')}
         </p>
       )}
     </div>
