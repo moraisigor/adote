@@ -1,2 +1,67 @@
+/* TODO: need review */
+
 @import 'tailwindcss';
 @import '@hollowsoft/estopinha';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cerulean-50: oklch(97.5% 0.014 228);
+  --color-cerulean-100: oklch(94.5% 0.03 228);
+  --color-cerulean-200: oklch(89% 0.058 229);
+  --color-cerulean-300: oklch(81% 0.09 230);
+  --color-cerulean-400: oklch(72% 0.115 231);
+  --color-cerulean-500: oklch(63% 0.122 232);
+  --color-cerulean-600: oklch(54.8% 0.112 232.4);
+  --color-cerulean-700: oklch(47.5% 0.096 233);
+  --color-cerulean-800: oklch(40.5% 0.08 234);
+  --color-cerulean-900: oklch(34% 0.064 235);
+  --color-cerulean-950: oklch(25% 0.046 236);
+
+  --color-tangerine-50: oklch(98% 0.016 78);
+  --color-tangerine-100: oklch(95.5% 0.034 74);
+  --color-tangerine-200: oklch(91% 0.07 69);
+  --color-tangerine-300: oklch(85.5% 0.11 64);
+  --color-tangerine-400: oklch(79% 0.148 61);
+  --color-tangerine-500: oklch(72.2% 0.168 58.5);
+  --color-tangerine-600: oklch(64% 0.155 53);
+  --color-tangerine-700: oklch(54% 0.138 48);
+  --color-tangerine-800: oklch(46% 0.116 45);
+  --color-tangerine-900: oklch(38.5% 0.092 44);
+  --color-tangerine-950: oklch(27.5% 0.064 42);
+
+  /* the kit's orange variants render in tangerine */
+  --color-orange-50: var(--color-tangerine-50);
+  --color-orange-100: var(--color-tangerine-100);
+  --color-orange-200: var(--color-tangerine-200);
+  --color-orange-300: var(--color-tangerine-300);
+  --color-orange-400: var(--color-tangerine-400);
+  --color-orange-500: var(--color-tangerine-500);
+  --color-orange-600: var(--color-tangerine-600);
+  --color-orange-700: var(--color-tangerine-700);
+  --color-orange-800: var(--color-tangerine-800);
+  --color-orange-900: var(--color-tangerine-900);
+  --color-orange-950: var(--color-tangerine-950);
+
+  --color-accent: var(--color-cerulean-600);
+}
+
+@layer theme {
+  .dark {
+    --color-accent: var(--color-cerulean-400);
+  }
+}
+
+@layer base {
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-tangerine-300) 50%, transparent);
+  }
+
+  .dark ::selection {
+    background-color: color-mix(in oklab, var(--color-tangerine-500) 30%, transparent);
+  }
+
+  :where(input, textarea) {
+    caret-color: var(--color-accent);
+  }
+}
