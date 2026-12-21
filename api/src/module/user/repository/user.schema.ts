@@ -34,11 +34,11 @@ export class User {
   @Prop({ type: String })
   image?: string
 
-  @Prop({ type: Contact })
-  contact?: Contact
-
   @Prop({ type: [{ type: SchemaTypes.ObjectId, ref: 'Pet' }], default: [] })
   fav!: Types.ObjectId[]
+
+  @Prop({ type: Contact })
+  contact?: Contact
 
   @Prop({ type: SchemaTypes.ObjectId, ref: 'Location' })
   location?: Types.ObjectId
