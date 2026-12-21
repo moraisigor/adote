@@ -51,7 +51,7 @@ export const OrganizationNotice: FunctionComponent<OrganizationNoticeProps> = ({
     })
   }
 
-  const rejected = organization?.state === OrganizationState.REJECTED
+  const deny = organization?.state === OrganizationState.DENY
 
   const date = organization
     ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(new Date(organization.create))
@@ -62,10 +62,10 @@ export const OrganizationNotice: FunctionComponent<OrganizationNoticeProps> = ({
       open={open}
       onClose={close}>
       {organization &&
-        (rejected ? (
+        (deny ? (
           <>
-            <AlertTitle>{t('rejected.title', { name: organization.name })}</AlertTitle>
-            <AlertDescription>{t('rejected.description')}</AlertDescription>
+            <AlertTitle>{t('deny.title', { name: organization.name })}</AlertTitle>
+            <AlertDescription>{t('deny.description')}</AlertDescription>
             {organization.reason && (
               <blockquote class='mt-4 rounded-lg bg-text-primary/5 px-4 py-3 text-base/6 text-primary sm:text-sm/6 dark:bg-text-primary/10'>
                 {organization.reason}
@@ -86,7 +86,7 @@ export const OrganizationNotice: FunctionComponent<OrganizationNoticeProps> = ({
         </p>
       )}
       <AlertAction>
-        {rejected ? (
+        {deny ? (
           <>
             <Button
               plain
@@ -97,7 +97,7 @@ export const OrganizationNotice: FunctionComponent<OrganizationNoticeProps> = ({
             <Button
               disabled={isPending}
               onClick={onRemove}>
-              {isPending ? t('removing') : t('rejected.remove')}
+              {isPending ? t('removing') : t('deny.remove')}
             </Button>
           </>
         ) : (

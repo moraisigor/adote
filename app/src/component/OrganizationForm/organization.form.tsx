@@ -30,7 +30,7 @@ import type { OrganizationUser } from '@/type/organization.user'
 
 import { useSaveOrganization, useSaveOrganizationImage } from '@/http/organization'
 
-import { cnpj, DOCUMENT } from '@/helper/document'
+import { cnpj } from '@/helper/document'
 import { key } from '@/helper/image'
 import { DIGITS, digits, international, national } from '@/helper/phone'
 
@@ -67,7 +67,6 @@ export const OrganizationForm: FunctionComponent<OrganizationFormProps> = ({
 
   const [name, setName] = useState(organization.name)
   const [location, setLocation] = useState<Location[]>(organization.location ? [organization.location] : [])
-  const [document, setDocument] = useState(organization.document ? cnpj(organization.document) : '')
   const [phone, setPhone] = useState(local(organization.contact?.phone))
   const [mail, setMail] = useState(organization.contact?.mail ?? '')
   const [social, setSocial] = useState(organization.contact?.social ?? '')
@@ -92,7 +91,6 @@ export const OrganizationForm: FunctionComponent<OrganizationFormProps> = ({
   const pending = isImagePending || isSavePending
 
   const value = {
-    document: digits(document),
     phone: digits(phone),
     mail: mail.trim(),
     social: social.trim()
@@ -100,7 +98,6 @@ export const OrganizationForm: FunctionComponent<OrganizationFormProps> = ({
 
   const error = {
     name: name.trim().length < MIN,
-    document: value.document.length > 0 && value.document.length !== DOCUMENT,
     phone: value.phone.length > 0 && value.phone.length !== DIGITS,
     mail: value.mail.length > 0 && !MAIL.test(value.mail),
     social: value.social.length > 0 && !HANDLE.test(value.social) && !SITE.test(value.social)
@@ -145,7 +142,6 @@ export const OrganizationForm: FunctionComponent<OrganizationFormProps> = ({
         id,
         organization: {
           name: name.trim(),
-          document: value.document || undefined,
           contact: Object.keys(contact).length ? contact : undefined,
           location: location[0]?.id
         }
@@ -203,9 +199,7 @@ export const OrganizationForm: FunctionComponent<OrganizationFormProps> = ({
               invalid={submit && error.name}
               onChange={(e) => setName(e.target.value)}
             />
-            {submit && error.name && (
-              <FormError>{t('name.error', { min: MIN, max: MAX })}</FormError>
-            )}
+            {submit && error.name && <FormError>{t('name.error', { min: MIN, max: MAX })}</FormError>}
           </FormElement>
           <FormElement>
             <FormLabel>{t('city.label')}</FormLabel>
@@ -223,16 +217,12 @@ export const OrganizationForm: FunctionComponent<OrganizationFormProps> = ({
           <FormElement>
             <FormLabel>{t('document.label')}</FormLabel>
             <FormDescription>{t('document.description')}</FormDescription>
-            <InputMask
-              mask='__.___.___/____-__'
-              replacement={{ _: /\d/ }}
-              inputMode='numeric'
-              placeholder='00.000.000/0000-00'
-              defaultValue={document}
-              invalid={submit && error.document}
-              onChange={(e) => setDocument(e.target.value)}
+            {/* checked by the platform manager on approval, so it can't change here */}
+            <Input
+              readOnly
+              class='tabular-nums'
+              value={cnpj(organization.document)}
             />
-            {submit && error.document && <FormError>{t('document.error')}</FormError>}
           </FormElement>
         </FormGroup>
       </FormSet>
