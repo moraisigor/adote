@@ -525,7 +525,7 @@
       "label": "Sexo",
       "required": "Escolha o sexo."
     },
-    "birth": {
+    "age": {
       "label": "Idade",
       "mode": {
         "date": "Sei a data",
