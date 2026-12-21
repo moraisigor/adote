@@ -4,6 +4,7 @@
 import type { FunctionComponent } from 'react'
 
 import { BadgeView, Button } from '@hollowsoft/estopinha'
+import { useTranslations } from 'next-intl'
 
 import type { Pet } from '@/type/pet'
 import { State } from '@/type/state'
@@ -16,19 +17,23 @@ type PetPublishProps = {
 }
 
 export const PetStatus: FunctionComponent<{ pet: Pet }> = ({ pet: { state, post } }: { pet: Pet }) => {
+  const t = useTranslations('PetPublish')
+
   if (state === State.PUBLIC) {
-    return <BadgeView color='accent'>Publicado</BadgeView>
+    return <BadgeView color='orange'>{t('status.public')}</BadgeView>
   }
 
   if (state === State.ADOPT) {
-    return <BadgeView color='zinc'>Adotado</BadgeView>
+    return <BadgeView color='zinc'>{t('status.adopt')}</BadgeView>
   }
 
-  return <BadgeView color='zinc'>{post ? 'Rascunho' : 'Sem fotos'}</BadgeView>
+  return <BadgeView color='zinc'>{post ? t('status.draft') : t('status.empty')}</BadgeView>
 }
 
 // a pet without a post publishes through the editor, since a post needs photos and a city
 export const PetPublish: FunctionComponent<PetPublishProps> = ({ pet, out }: PetPublishProps) => {
+  const t = useTranslations('PetPublish')
+
   const { id, state, post } = pet
 
   const { mutate: save, isPending, isError } = useSavePetState()
@@ -40,7 +45,7 @@ export const PetPublish: FunctionComponent<PetPublishProps> = ({ pet, out }: Pet
       <Button
         {...style}
         href={`/app/pet/post?id=${id}`}>
-        Publicar
+        {t('publish.idle')}
       </Button>
     )
   }
@@ -48,8 +53,8 @@ export const PetPublish: FunctionComponent<PetPublishProps> = ({ pet, out }: Pet
   const publish = state === State.PUBLIC
 
   const label = publish
-    ? { idle: 'Despublicar', busy: 'Despublicando…', error: 'Não foi possível despublicar. Tente de novo.' }
-    : { idle: 'Publicar', busy: 'Publicando…', error: 'Não foi possível publicar. Tente de novo.' }
+    ? { idle: t('unpublish.idle'), busy: t('unpublish.busy'), error: t('unpublish.error') }
+    : { idle: t('publish.idle'), busy: t('publish.busy'), error: t('publish.error') }
 
   return (
     <span class='inline-flex flex-wrap items-center gap-x-3 gap-y-1'>
