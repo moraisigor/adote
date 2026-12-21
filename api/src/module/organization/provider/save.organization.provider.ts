@@ -14,11 +14,10 @@ export class SaveOrganizationProvider {
   constructor(private readonly repository: OrganizationRepository) {}
 
   async run(id: string, request: SaveOrganizationRequest): Promise<OrganizationResponse> {
-    const { name, document, contact, location } = request
+    const { name, contact, location } = request
 
     const map = assign({
       name,
-      document,
       contact,
       location: object(location)
     })

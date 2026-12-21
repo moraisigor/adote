@@ -3,7 +3,7 @@ import { HttpStatus } from '@nestjs/common'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { Types } from 'mongoose'
 
-import { ImageKind } from '@/module/image/type/image'
+import { ImageKind } from '@/module/image/type/image.kind'
 import type { OrganizationResponse } from '@/module/organization/organization.response'
 import { Gender } from '@/module/pet/type/gender'
 import { Size } from '@/module/pet/type/size'
