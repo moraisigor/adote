@@ -4,6 +4,7 @@
 import { useRef, useState, type FunctionComponent } from 'react'
 
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
+import { useTranslations } from 'next-intl'
 
 type PetGalleryProps = {
   name: string
@@ -15,6 +16,8 @@ const behavior = (): ScrollBehavior =>
 
 // one photo per slide; scroll snapping does the swiping, so touch, trackpad and arrow keys work natively
 export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: PetGalleryProps) => {
+  const t = useTranslations('PetGallery')
+
   const track = useRef<HTMLDivElement>(null)
 
   const [index, setIndex] = useState(0)
@@ -38,29 +41,29 @@ export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: 
   }
 
   const arrow =
-    'absolute top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white transition-colors duration-150 hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:flex'
+    'absolute top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white transition-colors duration-150 hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex'
 
   return (
     <section
-      aria-label={`Fotos de ${name}`}
-      aria-roledescription='carrossel'>
+      aria-label={t('label', { name })}
+      aria-roledescription={t('roleDescription')}>
       <div class='relative'>
         <div
           ref={track}
           tabIndex={many ? 0 : undefined}
-          aria-label={many ? 'Deslize para ver as fotos' : undefined}
+          aria-label={many ? t('hint') : undefined}
           onScroll={onScroll}
-          class='flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-xl bg-secondary [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 [&::-webkit-scrollbar]:hidden'>
+          class='flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-xl bg-secondary [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-scrollbar]:hidden'>
           {image.map((src, i) => (
             <div
               key={i}
               role='group'
-              aria-roledescription='foto'
-              aria-label={`${i + 1} de ${image.length}`}
+              aria-roledescription={t('slide.roleDescription')}
+              aria-label={t('slide.label', { index: i + 1, total: image.length })}
               class='aspect-4/3 w-full shrink-0 snap-center snap-always'>
               <img
                 src={src}
-                alt={many ? `${name}, foto ${i + 1} de ${image.length}` : name}
+                alt={many ? t('alt', { name, index: i + 1, total: image.length }) : name}
                 loading={i === 0 ? 'eager' : 'lazy'}
                 draggable={false}
                 class='size-full object-cover'
@@ -86,7 +89,7 @@ export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: 
             {index > 0 && (
               <button
                 type='button'
-                aria-label='Foto anterior'
+                aria-label={t('previous')}
                 onClick={() => go(index - 1)}
                 class={`${arrow} left-3`}>
                 <ChevronLeftIcon class='size-5' />
@@ -95,7 +98,7 @@ export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: 
             {index < image.length - 1 && (
               <button
                 type='button'
-                aria-label='Próxima foto'
+                aria-label={t('next')}
                 onClick={() => go(index + 1)}
                 class={`${arrow} right-3`}>
                 <ChevronRightIcon class='size-5' />
@@ -110,10 +113,10 @@ export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: 
             <li key={i}>
               <button
                 type='button'
-                aria-label={`Ver foto ${i + 1}`}
+                aria-label={t('view', { index: i + 1 })}
                 aria-current={i === index || undefined}
                 onClick={() => go(i)}
-                class={`relative block aspect-4/3 w-full overflow-hidden rounded-lg bg-secondary transition duration-150 after:absolute after:inset-0 after:rounded-lg after:ring-1 after:ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${i === index ? 'after:ring-text-primary' : 'opacity-70 after:ring-text-primary/5 hover:opacity-100 dark:after:ring-text-primary/10'}`}>
+                class={`relative block aspect-4/3 w-full overflow-hidden rounded-lg bg-secondary transition duration-150 after:absolute after:inset-0 after:rounded-lg after:ring-1 after:ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${i === index ? 'after:ring-text-primary' : 'opacity-70 after:ring-text-primary/5 hover:opacity-100 dark:after:ring-text-primary/10'}`}>
                 <img
                   src={src}
                   alt=''
