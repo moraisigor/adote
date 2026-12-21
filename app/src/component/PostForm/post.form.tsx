@@ -13,6 +13,7 @@ import {
   Head,
   Text
 } from '@hollowsoft/estopinha'
+import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 
 import { CitySelect } from '@/component/CitySelect'
@@ -37,6 +38,8 @@ type PostFormProps = {
 
 // the post lives on the pet: saving creates it the first time and replaces it after
 export const PostForm: FunctionComponent<PostFormProps> = ({ pet }: PostFormProps) => {
+  const t = useTranslations('PostForm')
+
   const { post } = pet
 
   const publish = pet.state === State.PUBLIC
@@ -121,11 +124,11 @@ export const PostForm: FunctionComponent<PostFormProps> = ({ pet }: PostFormProp
       class='max-w-xl'
       onSubmit={onSubmit}>
       <div class='border-b border-border pb-6'>
-        <Head>{post ? `Post de ${pet.name}` : `Publicar ${pet.name}`}</Head>
-        <Text class='mt-1'>A capa é a foto do pet. Adicione até 4 fotos e arraste para mudar a ordem.</Text>
+        <Head>{post ? t('title.edit', { name: pet.name }) : t('title.create', { name: pet.name })}</Head>
+        <Text class='mt-1'>{t('description')}</Text>
       </div>
       <FormSet class='mt-8'>
-        <FormLegend>Fotos</FormLegend>
+        <FormLegend>{t('photo.label')}</FormLegend>
         <div class='mt-3'>
           <PostImage
             items={photo.items}
@@ -145,42 +148,40 @@ export const PostForm: FunctionComponent<PostFormProps> = ({ pet }: PostFormProp
           <p
             role='alert'
             class='mt-3 text-base/6 text-red-600 sm:text-sm/6 dark:text-red-500'>
-            Uma foto não foi enviada. Toque nela para tentar de novo ou remova.
+            {t('photo.error')}
           </p>
         )}
       </FormSet>
       <FormElement class='mt-8'>
-        <FormLabel>Cidade</FormLabel>
+        <FormLabel>{t('city.label')}</FormLabel>
         <CitySelect
           max={1}
-          title='Cidade'
+          title={t('city.label')}
           value={location}
           invalid={submit && error.location}
           onChange={setLocation}
         />
-        {submit && error.location && <FormError>Escolha a cidade onde o pet está.</FormError>}
+        {submit && error.location && <FormError>{t('city.error')}</FormError>}
       </FormElement>
       <div class='mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row-reverse sm:items-center'>
         <Button
           type='submit'
           disabled={pending || uploading}>
-          {pending ? 'Salvando…' : uploading ? 'Enviando fotos…' : publish ? 'Salvar' : 'Publicar'}
+          {pending ? t('saving') : uploading ? t('uploading') : publish ? t('save') : t('publish')}
         </Button>
         {!publish && (
           <Button
             out
             disabled={pending || uploading}
             onClick={() => send(false)}>
-            Salvar rascunho
+            {t('draft')}
           </Button>
         )}
         {(isImageError || isSaveError || isStateError) && (
           <p
             role='alert'
             class='text-base/6 text-red-600 sm:mr-auto sm:text-sm/6 dark:text-red-500'>
-            {isStateError
-              ? 'O post foi salvo, mas não foi publicado. Tente de novo.'
-              : 'Não foi possível salvar o post. Tente de novo.'}
+            {isStateError ? t('error.state') : t('error.save')}
           </p>
         )}
       </div>
