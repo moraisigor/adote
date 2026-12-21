@@ -1,12 +1,18 @@
 // TODO: need review
 
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 
 import { Organization } from '@/type/organization'
+import { ReviewOrganization } from '@/type/organization.review'
 import { OrganizationRole } from '@/type/organization.role'
 import { OrganizationUser } from '@/type/organization.user'
 
-import { CreateOrganizationRequest, SaveOrganizationRequest } from './request'
+import {
+  CreateOrganizationRequest,
+  ListReviewOrganizationRequest,
+  SaveOrganizationRequest,
+  SaveOrganizationStateRequest
+} from './request'
 
 import { client } from '../http.client'
 import { query } from '../query.client'
@@ -30,7 +36,7 @@ export const useCreateOrganization = () => {
     mutationFn: (organization: CreateOrganizationRequest) =>
       client.post<Organization>('/organization', organization).then((r) => r.data),
     mutationKey: ['CreateOrganization'],
-    // in the list right away, so switching to it never sees a list without it
+    // in the menu right away, marked as in review
     onSuccess: (organization) =>
       query.setQueryData<OrganizationUser[]>(['ListOrganizationUser'], (list) => [
         ...(list ?? []),
@@ -73,5 +79,59 @@ export const useRemoveOrganization = () => {
       query.setQueryData<OrganizationUser[]>(['ListOrganizationUser'], (list) =>
         list?.filter((e) => e.id !== id)
       )
+  })
+}
+
+// false when another organization has the key; a malformed or reserved key answers 400
+export const useKeyOrganization = (value: string) => {
+  return useQuery({
+    queryFn: () =>
+      client
+        .get<{ available: boolean }>('/organization/key', { params: { value } })
+        .then((r) => r.data.available),
+    queryKey: ['KeyOrganization', value],
+    enabled: value.length > 0,
+    retry: false,
+    staleTime: 30_000
+  })
+}
+
+// platform manager: organizations waiting for review, oldest first
+export const useListReviewOrganizationPage = (
+  request: Omit<ListReviewOrganizationRequest, 'page'>,
+  enabled: boolean
+) => {
+  return useInfiniteQuery({
+    queryFn: ({ pageParam }) =>
+      client
+        .get<ReviewOrganization[]>('/organization/review', { params: { ...request, page: pageParam } })
+        .then((r) => r.data),
+    queryKey: ['ListReviewOrganizationPage', request],
+    enabled,
+    initialPageParam: 1,
+    getNextPageParam: (last, _, page) => (last.length < request.amount ? undefined : page + 1)
+  })
+}
+
+export const useAmountReviewOrganization = (enabled: boolean) => {
+  return useQuery({
+    queryFn: () => client.get<{ amount: number }>('/organization/review/amount').then((r) => r.data.amount),
+    queryKey: ['AmountReviewOrganization'],
+    enabled
+  })
+}
+
+// platform manager: activates or rejects; the queue and its count refetch
+export const useSaveOrganizationState = () => {
+  return useMutation({
+    // prettier-ignore
+    mutationFn: ({ id, organization }: { id: string, organization: SaveOrganizationStateRequest }) =>
+      client.put<Organization>(`/organization/${id}/state`, organization).then((r) => r.data),
+    mutationKey: ['SaveOrganizationState'],
+    onSuccess: () =>
+      Promise.all([
+        query.invalidateQueries({ queryKey: ['ListReviewOrganizationPage'] }),
+        query.invalidateQueries({ queryKey: ['AmountReviewOrganization'] })
+      ])
   })
 }
