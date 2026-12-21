@@ -1,3 +1,4 @@
+// TODO: need review
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
@@ -36,7 +37,7 @@ export default function Page() {
 
   const [filter, setFilter] = useState<Filter>({ location: [] })
 
-  const { location, kind, gender } = filter
+  const { location, kind, gender, age } = filter
 
   const end = useRef<HTMLDivElement>(null)
 
@@ -53,7 +54,8 @@ export default function Page() {
     amount: AMOUNT,
     location: location.map((e) => e.id),
     kind,
-    gender
+    gender,
+    age
   })
 
   const post = data?.pages.flat() ?? []
@@ -65,8 +67,8 @@ export default function Page() {
 
   const onClear = () => onFilter({ location: [] })
 
-  // kind and sex narrow any city, so the empty state only names cities when they are the sole filter
-  const narrow = Boolean(kind || gender)
+  // kind, sex and age narrow any city, so the empty state only names cities when they are the sole filter
+  const narrow = Boolean(kind || gender || age)
 
   useEffect(() => {
     const element = end.current
