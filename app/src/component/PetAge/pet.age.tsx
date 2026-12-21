@@ -17,8 +17,8 @@ const Mode = {
 
 type Mode = (typeof Mode)[keyof typeof Mode]
 
-export type Birth = {
-  readonly birth: string
+export type PetAgeValue = {
+  readonly age: string
   readonly precision: Precision
 }
 
@@ -31,9 +31,9 @@ type State = {
   months: string
 }
 
-type PetBirthProps = {
+type PetAgeProps = {
   submit: boolean
-  onChange: (value?: Birth) => void
+  onChange: (value?: PetAgeValue) => void
 }
 
 // the api accepts up to 30 years
@@ -71,7 +71,7 @@ const problem = (state: State, now: Date) => {
   return new Date(Number(year), Number(month) - 1, Number(day) || 1) > now ? 'future' : undefined
 }
 
-const resolve = (state: State, now: Date): Birth | undefined => {
+const resolve = (state: State, now: Date): PetAgeValue | undefined => {
   const { mode, day, month, year, years, months } = state
 
   if (problem(state, now)) {
@@ -84,11 +84,11 @@ const resolve = (state: State, now: Date): Birth | undefined => {
     // day 28 keeps the month from rolling over
     const date = new Date(now.getFullYear(), now.getMonth() - back, Math.min(now.getDate(), 28))
 
-    return { birth: format(date), precision: Precision.YEAR }
+    return { age: format(date), precision: Precision.YEAR }
   }
 
   return {
-    birth: `${year}-${pad(Number(month))}-${pad(Number(day) || 1)}`,
+    age: `${year}-${pad(Number(month))}-${pad(Number(day) || 1)}`,
     precision: day ? Precision.DAY : Precision.MONTH
   }
 }
@@ -101,8 +101,8 @@ const Part = ({ label, children }: { label: string; children: ReactNode }) => (
 )
 
 // an exact date (the day is optional) or an approximate age, both sent as a date
-export const PetBirth: FunctionComponent<PetBirthProps> = ({ submit, onChange }: PetBirthProps) => {
-  const t = useTranslations('PetCreatePage.birth')
+export const PetAge: FunctionComponent<PetAgeProps> = ({ submit, onChange }: PetAgeProps) => {
+  const t = useTranslations('PetCreatePage.age')
 
   const locale = useLocale()
 
