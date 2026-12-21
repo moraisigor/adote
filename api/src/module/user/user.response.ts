@@ -8,6 +8,7 @@ import { url } from '@/helper/image'
 import { id } from '@/helper/repository'
 
 import type { UserView } from './repository/user.schema'
+import type { Role } from './type/role'
 
 export class UserResponse {
   readonly id: string
@@ -36,12 +37,14 @@ export class UserResponse {
 export class CurrentUserResponse extends UserResponse {
   readonly phone: string
   readonly fav: string[]
+  readonly role: Role
 
   constructor(user: UserView) {
     super(user)
 
     this.phone = user.phone
     this.fav = user.fav.map((e) => String(e))
+    this.role = user.role
   }
 }
 
