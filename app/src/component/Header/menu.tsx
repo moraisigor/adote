@@ -6,7 +6,6 @@ import type { FunctionComponent } from 'react'
 import {
   ArrowRightEndOnRectangleIcon,
   ArrowRightStartOnRectangleIcon,
-  EnvelopeIcon,
   HeartIcon,
   HomeIcon,
   PlusIcon,
@@ -30,7 +29,7 @@ import { useGetCurrentUser } from '@/http/user'
 
 import { AvatarIcon } from '../AvatarIcon'
 
-// signed out: the silhouette opens sign in, posting a pet and contact; signed in: the user's avatar opens the app
+// signed out: the silhouette opens sign in and posting a pet; signed in: the user's avatar opens the app
 export const Menu: FunctionComponent = () => {
   const t = useTranslations('Header')
 
@@ -103,11 +102,6 @@ export const Menu: FunctionComponent = () => {
         <DropDownItem href={`/sign?next=${encodeURIComponent('/app/pet/create')}`}>
           <PlusIcon />
           <DropDownLabel>{t('post')}</DropDownLabel>
-        </DropDownItem>
-        <DropDownDivider />
-        <DropDownItem href='/contact'>
-          <EnvelopeIcon />
-          <DropDownLabel>{t('contact')}</DropDownLabel>
         </DropDownItem>
       </DropDownMenu>
     </DropDown>

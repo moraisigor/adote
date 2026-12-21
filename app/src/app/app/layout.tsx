@@ -49,7 +49,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const { current: id, setCurrent } = useOrganizationStore()
 
   // only an active organization can be acted as
-  const current = list?.find((e) => e.id === id && e.state === OrganizationState.ACTIVE)
+  const current = list?.find((e) => e.id === id && e.state === OrganizationState.APPROVE)
 
   // the saved organization is gone, not active, or someone else's (left it, or another sign in): back to personal
   useEffect(() => {
@@ -68,7 +68,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     (id?: string) => {
       const organization = list?.find((e) => e.id === id)
 
-      if (organization && organization.state !== OrganizationState.ACTIVE) {
+      if (organization && organization.state !== OrganizationState.APPROVE) {
         setNotice(organization)
         setOpen(true)
 

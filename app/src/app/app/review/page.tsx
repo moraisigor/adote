@@ -94,7 +94,7 @@ const Approve = ({ organization, onClose }: ActionProps) => {
     }
 
     save(
-      { id: organization.id, organization: { state: OrganizationState.ACTIVE } },
+      { id: organization.id, organization: { state: OrganizationState.APPROVE } },
       {
         onSuccess: () => {
           reset()
@@ -169,7 +169,7 @@ const Reject = ({ organization, onClose }: ActionProps) => {
     save(
       {
         id: organization.id,
-        organization: { state: OrganizationState.REJECTED, reason: reason.trim() }
+        organization: { state: OrganizationState.DENY, reason: reason.trim() }
       },
       {
         onSuccess: () => {
