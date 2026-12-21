@@ -1,3 +1,4 @@
+// TODO: need review
 import {
   BadRequestException,
   Injectable,
@@ -12,10 +13,9 @@ import { isObjectIdOrHexString } from 'mongoose'
 
 import type { Session } from '@/type/token'
 
-import { ORGANIZATION_PERMISSION } from '@/decorator/organization.permission.decorator'
+import { ORGANIZATION_PERMISSION, type Permission } from '@/decorator/organization.permission.decorator'
 
 import { OrganizationRepository } from '@/module/organization/repository/organization.repository'
-import type { OrganizationRole } from '@/module/organization/type/organization.role'
 
 import { PermissionProvider } from '../provider'
 
@@ -28,7 +28,7 @@ export class OrganizationPermissionGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext) {
-    const permission = this.reflector.getAllAndOverride<OrganizationRole[]>(ORGANIZATION_PERMISSION, [
+    const permission = this.reflector.getAllAndOverride<Permission>(ORGANIZATION_PERMISSION, [
       context.getClass(),
       context.getHandler()
     ])
@@ -57,6 +57,8 @@ export class OrganizationPermissionGuard implements CanActivate {
       throw new NotFoundException()
     }
 
-    return await this.permission.organization.run(user, organization, permission)
+    const { role, state } = permission
+
+    return await this.permission.organization.run(user, organization, role, state)
   }
 }
