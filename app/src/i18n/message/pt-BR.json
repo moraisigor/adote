@@ -222,6 +222,13 @@
       "male": "Machos",
       "female": "Fêmeas"
     },
+    "age": {
+      "label": "Idade",
+      "puppy": "Filhotes",
+      "adult": "Adultos",
+      "senior": "Idosos",
+      "hint": "Filhotes até 1 ano, adultos de 1 a 7, idosos com 8 ou mais."
+    },
     "clear": "Limpar",
     "apply": "Ver pets"
   },
@@ -252,7 +259,13 @@
     "fav": "Salvos",
     "organization": "Organização",
     "account": "Conta",
-    "signOut": "Sair"
+    "signOut": "Sair",
+    "review": "Aprovações",
+    "reviewCount": "{count, plural, one {organização para revisar} other {organizações para revisar}}",
+    "state": {
+      "review": "Em análise",
+      "rejected": "Recusada"
+    }
   },
   "HomePage": {
     "title": "Início",
@@ -292,17 +305,89 @@
     "want": "quer adotar <link>{name}</link>",
     "more": "Carregar mais"
   },
+  "ReviewPage": {
+    "title": "Aprovações",
+    "description": "Organizações esperando aprovação, das mais antigas para as mais novas.",
+    "count": "{count, plural, one {# pendente} other {# pendentes}}",
+    "empty": "Nenhuma organização esperando aprovação.",
+    "error": "Não foi possível carregar as organizações.",
+    "retry": "Tentar de novo",
+    "more": "Carregar mais",
+    "denied": "Só a equipe do Adote pode aprovar organizações.",
+    "key": "Identificador",
+    "document": "CNPJ",
+    "user": "Pedido por",
+    "approve": {
+      "open": "Aprovar",
+      "title": "Aprovar {name}?",
+      "description": "A organização passa a publicar pets e aparece para quem quer adotar.",
+      "cancel": "Cancelar",
+      "confirm": "Aprovar",
+      "busy": "Aprovando…",
+      "error": "Não foi possível aprovar. Tente de novo."
+    },
+    "reject": {
+      "open": "Recusar",
+      "title": "Recusar {name}",
+      "description": "Quem pediu vê o motivo no menu e pode remover o pedido para enviar de novo.",
+      "label": "Motivo",
+      "hint": "Diga o que precisa mudar, como um CNPJ que não é de uma ONG.",
+      "invalid": "Escreva de {min} a {max} letras.",
+      "cancel": "Cancelar",
+      "confirm": "Recusar",
+      "busy": "Recusando…",
+      "error": "Não foi possível recusar. Tente de novo."
+    }
+  },
   "OrganizationDialog": {
     "title": "Nova organização",
-    "description": "Para abrigos, ONGs e grupos de resgate que publicam pets em equipe. Você entra como gestor.",
-    "name": "Nome",
-    "nameDescription": "Aparece nos posts, para quem quer adotar.",
-    "nameInvalid": "O nome precisa ter de {min} a {max} letras.",
-    "conflict": "Já existe uma organização com esse nome. Tente outro.",
-    "error": "Não foi possível criar a organização. Tente de novo.",
+    "description": "Para abrigos, ONGs e grupos de resgate. A equipe do Adote confere o CNPJ antes de liberar a organização.",
+    "name": {
+      "label": "Nome",
+      "description": "Aparece nos posts, para quem quer adotar.",
+      "invalid": "O nome precisa ter de {min} a {max} letras."
+    },
+    "key": {
+      "label": "Identificador",
+      "description": "Letras minúsculas, números e hífen. Não muda depois.",
+      "invalid": "Use de {min} a {max} letras minúsculas, números ou hífens, sem hífen no começo ou no fim.",
+      "reserved": "Esse identificador é reservado. Escolha outro.",
+      "taken": "Esse identificador já é de outra organização.",
+      "checking": "Verificando…",
+      "available": "Disponível"
+    },
+    "document": {
+      "label": "CNPJ",
+      "description": "Números e letras, como no cartão CNPJ.",
+      "required": "Digite o CNPJ da organização.",
+      "invalid": "Esse CNPJ não é válido. Confira os dígitos."
+    },
+    "conflict": "Já existe uma organização com esse nome, identificador ou CNPJ.",
+    "error": "Não foi possível enviar. Tente de novo.",
     "cancel": "Cancelar",
-    "creating": "Criando…",
-    "create": "Criar organização"
+    "sending": "Enviando…",
+    "send": "Enviar para análise",
+    "sent": {
+      "title": "Enviada para análise",
+      "description": "A equipe do Adote vai conferir o CNPJ de {name}. Ela aparece no seu menu como Em análise até ser liberada.",
+      "close": "Entendi"
+    }
+  },
+  "OrganizationNotice": {
+    "review": {
+      "title": "{name} está em análise",
+      "description": "Enviada em {date}. A equipe do Adote confere o CNPJ antes de liberar a organização. Até lá, você usa sua conta pessoal.",
+      "cancel": "Cancelar pedido",
+      "close": "Entendi"
+    },
+    "rejected": {
+      "title": "{name} foi recusada",
+      "description": "A equipe do Adote deixou este motivo. Remova o pedido para enviar de novo com os dados corrigidos.",
+      "remove": "Remover pedido"
+    },
+    "close": "Fechar",
+    "removing": "Removendo…",
+    "error": "Não foi possível remover. Tente de novo."
   },
   "OrganizationRemove": {
     "title": "Excluir organização",
@@ -340,8 +425,7 @@
     },
     "document": {
       "label": "CNPJ",
-      "description": "Opcional, para ONGs e abrigos com registro.",
-      "error": "Digite os 14 dígitos do CNPJ."
+      "description": "Conferido na aprovação. Não muda depois."
     },
     "contact": {
       "legend": "Contato",

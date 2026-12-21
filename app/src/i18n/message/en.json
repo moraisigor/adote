@@ -222,6 +222,13 @@
       "male": "Males",
       "female": "Females"
     },
+    "age": {
+      "label": "Age",
+      "puppy": "Young",
+      "adult": "Adults",
+      "senior": "Seniors",
+      "hint": "Young up to 1 year, adults 1 to 7, seniors 8 or older."
+    },
     "clear": "Clear",
     "apply": "Show pets"
   },
@@ -252,7 +259,13 @@
     "fav": "Saved",
     "organization": "Organization",
     "account": "Account",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "review": "Approvals",
+    "reviewCount": "{count, plural, one {organization to review} other {organizations to review}}",
+    "state": {
+      "review": "In review",
+      "rejected": "Rejected"
+    }
   },
   "HomePage": {
     "title": "Home",
@@ -292,17 +305,89 @@
     "want": "wants to adopt <link>{name}</link>",
     "more": "Load more"
   },
+  "ReviewPage": {
+    "title": "Approvals",
+    "description": "Organizations waiting for approval, oldest first.",
+    "count": "{count, plural, one {# pending} other {# pending}}",
+    "empty": "No organizations waiting for approval.",
+    "error": "Couldn't load the organizations.",
+    "retry": "Try again",
+    "more": "Load more",
+    "denied": "Only the Adote team can approve organizations.",
+    "key": "Identifier",
+    "document": "CNPJ",
+    "user": "Requested by",
+    "approve": {
+      "open": "Approve",
+      "title": "Approve {name}?",
+      "description": "The organization can then publish pets and shows to people who want to adopt.",
+      "cancel": "Cancel",
+      "confirm": "Approve",
+      "busy": "Approving…",
+      "error": "Couldn't approve it. Try again."
+    },
+    "reject": {
+      "open": "Reject",
+      "title": "Reject {name}",
+      "description": "The requester sees the reason in their menu and can remove the request to send it again.",
+      "label": "Reason",
+      "hint": "Say what needs to change, such as a CNPJ that isn't an NGO's.",
+      "invalid": "Write {min} to {max} letters.",
+      "cancel": "Cancel",
+      "confirm": "Reject",
+      "busy": "Rejecting…",
+      "error": "Couldn't reject it. Try again."
+    }
+  },
   "OrganizationDialog": {
     "title": "New organization",
-    "description": "For shelters, NGOs and rescue groups that publish pets as a team. You join as a manager.",
-    "name": "Name",
-    "nameDescription": "Shown on posts, to people who want to adopt.",
-    "nameInvalid": "The name must be {min} to {max} characters long.",
-    "conflict": "An organization with this name already exists. Try another one.",
-    "error": "Couldn't create the organization. Try again.",
+    "description": "For shelters, NGOs and rescue groups. The Adote team checks the CNPJ before the organization is enabled.",
+    "name": {
+      "label": "Name",
+      "description": "Shown on posts, to people who want to adopt.",
+      "invalid": "The name must be {min} to {max} letters long."
+    },
+    "key": {
+      "label": "Identifier",
+      "description": "Lowercase letters, numbers and hyphens. It can't change later.",
+      "invalid": "Use {min} to {max} lowercase letters, numbers or hyphens, with no hyphen at the start or end.",
+      "reserved": "This identifier is reserved. Choose another.",
+      "taken": "This identifier already belongs to another organization.",
+      "checking": "Checking…",
+      "available": "Available"
+    },
+    "document": {
+      "label": "CNPJ",
+      "description": "Numbers and letters, as on the CNPJ card.",
+      "required": "Enter the organization's CNPJ.",
+      "invalid": "This CNPJ isn't valid. Check the digits."
+    },
+    "conflict": "An organization with this name, identifier or CNPJ already exists.",
+    "error": "Couldn't send it. Try again.",
     "cancel": "Cancel",
-    "creating": "Creating…",
-    "create": "Create organization"
+    "sending": "Sending…",
+    "send": "Send for review",
+    "sent": {
+      "title": "Sent for review",
+      "description": "The Adote team will check {name}'s CNPJ. It shows in your menu as In review until it's enabled.",
+      "close": "Got it"
+    }
+  },
+  "OrganizationNotice": {
+    "review": {
+      "title": "{name} is in review",
+      "description": "Sent on {date}. The Adote team checks the CNPJ before the organization is enabled. Until then, you use your personal account.",
+      "cancel": "Cancel request",
+      "close": "Got it"
+    },
+    "rejected": {
+      "title": "{name} was rejected",
+      "description": "The Adote team left this reason. Remove the request to send it again with the details fixed.",
+      "remove": "Remove request"
+    },
+    "close": "Close",
+    "removing": "Removing…",
+    "error": "Couldn't remove it. Try again."
   },
   "OrganizationRemove": {
     "title": "Delete organization",
@@ -340,8 +425,7 @@
     },
     "document": {
       "label": "CNPJ",
-      "description": "Optional, for registered NGOs and shelters.",
-      "error": "Enter the 14 digits of the CNPJ."
+      "description": "Checked on approval. It can't change later."
     },
     "contact": {
       "legend": "Contact",
