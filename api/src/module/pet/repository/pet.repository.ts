@@ -19,13 +19,17 @@ import { LEAN } from '@/helper/repository'
 import { Pet, type PetView } from './pet.schema'
 
 import type { Gender } from '../type/gender'
+import type { Precision } from '../type/precision'
 import type { Size } from '../type/size'
 
 const POPULATE: PopulateOptions[] = [
   {
     path: 'breed',
     select: 'name'
-  }
+  },
+  { path: 'post.location', select: 'city state' },
+  { path: 'user', select: 'name image contact' },
+  { path: 'organization', select: 'name image contact' }
 ]
 
 @Injectable()
@@ -38,7 +42,7 @@ export class PetRepository {
     return Boolean(result)
   }
 
-  distinct<K extends keyof mongo.WithId<Pet>>(
+  distinct<K extends keyof mongo.WithId<Pet> | 'post.image'>(
     property: K,
     query?: QueryFilter<Pet>,
     options?: QueryOptions<Pet>
@@ -77,6 +81,9 @@ export class PetRepository {
   // prettier-ignore
   async create(pet: {
     name: string
+    image: string
+    age: Date
+    precision: Precision
     kind: Kind
     size: Size
     gender: Gender
