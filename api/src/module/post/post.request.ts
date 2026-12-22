@@ -1,16 +1,10 @@
 import { Transform, type TransformFnParams } from 'class-transformer'
-import {
-  ArrayMaxSize,
-  ArrayMinSize,
-  isArray,
-  IsArray,
-  IsBoolean,
-  IsMongoId,
-  IsOptional,
-  Matches
-} from 'class-validator'
+import { ArrayMaxSize, isArray, IsArray, IsEnum, IsMongoId, IsOptional, Matches } from 'class-validator'
 
+import { Kind } from '@/module/breed/type/kind'
 import { IMAGE_PATTERN } from '@/module/image/type/image'
+import { Age } from '@/module/pet/type/age'
+import { Gender } from '@/module/pet/type/gender'
 
 import { PageRequest } from '@/helper/page'
 
@@ -24,17 +18,24 @@ export class SavePostParam {
   readonly id!: string
 }
 
-export class PublishPostParam {
-  @IsMongoId({ message: 'the id is not valid' })
-  readonly id!: string
-}
-
 export class RemovePostParam {
   @IsMongoId({ message: 'the id is not valid' })
   readonly id!: string
 }
 
 export class ListPostRequest extends PageRequest {
+  @IsEnum(Age)
+  @IsOptional()
+  readonly age?: Age
+
+  @IsEnum(Kind)
+  @IsOptional()
+  readonly kind?: Kind
+
+  @IsEnum(Gender)
+  @IsOptional()
+  readonly gender?: Gender
+
   @IsArray()
   @IsOptional()
   @ArrayMaxSize(10)
@@ -53,38 +54,12 @@ export class ListPostRequest extends PageRequest {
   readonly organization?: string
 }
 
-export class CreatePostRequest {
-  @IsArray()
-  @ArrayMinSize(1)
-  @ArrayMaxSize(5)
-  @Matches(IMAGE_PATTERN, { each: true })
-  readonly image!: string[]
-
-  @IsMongoId({ message: 'the pet is not valid' })
-  readonly pet!: string
-
-  @IsMongoId({ message: 'the location is not valid' })
-  readonly location!: string
-
-  @IsBoolean()
-  readonly publish!: boolean
-}
-
 export class SavePostRequest {
   @IsArray()
-  @ArrayMinSize(1)
-  @ArrayMaxSize(5)
+  @ArrayMaxSize(4)
   @Matches(IMAGE_PATTERN, { each: true })
   readonly image!: string[]
 
   @IsMongoId({ message: 'the location is not valid' })
   readonly location!: string
-
-  @IsBoolean()
-  readonly publish!: boolean
-}
-
-export class PublishPostRequest {
-  @IsBoolean()
-  readonly publish!: boolean
 }
