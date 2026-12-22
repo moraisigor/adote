@@ -46,9 +46,9 @@ export class OrganizationController {
 
   @Get('key')
   key(@Query() request: KeyOrganizationRequest): Promise<KeyOrganizationResponse> {
-    const { value } = request
+    const { key } = request
 
-    return this.provider.key.run(value)
+    return this.provider.key.run(key)
   }
 
   @Get('review')
