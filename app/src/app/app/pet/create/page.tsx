@@ -23,7 +23,7 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 
 import { ChoiceGroup } from '@/component/ChoiceGroup'
-import { PetBirth, type Birth } from '@/component/PetBirth'
+import { PetAge, type PetAgeValue } from '@/component/PetAge'
 import { PostImage, useUpload } from '@/component/PostImage'
 
 import type { Breed } from '@/type/breed'
@@ -63,7 +63,7 @@ export default function Page() {
   const [breed, setBreed] = useState<Breed | null>(null)
   const [size, setSize] = useState<Size>()
   const [gender, setGender] = useState<Gender>()
-  const [birth, setBirth] = useState<Birth>()
+  const [age, setAge] = useState<PetAgeValue>()
 
   const [submit, setSubmit] = useState(false)
 
@@ -92,7 +92,7 @@ export default function Page() {
     name: name.trim().length < MIN,
     size: !size,
     gender: !gender,
-    birth: !birth,
+    age: !age,
     breed: !!kind && !value
   }
 
@@ -106,12 +106,12 @@ export default function Page() {
 
     setSubmit(true)
 
-    if (!kind || !size || !gender || !birth || !value || error.name || !cover?.key) {
+    if (!kind || !size || !gender || !age || !value || error.name || !cover?.key) {
       return
     }
 
     create(
-      { name: name.trim(), image: cover.key, kind, size, gender, ...birth, breed: value.id, organization },
+      { name: name.trim(), image: cover.key, kind, size, gender, ...age, breed: value.id, organization },
       { onSuccess: ({ id }) => router.push(`/app/pet/detail?id=${id}&created`) }
     )
   }
@@ -219,9 +219,9 @@ export default function Page() {
             />
             {submit && error.gender && <FormError>{t('gender.required')}</FormError>}
           </FormElement>
-          <PetBirth
+          <PetAge
             submit={submit}
-            onChange={setBirth}
+            onChange={setAge}
           />
         </FormGroup>
       </FormSet>
