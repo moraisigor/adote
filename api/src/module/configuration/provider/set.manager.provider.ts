@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common'
+import { BadRequestException, Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 
 import { isNil } from 'lodash-es'
@@ -11,18 +11,18 @@ import { format } from '@/helper/phone'
 
 @Injectable()
 export class SetManagerProvider {
-  private readonly logger = new Logger(SetManagerProvider.name)
+  private readonly phone: string
 
   constructor(
-    private readonly config: ConfigService,
+    config: ConfigService,
     private readonly repository: UserRepository
-  ) {}
+  ) {
+    this.phone = config.getOrThrow<string>('MANAGER_ACCOUNT')
+  }
 
   async run(): Promise<UserView> {
-    const phone = this.config.getOrThrow<string>('MANAGER_ACCOUNT')
-
     const result = await this.repository.save(
-      { phone: format(phone) },
+      { phone: format(this.phone) },
       {
         $set: {
           name: 'Oreo',
