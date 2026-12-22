@@ -6,6 +6,8 @@ import { Types } from 'mongoose'
 import { BreedRepository } from '@/module/breed/repository/breed.repository'
 import { PermissionProvider } from '@/module/permission/provider'
 
+import { assign } from '@/helper/repository'
+
 import { SavePetRequest } from '../pet.request'
 import { PetResponse } from '../pet.response'
 import { PetRepository } from '../repository/pet.repository'
@@ -18,16 +20,18 @@ export class SavePetProvider {
     private readonly repository: PetRepository
   ) {}
 
-  private build(request: SavePetRequest): { [key: string]: unknown } {
-    const { name, kind, size, gender, breed } = request
+  private build(request: SavePetRequest) {
+    const { name, age, precision, kind, size, gender, breed } = request
 
-    return {
+    return assign({
       name,
+      age,
+      precision,
       kind,
       size,
       gender,
       breed: new Types.ObjectId(breed)
-    }
+    })
   }
 
   async run(id: string, request: SavePetRequest, current: string): Promise<PetResponse> {
@@ -37,11 +41,9 @@ export class SavePetProvider {
 
     await this.permission.resource.run(current, find)
 
-    const valid = await Promise.all([this._breed.exists({ _id: breed, kind })]).then((validate) =>
-      validate.every(Boolean)
-    )
+    const exists = await this._breed.exists({ _id: breed, kind })
 
-    if (!valid) {
+    if (!exists) {
       throw new BadRequestException()
     }
 
