@@ -12,16 +12,27 @@ import { Role } from '@/module/user/type/role'
 import {
   CreateOrganizationRequest,
   GetOrganizationParam,
+  KeyOrganizationRequest,
   ListOrganizationRequest,
+  ListReviewOrganizationRequest,
   RemoveOrganizationParam,
   SaveImageOrganizationParam,
   SaveImageOrganizationRequest,
   SaveOrganizationParam,
-  SaveOrganizationRequest
+  SaveOrganizationRequest,
+  SaveStateOrganizationParam,
+  SaveStateOrganizationRequest
 } from './organization.request'
-import { OrganizationResponse, RemoveOrganizationResponse } from './organization.response'
+import type {
+  AmountOrganizationResponse,
+  KeyOrganizationResponse,
+  OrganizationResponse,
+  RemoveOrganizationResponse,
+  ReviewOrganizationResponse
+} from './organization.response'
 import { OrganizationProvider } from './provider'
 import { OrganizationRole } from './type/organization.role'
+import { OrganizationState } from './type/organization.state'
 
 @Controller('organization')
 export class OrganizationController {
@@ -31,6 +42,25 @@ export class OrganizationController {
   @Permission([Role.MANAGER])
   list(@Query() request: ListOrganizationRequest): Promise<OrganizationResponse[]> {
     return this.provider.list.run(request)
+  }
+
+  @Get('key')
+  key(@Query() request: KeyOrganizationRequest): Promise<KeyOrganizationResponse> {
+    const { value } = request
+
+    return this.provider.key.run(value)
+  }
+
+  @Get('review')
+  @Permission([Role.MANAGER])
+  review(@Query() request: ListReviewOrganizationRequest): Promise<ReviewOrganizationResponse[]> {
+    return this.provider.review.run(request)
+  }
+
+  @Get('review/amount')
+  @Permission([Role.MANAGER])
+  amount(): Promise<AmountOrganizationResponse> {
+    return this.provider.amount.run()
   }
 
   @Get(':id')
@@ -80,8 +110,20 @@ export class OrganizationController {
     return this.provider.image.run(id, image, user)
   }
 
+  @Put(':id/state')
+  @Permission([Role.MANAGER])
+  state(
+    @Param() param: SaveStateOrganizationParam,
+    @Body() request: SaveStateOrganizationRequest
+  ): Promise<OrganizationResponse> {
+    const { id } = param
+    const { state } = request
+
+    return this.provider.state.run(id, state)
+  }
+
   @Delete(':id')
-  @OrganizationPermission([OrganizationRole.MANAGER])
+  @OrganizationPermission([OrganizationRole.MANAGER], Object.values(OrganizationState))
   remove(@Param() param: RemoveOrganizationParam): Promise<RemoveOrganizationResponse> {
     const { id } = param
 
