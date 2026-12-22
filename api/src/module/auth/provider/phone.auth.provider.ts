@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { ThrottlerException } from '@nestjs/throttler'
 
@@ -13,6 +13,8 @@ import { EXPIRE } from '../type/code'
 
 @Injectable()
 export class PhoneAuthProvider {
+  private readonly logger = new Logger(PhoneAuthProvider.name)
+
   private readonly secret: string
 
   constructor(
@@ -37,6 +39,12 @@ export class PhoneAuthProvider {
 
     await this.memory.key.remove(`auth:attempt:${phone}`)
 
-    await this.notify.code.run(phone, code)
+    const sent = await this.notify.code.run(phone, code)
+
+    if (!sent) {
+      this.logger.error(`code not sent: ${phone}`)
+
+      await this.memory.key.remove(`auth:code:${phone}`)
+    }
   }
 }
