@@ -1,28 +1,31 @@
 import { Injectable } from '@nestjs/common'
-import { EventEmitter2 } from '@nestjs/event-emitter'
+
+import { Types } from 'mongoose'
 
 import { PermissionProvider } from '@/module/permission/provider'
+import { PetRepository } from '@/module/pet/repository/pet.repository'
+import { State } from '@/module/pet/type/state'
 
-import { PostEvent } from '../post.event'
 import { RemovePostResponse } from '../post.response'
-import { PostRepository } from '../repository/post.repository'
 
 @Injectable()
 export class RemovePostProvider {
   constructor(
-    private readonly event: EventEmitter2,
     private readonly permission: PermissionProvider,
-    private readonly repository: PostRepository
+    private readonly repository: PetRepository
   ) {}
 
   async run(id: string, current: string): Promise<RemovePostResponse> {
-    const find = await this.repository.find({ _id: id }, 'user organization', { populate: [] })
+    const find = await this.repository.find({ _id: id, post: { $exists: true } }, 'user organization', {
+      populate: []
+    })
 
     await this.permission.resource.run(current, find)
 
-    await this.event.emitAsync(PostEvent.REMOVE, [id])
-
-    await this.repository.remove({ _id: id })
+    await this.repository.save(new Types.ObjectId(id), {
+      $set: { state: State.PRIVATE },
+      $unset: { post: 1 }
+    })
 
     return new RemovePostResponse(id)
   }
