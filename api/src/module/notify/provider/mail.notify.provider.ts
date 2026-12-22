@@ -15,16 +15,21 @@ export class MailNotifyProvider {
     this.sender = new Resend(this.config.getOrThrow<string>('MAIL_KEY'))
   }
 
-  async run(mail: string, text: string, subject: string) {
+  async run(mail: string, subject: string, content: string, reply?: string): Promise<boolean> {
     const { error } = await this.sender.emails.send({
       to: mail,
       from: this.from,
-      text,
-      subject
+      subject,
+      text: content,
+      replyTo: reply
     })
 
     if (error) {
       this.logger.error(error)
+
+      return false
     }
+
+    return true
   }
 }
