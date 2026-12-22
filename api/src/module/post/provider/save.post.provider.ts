@@ -4,13 +4,17 @@ import { difference, isNil } from 'lodash-es'
 import { Types } from 'mongoose'
 
 import { ImageProvider } from '@/module/image/provider'
-import { ImageKind } from '@/module/image/type/image'
+import { ImageKind } from '@/module/image/type/image.kind'
 import { LocationRepository } from '@/module/location/repository/location.repository'
 import { PermissionProvider } from '@/module/permission/provider'
+import { PetRepository } from '@/module/pet/repository/pet.repository'
+import type { Pet, PetView } from '@/module/pet/repository/pet.schema'
+import type { Post } from '@/module/pet/repository/post'
+
+import { assign } from '@/helper/repository'
 
 import { SavePostRequest } from '../post.request'
-import { PostResponse } from '../post.response'
-import { PostRepository } from '../repository/post.repository'
+import { PostResponse, type PostView } from '../post.response'
 
 @Injectable()
 export class SavePostProvider {
@@ -18,30 +22,37 @@ export class SavePostProvider {
     private readonly image: ImageProvider,
     private readonly permission: PermissionProvider,
     private readonly _location: LocationRepository,
-    private readonly repository: PostRepository
+    private readonly repository: PetRepository
   ) {}
 
   private build(request: SavePostRequest) {
-    const { image, location, publish } = request
+    const { image, location } = request
 
-    return {
-      image,
-      location: new Types.ObjectId(location),
-      publish
-    }
+    return assign({
+      post: {
+        image,
+        location: new Types.ObjectId(location)
+      }
+    })
+  }
+
+  private async validate(pet: PetView, request: SavePostRequest, current: string): Promise<boolean> {
+    const { post: { image } = { image: [] } } = pet
+
+    const { image: next, location } = request
+
+    return Promise.all([
+      this.image.validate.run(difference(next, image), ImageKind.POST, current),
+      this._location.exists({ _id: location })
+    ]).then((validate) => validate.every(Boolean))
   }
 
   async run(id: string, request: SavePostRequest, current: string): Promise<PostResponse> {
-    const { image, location } = request
+    const find = await this.repository.find({ _id: id }, 'post user organization', { populate: [] })
 
-    const find = await this.repository.find({ _id: id }, 'image user organization', { populate: [] })
+    const pet = await this.permission.resource.run(current, find)
 
-    const post = await this.permission.resource.run(current, find)
-
-    const valid = await Promise.all([
-      this.image.validate.run(difference(image, post.image), ImageKind.POST, current),
-      this._location.exists({ _id: location })
-    ]).then((validate) => validate.every(Boolean))
+    const valid = await this.validate(pet, request, current)
 
     if (!valid) {
       throw new BadRequestException()
@@ -55,6 +66,6 @@ export class SavePostProvider {
       throw new NotFoundException()
     }
 
-    return new PostResponse(result)
+    return new PostResponse(result as PostView)
   }
 }
