@@ -1,15 +1,15 @@
 // TODO: need review
 'use client'
 
-import { useState } from 'react'
+import { useState, type FunctionComponent } from 'react'
+
+import { useParams } from 'next/navigation'
 
 import { ChevronLeftIcon } from '@heroicons/react/16/solid'
 import { CheckIcon } from '@heroicons/react/20/solid'
-import { AvatarView, Button, Head, Text } from '@hollowsoft/estopinha'
-import { isAxiosError } from 'axios'
+import { AvatarView, Button, Head, Link, Text, TouchTarget } from '@hollowsoft/estopinha'
+import { HttpStatusCode, isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
 
 import { AdoptDialog } from '@/component/AdoptDialog'
 import { PetGallery } from '@/component/PetGallery'
@@ -19,21 +19,33 @@ import { useGetPost } from '@/http/post'
 
 import { uf } from '@/helper/location'
 import { usePetLabel } from '@/helper/pet'
+import { cn } from '@/helper/style'
 
-const Back = () => {
+const Back: FunctionComponent = () => {
   const t = useTranslations('PostPage')
+
+  const styles = cn([
+    // base
+    'relative -ml-1 inline-flex items-center gap-1 rounded-md py-2 pr-2 text-base/6 text-secondary sm:py-1 sm:text-sm/6',
+    // hover
+    'transition-colors duration-150 data-hover:text-primary',
+    // focus
+    'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-accent'
+  ])
 
   return (
     <Link
       href='/'
-      class='-ml-1 inline-flex items-center gap-1 rounded-md py-2 pr-2 text-base/6 text-secondary transition-colors duration-150 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:py-1 sm:text-sm/6'>
-      <ChevronLeftIcon class='size-4' />
-      {t('back')}
+      class={styles}>
+      <TouchTarget>
+        <ChevronLeftIcon class='size-4' />
+        {t('back')}
+      </TouchTarget>
     </Link>
   )
 }
 
-const Skeleton = () => (
+const Skeleton: FunctionComponent = () => (
   <div
     aria-hidden='true'
     class='mt-3 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12'>
@@ -71,7 +83,9 @@ export default function Page() {
   }
 
   if (!post) {
-    const gone = isAxiosError(error) && [400, 404].includes(error.response?.status ?? 0)
+    const gone =
+      isAxiosError(error) &&
+      [HttpStatusCode.BadRequest, HttpStatusCode.NotFound].includes(error.response?.status ?? 0)
 
     return (
       <div class='mx-auto max-w-7xl px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8'>
@@ -188,7 +202,13 @@ export default function Page() {
       </div>
       {/* hidden, not removed, while the dialog is open: the sheet needs the bottom edge, and focus returns to this button on close */}
       <div
-        class={`fixed inset-x-0 bottom-0 z-10 border-t border-border bg-primary px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 lg:hidden ${open ? 'invisible' : ''}`}>
+        class={cn([
+          // base
+          'fixed inset-x-0 bottom-0 z-10 border-t border-border bg-primary lg:hidden',
+          // spacing
+          'px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6',
+          open && 'invisible'
+        ])}>
         {action}
       </div>
       <AdoptDialog
