@@ -1,5 +1,5 @@
-import { Contact } from './contact'
-import { Location } from './location'
+import type { Contact } from './contact'
+import type { Location } from './location'
 import { Role } from './role'
 
 export type User = {

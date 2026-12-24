@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { Breed } from '@/type/breed'
+import type { Breed } from '@/type/breed'
 import { Kind } from '@/type/kind'
 
 import { client } from '../http.client'

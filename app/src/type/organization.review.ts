@@ -1,4 +1,4 @@
-import { Organization } from './organization'
+import type { Organization } from './organization'
 
 export type ReviewOrganization = Organization & {
   readonly user?: {

@@ -2,12 +2,12 @@
 
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 
-import { Organization } from '@/type/organization'
-import { ReviewOrganization } from '@/type/organization.review'
+import type { Organization } from '@/type/organization'
+import type { ReviewOrganization } from '@/type/organization.review'
 import { OrganizationRole } from '@/type/organization.role'
-import { OrganizationUser } from '@/type/organization.user'
+import type { OrganizationUser } from '@/type/organization.user'
 
-import {
+import type {
   CreateOrganizationRequest,
   ListReviewOrganizationRequest,
   SaveOrganizationRequest,

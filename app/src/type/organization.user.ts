@@ -1,4 +1,4 @@
-import { Organization } from './organization'
+import type { Organization } from './organization'
 import { OrganizationRole } from './organization.role'
 
 export type OrganizationUser = Organization & {

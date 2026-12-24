@@ -1,9 +1,9 @@
 // TODO: need review
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 
-import { Adopter } from '@/type/adopter'
+import type { Adopter } from '@/type/adopter'
 
-import { AmountAdopterRequest, CreateAdopterRequest, ListAdopterRequest } from './request'
+import type { AmountAdopterRequest, CreateAdopterRequest, ListAdopterRequest } from './request'
 
 import { client } from '../http.client'
 

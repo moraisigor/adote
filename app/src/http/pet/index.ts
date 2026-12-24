@@ -2,9 +2,9 @@
 
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 
-import { Pet } from '@/type/pet'
+import type { Pet } from '@/type/pet'
 
-import { CreatePetRequest, ListPetRequest, SavePetRequest, SavePetStateRequest } from './request'
+import type { CreatePetRequest, ListPetRequest, SavePetRequest, SavePetStateRequest } from './request'
 
 import { client } from '../http.client'
 import { query } from '../query.client'

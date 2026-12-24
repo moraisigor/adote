@@ -1,8 +1,8 @@
-import { Location } from './location'
-import { Organization } from './organization'
-import { Pet } from './pet'
+import type { Location } from './location'
+import type { Organization } from './organization'
+import type { Pet } from './pet'
 import { State } from './state'
-import { User } from './user'
+import type { User } from './user'
 
 export type Post = {
   readonly id: string
