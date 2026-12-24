@@ -1,7 +1,9 @@
 // TODO: need review
 'use client'
 
-import { useEffect, useState, type FormEvent, type FunctionComponent } from 'react'
+import { useEffect, useState, type ComponentProps, type FormEvent, type FunctionComponent } from 'react'
+
+import { useRouter } from 'next/navigation'
 
 import {
   Button,
@@ -14,7 +16,6 @@ import {
   Text
 } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
 
 import { CitySelect } from '@/component/CitySelect'
 import { PostImage, useUpload } from '@/component/PostImage'
@@ -31,13 +32,25 @@ import { useGetCurrentUser, useListOrganizationUser } from '@/http/user'
 import { useOrganizationStore } from '@/store/organization.store'
 
 import { key } from '@/helper/image'
+import { cn } from '@/helper/style'
 
 type PostFormProps = {
   pet: Pet
+} & ComponentProps<'form'>
+
+const limit = {
+  // photos beside the pet photo, which is the cover
+  photo: 4,
+  // a post lives in a single city
+  city: 1
 }
 
 // the post lives on the pet: saving creates it the first time and replaces it after
-export const PostForm: FunctionComponent<PostFormProps> = ({ pet }: PostFormProps) => {
+export const PostForm: FunctionComponent<PostFormProps> = ({
+  pet,
+  class: style,
+  ...props
+}: PostFormProps) => {
   const t = useTranslations('PostForm')
 
   const { post } = pet
@@ -82,7 +95,7 @@ export const PostForm: FunctionComponent<PostFormProps> = ({ pet }: PostFormProp
   const failed = cover.failed || photo.failed
 
   const error = {
-    location: location.length !== 1
+    location: location.length !== limit.city
   }
 
   // a draft saves the post only; publishing saves it first, since a pet needs its post to go live
@@ -120,8 +133,9 @@ export const PostForm: FunctionComponent<PostFormProps> = ({ pet }: PostFormProp
 
   return (
     <form
+      {...props}
       noValidate
-      class='max-w-xl'
+      class={cn(['max-w-xl', style])}
       onSubmit={onSubmit}>
       <div class='border-b border-border pb-6'>
         <Head>{post ? t('title.edit', { name: pet.name }) : t('title.create', { name: pet.name })}</Head>
@@ -133,7 +147,7 @@ export const PostForm: FunctionComponent<PostFormProps> = ({ pet }: PostFormProp
           <PostImage
             items={photo.items}
             cover={current}
-            max={4}
+            max={limit.photo}
             invalid={submit && failed}
             onCover={(file) => cover.add(file, true)}
             onCoverRetry={() => current && cover.retry(current.id)}
@@ -155,7 +169,7 @@ export const PostForm: FunctionComponent<PostFormProps> = ({ pet }: PostFormProp
       <FormElement class='mt-8'>
         <FormLabel>{t('city.label')}</FormLabel>
         <CitySelect
-          max={1}
+          max={limit.city}
           title={t('city.label')}
           value={location}
           invalid={submit && error.location}
