@@ -1,7 +1,7 @@
 // TODO: need review
 'use client'
 
-import { useState, type FormEvent, type FunctionComponent } from 'react'
+import { useState, type ComponentProps, type FormEvent, type FunctionComponent } from 'react'
 
 import {
   Button,
@@ -31,10 +31,11 @@ import { useSaveUser, useSaveUserImage } from '@/http/user'
 
 import { key } from '@/helper/image'
 import { DIGITS, digits, international, national } from '@/helper/phone'
+import { cn } from '@/helper/style'
 
 type UserFormProps = {
   user: User
-}
+} & ComponentProps<'form'>
 
 const MIN = 2
 
@@ -52,7 +53,11 @@ const local = (phone?: string) => (phone ? national(digits(phone).slice(-DIGITS)
 // most posters share an instagram handle, so "@abrigo" becomes the profile link the api expects
 const link = (value: string) => (HANDLE.test(value) ? `https://instagram.com/${value.slice(1)}` : value)
 
-export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormProps) => {
+export const UserForm: FunctionComponent<UserFormProps> = ({
+  user,
+  class: style,
+  ...props
+}: UserFormProps) => {
   const t = useTranslations('UserForm')
 
   const photo = useUpload(ImageKind.USER, user.image ? [user.image] : [])
@@ -124,8 +129,9 @@ export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormPro
 
   return (
     <form
+      {...props}
       noValidate
-      class='max-w-xl'
+      class={cn(['max-w-xl', style])}
       onSubmit={onSubmit}
       onChange={() => setSaved(false)}>
       <div class='border-b border-border pb-6'>
@@ -164,9 +170,7 @@ export const UserForm: FunctionComponent<UserFormProps> = ({ user }: UserFormPro
               invalid={submit && error.name}
               onChange={(e) => setName(e.target.value)}
             />
-            {submit && error.name && (
-              <FormError>{t('name.error', { min: MIN, max: MAX })}</FormError>
-            )}
+            {submit && error.name && <FormError>{t('name.error', { min: MIN, max: MAX })}</FormError>}
           </FormElement>
           <FormElement>
             <FormLabel>{t('city.label')}</FormLabel>
