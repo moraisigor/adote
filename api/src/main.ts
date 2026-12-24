@@ -10,13 +10,13 @@ import { configure } from './configure'
 import { configuration } from './env.configuration'
 
 const application = async () => {
-  const { TRUST_PROXY } = configuration
+  const { PROXY_TRUST } = configuration
 
   const application = await NestFactory.create<NestFastifyApplication>(
     AppModule,
     new FastifyAdapter({
       logger: true,
-      trustProxy: TRUST_PROXY
+      trustProxy: PROXY_TRUST
     })
   )
 

@@ -1,12 +1,12 @@
 import { plainToInstance as instance, Transform, type TransformFnParams } from 'class-transformer'
 import {
-  IsEmail,
   IsEnum,
   IsInt,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
+  IsUrl,
   validateSync
 } from 'class-validator'
 import { values } from 'lodash-es'
@@ -46,14 +46,23 @@ export class EnvConfiguration {
   @IsNotEmpty()
   readonly MAIL_FROM!: string
 
-  @IsEmail()
-  readonly MAIL_CONTACT!: string
+  @IsUrl()
+  @IsNotEmpty()
+  readonly WHATSAPP_URI!: string
+
+  @IsString()
+  @IsNotEmpty()
+  readonly WHATSAPP_KEY!: string
+
+  @IsString()
+  @IsNotEmpty()
+  readonly WHATSAPP_FROM!: string
 
   // request
   @IsOptional()
-  @IsInt()
-  @Transform(transform)
-  readonly PROXY_HOP?: number
+  @IsUrl()
+  @IsNotEmpty()
+  readonly PROXY_TRUST?: string
 
   @IsOptional()
   @IsInt()
