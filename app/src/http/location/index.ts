@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { Location } from '@/type/location'
+import type { Location } from '@/type/location'
 
 import { client } from '../http.client'
 

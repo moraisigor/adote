@@ -1,6 +1,7 @@
 // TODO: need review
-import { getRequestConfig } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
+
+import { getRequestConfig } from 'next-intl/server'
 
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, match } from './locale'
 
