@@ -19,6 +19,17 @@ type CropDialogProps = {
 
 const ASPECT = 4 / 3
 
+// avatars crop to a 1:1 square or circle
+const ratio = 1
+
+const scale = {
+  min: 1,
+  max: 4,
+  step: 0.01
+}
+
+const origin: Point = { x: 0, y: 0 }
+
 // an avatar never shows larger than a few hundred pixels
 const AVATAR = 512
 
@@ -34,16 +45,16 @@ export const CropDialog: FunctionComponent<CropDialogProps> = ({
   // a person is round and an organization logo is square; both are avatars
   const avatar = round || square
 
-  const [position, setPosition] = useState<Point>({ x: 0, y: 0 })
-  const [zoom, setZoom] = useState(1)
+  const [position, setPosition] = useState<Point>(origin)
+  const [zoom, setZoom] = useState(scale.min)
   const [area, setArea] = useState<Area>()
 
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
 
   const reset = () => {
-    setPosition({ x: 0, y: 0 })
-    setZoom(1)
+    setPosition(origin)
+    setZoom(scale.min)
     setArea(undefined)
     setBusy(false)
     setError(false)
@@ -85,10 +96,10 @@ export const CropDialog: FunctionComponent<CropDialogProps> = ({
               image={source}
               crop={position}
               zoom={zoom}
-              aspect={avatar ? 1 : ASPECT}
+              aspect={avatar ? ratio : ASPECT}
               cropShape={round ? 'round' : 'rect'}
-              minZoom={1}
-              maxZoom={4}
+              minZoom={scale.min}
+              maxZoom={scale.max}
               objectFit='contain'
               showGrid={false}
               onCropChange={setPosition}
@@ -100,9 +111,9 @@ export const CropDialog: FunctionComponent<CropDialogProps> = ({
         <input
           type='range'
           aria-label={t('zoom')}
-          min={1}
-          max={4}
-          step={0.01}
+          min={scale.min}
+          max={scale.max}
+          step={scale.step}
           value={zoom}
           class='mt-2 h-11 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-none [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-accent [&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-text-primary/10 [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-text-primary/10 [&::-webkit-slider-thumb]:-mt-1.5 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-accent focus-visible:[&::-moz-range-thumb]:outline-2 focus-visible:[&::-moz-range-thumb]:outline-offset-2 focus-visible:[&::-moz-range-thumb]:outline-accent focus-visible:[&::-webkit-slider-thumb]:outline-2 focus-visible:[&::-webkit-slider-thumb]:outline-offset-2 focus-visible:[&::-webkit-slider-thumb]:outline-accent'
           onChange={(e) => setZoom(Number(e.target.value))}
