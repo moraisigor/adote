@@ -3,12 +3,12 @@
 
 import { useTransition, type FunctionComponent } from 'react'
 
-import { Select } from '@hollowsoft/estopinha'
-import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 
 import { setLocale } from '@/i18n/action'
 import { LOCALE, type Locale } from '@/i18n/locale'
+import { Select } from '@hollowsoft/estopinha'
+import { useLocale, useTranslations } from 'next-intl'
 
 export const LocaleSelect: FunctionComponent = () => {
   const t = useTranslations('locale')
