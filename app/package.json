@@ -6,7 +6,9 @@
     "lint": "bun --bun next lint",
     "dev": "bun --bun next dev -p 9001",
     "start": "bun --bun next start",
-    "build": "bun --bun next build"
+    "build": "bun --bun next build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@dnd-kit/core": "6.3.1",
