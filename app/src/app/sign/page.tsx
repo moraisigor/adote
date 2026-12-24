@@ -3,6 +3,8 @@
 
 import { useEffect, useState, type FormEvent } from 'react'
 
+import { useRouter } from 'next/navigation'
+
 import {
   Button,
   FormElement,
@@ -12,11 +14,11 @@ import {
   InputMask,
   Link,
   SignLayout,
-  Text
+  Text,
+  TouchTarget
 } from '@hollowsoft/estopinha'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
 
 import { Logo } from '@/component/Logo'
 
@@ -26,20 +28,21 @@ import { useGetCurrentUser } from '@/http/user'
 import { useSignStore } from '@/store/sign.store'
 
 import { DIGITS, digits, international } from '@/helper/phone'
+import { cn } from '@/helper/style'
 
 export default function Page() {
   const t = useTranslations('SignPage')
 
   const message = (error: unknown) => {
-    if (isAxiosError(error) && error.response?.status === 429) {
+    if (isAxiosError(error) && error.response?.status === HttpStatusCode.TooManyRequests) {
       return t('error.tooMany')
     }
 
-    if (isAxiosError(error) && error.response?.status === 400) {
+    if (isAxiosError(error) && error.response?.status === HttpStatusCode.BadRequest) {
       return t('error.invalid')
     }
 
-    if (isAxiosError(error) && error.response?.status === 503) {
+    if (isAxiosError(error) && error.response?.status === HttpStatusCode.ServiceUnavailable) {
       return t('error.whatsApp')
     }
 
@@ -102,8 +105,15 @@ export default function Page() {
         <Link
           href='/'
           aria-label={t('home')}
-          class='inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'>
-          <Logo />
+          class={cn([
+            // base
+            'relative inline-block rounded-md',
+            // focus
+            'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-accent'
+          ])}>
+          <TouchTarget>
+            <Logo />
+          </TouchTarget>
         </Link>
         <Head class='mt-8'>{t('title')}</Head>
         <Text class='mt-1'>{t('description')}</Text>
