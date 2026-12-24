@@ -3,9 +3,10 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 
-import { SideBarLayout } from '@hollowsoft/estopinha'
-import { isAxiosError } from 'axios'
 import { useRouter } from 'next/navigation'
+
+import { SideBarLayout } from '@hollowsoft/estopinha'
+import { HttpStatusCode, isAxiosError } from 'axios'
 
 import { OrganizationDialog } from '@/component/OrganizationDialog'
 import { OrganizationNotice } from '@/component/OrganizationNotice'
@@ -30,7 +31,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   // no session (or it could not be renewed): back to sign in; no name yet: finish sign up first
   useEffect(() => {
-    if (isAxiosError(error) && error.response?.status === 401) {
+    if (isAxiosError(error) && error.response?.status === HttpStatusCode.Unauthorized) {
       router.replace('/sign')
     }
 

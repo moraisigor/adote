@@ -1,6 +1,8 @@
 // TODO: need review
 'use client'
 
+import type { FunctionComponent } from 'react'
+
 import { Button, Head, Text } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
 
@@ -10,8 +12,10 @@ import { useListFavPage } from '@/http/fav'
 
 const AMOUNT = 12
 
-const Skeleton = () => (
-  <li aria-hidden='true' class='overflow-hidden rounded-xl border border-border'>
+const Skeleton: FunctionComponent = () => (
+  <li
+    aria-hidden='true'
+    class='overflow-hidden rounded-xl border border-border'>
     <div class='aspect-4/3 bg-secondary motion-safe:animate-pulse' />
     <div class='p-3'>
       <div class='mt-1 h-4 w-1/2 rounded-sm bg-secondary' />
