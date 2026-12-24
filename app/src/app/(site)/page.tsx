@@ -1,7 +1,7 @@
 // TODO: need review
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FunctionComponent } from 'react'
 
 import { Button } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
@@ -20,7 +20,7 @@ const top = () => {
   }
 }
 
-const Skeleton = () => (
+const Skeleton: FunctionComponent = () => (
   <li
     aria-hidden='true'
     class='overflow-hidden rounded-xl border border-border'>

@@ -2,7 +2,7 @@
 
 'use client'
 
-import type { FunctionComponent } from 'react'
+import type { ComponentProps, FunctionComponent } from 'react'
 
 import { ArrowRightStartOnRectangleIcon, UserIcon } from '@heroicons/react/16/solid'
 import {
@@ -26,7 +26,7 @@ type NavBarMenuProps = {
     image?: string
   }
   onSignOut?: () => void
-}
+} & ComponentProps<typeof NavBar>
 
 export const NavBarMenu: FunctionComponent<NavBarMenuProps> = ({
   user,

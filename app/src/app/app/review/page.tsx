@@ -1,7 +1,7 @@
 // TODO: need review
 'use client'
 
-import { useState } from 'react'
+import { useState, type FunctionComponent } from 'react'
 
 import {
   Alert,
@@ -45,7 +45,7 @@ const MIN = 10
 
 const MAX = 300
 
-const Skeleton = () => (
+const Skeleton: FunctionComponent = () => (
   <li
     aria-hidden='true'
     class='py-5'>

@@ -3,9 +3,10 @@ import './style.css'
 
 import type { ReactNode } from 'react'
 
+import Script from 'next/script'
+
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale } from 'next-intl/server'
-import Script from 'next/script'
 
 import { Font } from './font'
 import { Provider } from './provider'

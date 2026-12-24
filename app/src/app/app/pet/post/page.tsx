@@ -3,8 +3,9 @@
 
 import { Suspense } from 'react'
 
-import { Button, Text } from '@hollowsoft/estopinha'
 import { useSearchParams } from 'next/navigation'
+
+import { Button, Text } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
 
 import { PostForm } from '@/component/PostForm'
