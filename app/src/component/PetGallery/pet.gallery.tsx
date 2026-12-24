@@ -1,21 +1,30 @@
 // TODO: need review
 'use client'
 
-import { useRef, useState, type FunctionComponent } from 'react'
+import { useRef, useState, type ComponentProps, type FunctionComponent } from 'react'
 
+import { Button } from '@headlessui/react'
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
+import { TouchTarget } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
+
+import { cn } from '@/helper/style'
 
 type PetGalleryProps = {
   name: string
   image: string[]
-}
+} & ComponentProps<'section'>
 
 const behavior = (): ScrollBehavior =>
   matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 
 // one photo per slide; scroll snapping does the swiping, so touch, trackpad and arrow keys work natively
-export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: PetGalleryProps) => {
+export const PetGallery: FunctionComponent<PetGalleryProps> = ({
+  name,
+  image,
+  class: style,
+  ...props
+}: PetGalleryProps) => {
   const t = useTranslations('PetGallery')
 
   const track = useRef<HTMLDivElement>(null)
@@ -40,11 +49,34 @@ export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: 
     }
   }
 
-  const arrow =
-    'absolute top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white transition-colors duration-150 hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex'
+  const focus =
+    'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-accent'
+
+  const arrow = cn([
+    // base
+    'absolute top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full sm:flex',
+    // photo scrim
+    'bg-black/60 text-white transition-colors duration-150 data-hover:bg-black/80',
+    focus
+  ])
+
+  const thumb = (current: boolean) =>
+    cn([
+      // base
+      'relative block aspect-4/3 w-full overflow-hidden rounded-lg bg-secondary transition duration-150',
+      // ring
+      'after:absolute after:inset-0 after:rounded-lg after:ring-1 after:ring-inset',
+      focus,
+      // current or resting
+      current
+        ? 'after:ring-text-primary'
+        : 'opacity-70 after:ring-text-primary/5 data-hover:opacity-100 dark:after:ring-text-primary/10'
+    ])
 
   return (
     <section
+      {...props}
+      class={style}
       aria-label={t('label', { name })}
       aria-roledescription={t('roleDescription')}>
       <div class='relative'>
@@ -81,28 +113,33 @@ export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: 
                 {image.map((_, i) => (
                   <span
                     key={i}
-                    class={`size-1.5 rounded-full transition-colors duration-150 ${i === index ? 'bg-white' : 'bg-white/45'}`}
+                    class={cn([
+                      'size-1.5 rounded-full transition-colors duration-150',
+                      i === index ? 'bg-white' : 'bg-white/45'
+                    ])}
                   />
                 ))}
               </span>
             </div>
             {index > 0 && (
-              <button
-                type='button'
+              <Button
                 aria-label={t('previous')}
                 onClick={() => go(index - 1)}
-                class={`${arrow} left-3`}>
-                <ChevronLeftIcon class='size-5' />
-              </button>
+                class={cn([arrow, 'left-3'])}>
+                <TouchTarget>
+                  <ChevronLeftIcon class='size-5' />
+                </TouchTarget>
+              </Button>
             )}
             {index < image.length - 1 && (
-              <button
-                type='button'
+              <Button
                 aria-label={t('next')}
                 onClick={() => go(index + 1)}
-                class={`${arrow} right-3`}>
-                <ChevronRightIcon class='size-5' />
-              </button>
+                class={cn([arrow, 'right-3'])}>
+                <TouchTarget>
+                  <ChevronRightIcon class='size-5' />
+                </TouchTarget>
+              </Button>
             )}
           </>
         )}
@@ -111,12 +148,11 @@ export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: 
         <ul class='mt-3 hidden grid-cols-5 gap-3 sm:grid'>
           {image.map((src, i) => (
             <li key={i}>
-              <button
-                type='button'
+              <Button
                 aria-label={t('view', { index: i + 1 })}
                 aria-current={i === index || undefined}
                 onClick={() => go(i)}
-                class={`relative block aspect-4/3 w-full overflow-hidden rounded-lg bg-secondary transition duration-150 after:absolute after:inset-0 after:rounded-lg after:ring-1 after:ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${i === index ? 'after:ring-text-primary' : 'opacity-70 after:ring-text-primary/5 hover:opacity-100 dark:after:ring-text-primary/10'}`}>
+                class={thumb(i === index)}>
                 <img
                   src={src}
                   alt=''
@@ -124,7 +160,7 @@ export const PetGallery: FunctionComponent<PetGalleryProps> = ({ name, image }: 
                   draggable={false}
                   class='size-full object-cover'
                 />
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
