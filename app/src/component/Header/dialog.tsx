@@ -4,6 +4,7 @@ import type { FunctionComponent, ReactNode } from 'react'
 
 import { Dialog as DialogComponent, DialogPanel } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
+import { Link } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
 
 type DialogProps = {
@@ -37,12 +38,12 @@ export const Dialog: FunctionComponent<DialogProps> = ({
       <div class='fixed inset-0 z-50' />
       <DialogPanel class='fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-primary p-6 sm:max-w-sm sm:ring-1 sm:ring-border'>
         <div class='flex items-center justify-between'>
-          <a
+          <Link
             class='-m-1.5 p-1.5'
             href={url}>
             <span class='sr-only'>{name}</span>
             {children}
-          </a>
+          </Link>
           <button
             class='-m-2.5 rounded-md p-2.5 text-secondary'
             type='button'

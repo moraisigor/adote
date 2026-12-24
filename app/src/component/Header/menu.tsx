@@ -3,6 +3,8 @@
 
 import type { FunctionComponent } from 'react'
 
+import { usePathname } from 'next/navigation'
+
 import {
   ArrowRightEndOnRectangleIcon,
   ArrowRightStartOnRectangleIcon,
@@ -22,7 +24,6 @@ import {
   TouchTarget
 } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
-import { usePathname } from 'next/navigation'
 
 import { useExpire } from '@/http/auth'
 import { useGetCurrentUser } from '@/http/user'
