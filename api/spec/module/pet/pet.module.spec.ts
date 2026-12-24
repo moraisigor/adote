@@ -1,17 +1,22 @@
 import { HttpStatus } from '@nestjs/common'
 
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { subYears } from 'date-fns'
 import { Types } from 'mongoose'
 
 import { Kind } from '@/module/breed/type/kind'
+import { ImageKind } from '@/module/image/type/image.kind'
 import type { PetResponse, RemovePetResponse } from '@/module/pet/pet.response'
 import { Gender } from '@/module/pet/type/gender'
+import { Precision } from '@/module/pet/type/precision'
 import { Size } from '@/module/pet/type/size'
 
 import { Spec } from '../spec'
 
 describe('pet module', async () => {
   const spec = await Spec.build()
+
+  const age = subYears(new Date(), 4)
 
   beforeAll(async () => {
     await spec.start()
@@ -134,6 +139,8 @@ describe('pet module', async () => {
     test('should create pet', async () => {
       const { token } = spec.scenario.session()
 
+      const image = await spec.scenario.build.image.save(ImageKind.PET)
+
       const list = await spec.scenario.build.breed.list()
 
       const { id: breed } = list.find((e) => e.name === 'Buldogue Inglês') ?? { id: null }
@@ -144,6 +151,9 @@ describe('pet module', async () => {
         .cookies({ token: token.hash })
         .body({
           name: 'Oreo',
+          image: image,
+          age: age,
+          precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.MALE,
@@ -158,6 +168,9 @@ describe('pet module', async () => {
       expect(response).toMatchObject({
         id: expect.any(String),
         name: 'Oreo',
+        image: expect.any(String),
+        age: age,
+        precision: Precision.MONTH,
         kind: Kind.DOG,
         size: Size.MEDIUM,
         gender: Gender.MALE,
@@ -171,6 +184,8 @@ describe('pet module', async () => {
     test('should create pet with organization', async () => {
       const { token } = spec.scenario.session()
 
+      const image = await spec.scenario.build.image.save(ImageKind.PET)
+
       const list = await spec.scenario.build.breed.list()
 
       const { id: breed } = list.find((e) => e.name === 'Buldogue Inglês') ?? { id: null }
@@ -183,6 +198,9 @@ describe('pet module', async () => {
         .cookies({ token: token.hash })
         .body({
           name: 'Oreo',
+          image: image,
+          age: age,
+          precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.MALE,
@@ -198,6 +216,9 @@ describe('pet module', async () => {
       expect(response).toMatchObject({
         id: expect.any(String),
         name: 'Oreo',
+        image: expect.any(String),
+        age: age,
+        precision: Precision.MONTH,
         kind: Kind.DOG,
         size: Size.MEDIUM,
         gender: Gender.MALE,
@@ -211,6 +232,8 @@ describe('pet module', async () => {
     test('should not create pet organization without permission', async () => {
       const { token } = await spec.scenario.account('+5511999999999')
 
+      const image = await spec.scenario.build.image.save(ImageKind.PET)
+
       const list = await spec.scenario.build.breed.list()
 
       const { id: breed } = list.find((e) => e.name === 'Buldogue Inglês') ?? { id: null }
@@ -223,6 +246,9 @@ describe('pet module', async () => {
         .cookies({ token: token.hash })
         .body({
           name: 'Oreo',
+          image: image,
+          age: age,
+          precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.MALE,
@@ -252,6 +278,8 @@ describe('pet module', async () => {
         .cookies({ token: token.hash })
         .body({
           name: 'Estopinha',
+          age: age,
+          precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.FEMALE,
@@ -265,6 +293,9 @@ describe('pet module', async () => {
 
       expect(response).toMatchObject({
         name: 'Estopinha',
+        image: expect.any(String),
+        age: age,
+        precision: Precision.MONTH,
         kind: Kind.DOG,
         size: Size.MEDIUM,
         gender: Gender.FEMALE,
@@ -290,6 +321,8 @@ describe('pet module', async () => {
         .cookies({ token: token.hash })
         .body({
           name: 'Estopinha',
+          age: age,
+          precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.FEMALE,
@@ -315,6 +348,8 @@ describe('pet module', async () => {
         .cookies({ token: token.hash })
         .body({
           name: 'Estopinha',
+          age: age,
+          precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.FEMALE,
