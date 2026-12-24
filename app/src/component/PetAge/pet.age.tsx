@@ -1,7 +1,7 @@
 // TODO: need review
 'use client'
 
-import { useState, type FunctionComponent, type ReactNode } from 'react'
+import { useState, type ComponentProps, type FunctionComponent, type ReactNode } from 'react'
 
 import { FormElement, FormError, FormLabel, Select } from '@hollowsoft/estopinha'
 import { useLocale, useTranslations } from 'next-intl'
@@ -34,6 +34,11 @@ type State = {
 type PetAgeProps = {
   submit: boolean
   onChange: (value?: PetAgeValue) => void
+} & Omit<ComponentProps<'div'>, 'onChange'>
+
+type PartProps = {
+  label: string
+  children: ReactNode
 }
 
 // the api accepts up to 30 years
@@ -43,15 +48,27 @@ const ESTIMATE = 20
 
 const MODE = [Mode.DATE, Mode.ESTIMATE]
 
+const calendar = {
+  // months in a year
+  months: 12,
+  // the longest month
+  days: 31,
+  // the last day every month has, so going back by months never rolls over
+  safe: 28,
+  // a leap year until one is chosen, so 29 february stays available
+  leap: 2024,
+  // any year: only the month name is read from it
+  sample: 2000
+}
+
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
 
 const pad = (value: number) => String(value).padStart(2, '0')
 
 const format = (date: Date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 
-// a leap year until one is chosen, so 29 february stays available
 const days = (month: string, year: string) =>
-  month ? new Date(Number(year) || 2024, Number(month), 0).getDate() : 31
+  month ? new Date(Number(year) || calendar.leap, Number(month), 0).getDate() : calendar.days
 
 const problem = (state: State, now: Date) => {
   const { mode, day, month, year, years } = state
@@ -79,10 +96,9 @@ const resolve = (state: State, now: Date): PetAgeValue | undefined => {
   }
 
   if (mode === Mode.ESTIMATE) {
-    const back = Number(years) * 12 + Number(months)
+    const back = Number(years) * calendar.months + Number(months)
 
-    // day 28 keeps the month from rolling over
-    const date = new Date(now.getFullYear(), now.getMonth() - back, Math.min(now.getDate(), 28))
+    const date = new Date(now.getFullYear(), now.getMonth() - back, Math.min(now.getDate(), calendar.safe))
 
     return { age: format(date), precision: Precision.YEAR }
   }
@@ -93,7 +109,7 @@ const resolve = (state: State, now: Date): PetAgeValue | undefined => {
   }
 }
 
-const Part = ({ label, children }: { label: string; children: ReactNode }) => (
+const Part: FunctionComponent<PartProps> = ({ label, children }: PartProps) => (
   <FormElement>
     <FormLabel class='font-normal! text-secondary'>{label}</FormLabel>
     {children}
@@ -101,7 +117,7 @@ const Part = ({ label, children }: { label: string; children: ReactNode }) => (
 )
 
 // an exact date (the day is optional) or an approximate age, both sent as a date
-export const PetAge: FunctionComponent<PetAgeProps> = ({ submit, onChange }: PetAgeProps) => {
+export const PetAge: FunctionComponent<PetAgeProps> = ({ submit, onChange, ...props }: PetAgeProps) => {
   const t = useTranslations('PetCreatePage.age')
 
   const locale = useLocale()
@@ -114,8 +130,8 @@ export const PetAge: FunctionComponent<PetAgeProps> = ({ submit, onChange }: Pet
 
   const name = new Intl.DateTimeFormat(locale, { month: 'long' })
 
-  const month = range(1, 12).map((e) => {
-    const label = name.format(new Date(2000, e - 1, 1))
+  const month = range(1, calendar.months).map((e) => {
+    const label = name.format(new Date(calendar.sample, e - 1, 1))
 
     return { value: String(e), label: label.charAt(0).toUpperCase() + label.slice(1) }
   })
@@ -133,7 +149,9 @@ export const PetAge: FunctionComponent<PetAgeProps> = ({ submit, onChange }: Pet
   }
 
   return (
-    <div>
+    <div
+      {...props}
+      data-slot='control'>
       <FormElement>
         <FormLabel>{t('label')}</FormLabel>
         <ChoiceGroup
@@ -225,7 +243,7 @@ export const PetAge: FunctionComponent<PetAgeProps> = ({ submit, onChange }: Pet
             <Select
               value={state.months}
               onChange={(e) => update({ months: e.target.value })}>
-              {range(0, 11).map((e) => (
+              {range(0, calendar.months - 1).map((e) => (
                 <option
                   key={e}
                   value={e}>
