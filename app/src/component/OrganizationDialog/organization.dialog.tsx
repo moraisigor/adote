@@ -19,7 +19,7 @@ import {
   Input,
   InputMask
 } from '@hollowsoft/estopinha'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
 
 import type { Organization } from '@/type/organization'
@@ -86,7 +86,7 @@ export const OrganizationDialog: FunctionComponent<OrganizationDialogProps> = ({
   const checking = valid.key && (wait !== key || isFetching)
 
   // a reserved key answers 400
-  const reserved = valid.key && !checking && status(keyError) === 400
+  const reserved = valid.key && !checking && status(keyError) === HttpStatusCode.BadRequest
   const taken = valid.key && !checking && available === false
 
   const clear = () => {
@@ -243,7 +243,7 @@ export const OrganizationDialog: FunctionComponent<OrganizationDialogProps> = ({
             <p
               role='alert'
               class='mt-6 text-base/6 text-red-600 sm:text-sm/6 dark:text-red-500'>
-              {status(error) === 409 ? t('conflict') : t('error')}
+              {status(error) === HttpStatusCode.Conflict ? t('conflict') : t('error')}
             </p>
           )}
         </DialogBody>
