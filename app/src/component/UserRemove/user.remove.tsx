@@ -1,7 +1,7 @@
 // TODO: need review
 'use client'
 
-import { useState, type FunctionComponent } from 'react'
+import { useState, type ComponentProps, type FunctionComponent } from 'react'
 
 import {
   Alert,
@@ -19,7 +19,14 @@ import { useRemoveUser } from '@/http/user'
 
 import { useOrganizationStore } from '@/store/organization.store'
 
-export const UserRemove: FunctionComponent = () => {
+import { cn } from '@/helper/style'
+
+type UserRemoveProps = ComponentProps<'section'>
+
+export const UserRemove: FunctionComponent<UserRemoveProps> = ({
+  class: style,
+  ...props
+}: UserRemoveProps) => {
   const t = useTranslations('UserRemove')
 
   const [open, setOpen] = useState(false)
@@ -51,7 +58,9 @@ export const UserRemove: FunctionComponent = () => {
     })
 
   return (
-    <section class='mt-16 max-w-xl border-t border-border pt-6'>
+    <section
+      {...props}
+      class={cn(['mt-16 max-w-xl border-t border-border pt-6', style])}>
       <SubHead>{t('head')}</SubHead>
       <Text class='mt-1'>{t('description')}</Text>
       <Button
