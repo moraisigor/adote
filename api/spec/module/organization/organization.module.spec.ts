@@ -7,6 +7,7 @@ import type {
   OrganizationResponse,
   RemoveOrganizationResponse
 } from '@/module/organization/organization.response'
+import { OrganizationState } from '@/module/organization/type/organization.state'
 import { Role } from '@/module/user/type/role'
 
 import { Spec } from '../spec'
@@ -74,7 +75,9 @@ describe('organization module', async () => {
         .post('/api/organization')
         .cookies({ token: token.hash })
         .body({
-          name: 'Create'
+          key: 'create',
+          name: 'Create',
+          document: '75477181000140'
         })
         .end()
 
@@ -84,7 +87,10 @@ describe('organization module', async () => {
 
       expect(response).toMatchObject({
         id: expect.any(String),
-        name: 'Create'
+        key: 'create',
+        name: 'Create',
+        document: '75477181000140',
+        state: OrganizationState.REVIEW
       })
     })
   })
