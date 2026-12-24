@@ -1,17 +1,22 @@
 // TODO: need review
-import type { FunctionComponent } from 'react'
+import type { ComponentProps, FunctionComponent } from 'react'
 
-import Link from 'next/link'
+import { Link } from '@hollowsoft/estopinha'
 
 import type { Post } from '@/type/post'
 
 import { usePetLabel } from '@/helper/pet'
+import { cn } from '@/helper/style'
 
 type PostCardProps = {
   post: Post
-}
+} & Omit<ComponentProps<typeof Link>, 'href'>
 
-export const PostCard: FunctionComponent<PostCardProps> = ({ post }: PostCardProps) => {
+export const PostCard: FunctionComponent<PostCardProps> = ({
+  post,
+  class: style,
+  ...props
+}: PostCardProps) => {
   const label = usePetLabel()
 
   const { id, image, pet, location, user, organization } = post
@@ -20,17 +25,26 @@ export const PostCard: FunctionComponent<PostCardProps> = ({ post }: PostCardPro
 
   const poster = organization?.name ?? user?.name
 
+  const styles = cn([
+    // base
+    'group block overflow-hidden rounded-xl border border-border',
+    // focus
+    'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-4 data-focus:outline-accent',
+    style
+  ])
+
   return (
     <Link
+      {...props}
       href={`/post/${id}`}
-      class='group block overflow-hidden rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent'>
+      class={styles}>
       <div class='aspect-4/3 bg-secondary'>
         {cover && (
           <img
             src={cover}
             alt={pet.name}
             loading='lazy'
-            class='size-full object-cover transition duration-200 group-hover:brightness-95'
+            class='size-full object-cover transition duration-200 group-data-hover:brightness-95'
           />
         )}
       </div>
