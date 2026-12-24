@@ -1,8 +1,9 @@
 // TODO: need review
 'use client'
 
-import { Button, Head, Text } from '@hollowsoft/estopinha'
-import Link from 'next/link'
+import type { FunctionComponent } from 'react'
+
+import { Button, Head, Link, Text } from '@hollowsoft/estopinha'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { useAmountAdopter, useListAdopterPage } from '@/http/adopter'
@@ -11,10 +12,11 @@ import { useOrganizationStore } from '@/store/organization.store'
 
 import { ago } from '@/helper/date'
 import { national } from '@/helper/phone'
+import { cn } from '@/helper/style'
 
 const AMOUNT = 20
 
-const Skeleton = () => (
+const Skeleton: FunctionComponent = () => (
   <li
     aria-hidden='true'
     class='py-4'>
@@ -45,9 +47,7 @@ export default function Page() {
     <div class='max-w-3xl'>
       <div class='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-6'>
         <Head>{t('title')}</Head>
-        {count !== undefined && count > 0 && (
-          <Text class='tabular-nums'>{t('count', { count })}</Text>
-        )}
+        {count !== undefined && count > 0 && <Text class='tabular-nums'>{t('count', { count })}</Text>}
       </div>
       {isError && !list.length ? (
         <div class='py-16'>
@@ -79,7 +79,14 @@ export default function Page() {
                     link: (c) => (
                       <Link
                         href={`/app/pet/detail?id=${e.pet.id}`}
-                        class='rounded-sm font-medium text-primary underline decoration-text-primary/20 underline-offset-2 hover:decoration-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'>
+                        class={cn([
+                          // base
+                          'rounded-sm font-medium text-primary underline decoration-text-primary/20 underline-offset-2',
+                          // hover
+                          'data-hover:decoration-text-primary',
+                          // focus
+                          'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-accent'
+                        ])}>
                         {c}
                       </Link>
                     )
