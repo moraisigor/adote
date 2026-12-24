@@ -6,18 +6,20 @@ import type { FunctionComponent } from 'react'
 import { HeartIcon as HeartOutlineIcon } from '@heroicons/react/24/outline'
 import { HeartIcon } from '@heroicons/react/24/solid'
 import { Button } from '@hollowsoft/estopinha'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
 
 import { useAddFav, useRemoveFav } from '@/http/fav'
 import { useGetCurrentUser } from '@/http/user'
+
+import { cn } from '@/helper/style'
 
 type PetSaveProps = {
   id: string
 }
 
 // the api answers 400 once the fav list is full
-const full = (error: unknown) => isAxiosError(error) && error.response?.status === 400
+const full = (error: unknown) => isAxiosError(error) && error.response?.status === HttpStatusCode.BadRequest
 
 const icon = 'size-5 sm:size-4'
 
@@ -69,7 +71,7 @@ export const PetSave: FunctionComponent<PetSaveProps> = ({ id }: PetSaveProps) =
         {saved ? (
           <HeartIcon
             data-slot='icon'
-            class={`${icon} text-tangerine-600! dark:text-tangerine-400!`}
+            class={cn([icon, 'text-tangerine-600! dark:text-tangerine-400!'])}
           />
         ) : (
           <HeartOutlineIcon
