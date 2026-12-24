@@ -15,7 +15,7 @@ const configuration = {
   importOrder: [
     '^react$',
     '',
-    '^next$',
+    '^next(/.*)?$',
     '',
     '<THIRD_PARTY_MODULES>',
     '',
@@ -29,13 +29,13 @@ const configuration = {
     '',
     '^@/helper(.*)$',
     '',
-    '^./(.*)$',
+    '^\\./(.*)$',
     '',
-    '^../(.*)$'
+    '^\\.\\./(.*)$'
   ],
   plugins: [plugin('prettier-plugin-tailwindcss'), plugin('@ianvs/prettier-plugin-sort-imports')],
   importOrderParserPlugins: ['jsx', 'typescript', 'decorators-legacy'],
-  importOrderTypeScriptVersion: '5.9.3'
+  importOrderTypeScriptVersion: '6.0.3'
 }
 
 export default configuration
