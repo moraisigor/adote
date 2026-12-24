@@ -1,7 +1,7 @@
 // TODO: need review
 'use client'
 
-import { Fragment, type FunctionComponent } from 'react'
+import { Fragment, type ComponentProps, type FunctionComponent } from 'react'
 
 import {
   AvatarView,
@@ -17,14 +17,17 @@ import type { OrganizationUser } from '@/type/organization.user'
 
 import { cnpj } from '@/helper/document'
 import { DIGITS, digits, national } from '@/helper/phone'
+import { cn } from '@/helper/style'
 
 type OrganizationDetailProps = {
   organization: OrganizationUser
-}
+} & ComponentProps<'div'>
 
 // what a member sees: the same facts as the form, read only
 export const OrganizationDetail: FunctionComponent<OrganizationDetailProps> = ({
-  organization
+  organization,
+  class: style,
+  ...props
 }: OrganizationDetailProps) => {
   const t = useTranslations('OrganizationDetail')
 
@@ -39,7 +42,9 @@ export const OrganizationDetail: FunctionComponent<OrganizationDetailProps> = ({
   ]
 
   return (
-    <div class='max-w-xl'>
+    <div
+      {...props}
+      class={cn(['max-w-xl', style])}>
       <div class='flex items-center gap-4 border-b border-border pb-6'>
         <AvatarView
           square
