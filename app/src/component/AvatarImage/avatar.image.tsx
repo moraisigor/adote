@@ -1,8 +1,9 @@
 // TODO: need review
 'use client'
 
-import { useRef, useState, type ChangeEvent, type FunctionComponent } from 'react'
+import { useRef, useState, type ChangeEvent, type ComponentProps, type FunctionComponent } from 'react'
 
+import { Button as ButtonComponent } from '@headlessui/react'
 import { ArrowPathIcon } from '@heroicons/react/16/solid'
 import { AvatarView, Button } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
@@ -10,13 +11,15 @@ import { useTranslations } from 'next-intl'
 import { CropDialog } from '@/component/CropDialog'
 import type { PostImageItem } from '@/component/PostImage'
 
+import { cn } from '@/helper/style'
+
 type AvatarImageProps = {
   name?: string
   square?: boolean
   item?: PostImageItem
   onPick: (blob: Blob) => void
   onRetry: () => void
-}
+} & ComponentProps<'div'>
 
 // a round photo (a person) or a square logo (an organization) and one button to pick, frame and upload a new one
 export const AvatarImage: FunctionComponent<AvatarImageProps> = ({
@@ -24,7 +27,9 @@ export const AvatarImage: FunctionComponent<AvatarImageProps> = ({
   square,
   item,
   onPick,
-  onRetry
+  onRetry,
+  class: style,
+  ...props
 }: AvatarImageProps) => {
   const t = useTranslations('AvatarImage')
 
@@ -54,14 +59,28 @@ export const AvatarImage: FunctionComponent<AvatarImageProps> = ({
     setSource(undefined)
   }
 
+  const styles = {
+    root: cn(['flex items-center gap-4', style]),
+    avatar: cn(['size-20', (upload || item?.error) && 'opacity-50']),
+    retry: cn([
+      // base
+      'absolute inset-0 grid place-items-center bg-black/50',
+      square ? 'rounded-[20%]' : 'rounded-full',
+      // focus
+      'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-accent'
+    ])
+  }
+
   return (
-    <div class='flex items-center gap-4'>
+    <div
+      {...props}
+      class={styles.root}>
       <span class='relative'>
         <AvatarView
           square={square}
           name={name}
           image={item?.url}
-          class={`size-20 ${upload || item?.error ? 'opacity-50' : ''}`}
+          class={styles.avatar}
         />
         {upload && (
           <span
@@ -93,13 +112,12 @@ export const AvatarImage: FunctionComponent<AvatarImageProps> = ({
           </span>
         )}
         {item?.error && (
-          <button
-            type='button'
+          <ButtonComponent
             aria-label={t(`${noun}.retry`)}
-            class={`absolute inset-0 grid place-items-center ${square ? 'rounded-[20%]' : 'rounded-full'} bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+            class={styles.retry}
             onClick={onRetry}>
             <ArrowPathIcon class='size-5 fill-white' />
-          </button>
+          </ButtonComponent>
         )}
       </span>
       <Button
