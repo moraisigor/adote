@@ -1,9 +1,15 @@
 // TODO: need review
 'use client'
 
-import { useEffect, useState, type FunctionComponent, type KeyboardEvent } from 'react'
+import { useEffect, useState, type ComponentProps, type FunctionComponent, type KeyboardEvent } from 'react'
 
-import { Combobox, ComboboxInput, ComboboxOption, ComboboxOptions } from '@headlessui/react'
+import {
+  Button,
+  Combobox as ComboBoxComponent,
+  ComboboxInput as ComboBoxInput,
+  ComboboxOption as ComboBoxOption,
+  ComboboxOptions as ComboBoxOptions
+} from '@headlessui/react'
 import { CheckIcon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/16/solid'
 import { TouchTarget } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
@@ -11,6 +17,8 @@ import { useTranslations } from 'next-intl'
 import type { Location } from '@/type/location'
 
 import { useSearchLocation } from '@/http/location'
+
+import { cn } from '@/helper/style'
 
 const MIN = 2
 
@@ -21,7 +29,7 @@ type CitySelectProps = {
   large?: boolean
   invalid?: boolean
   onChange: (value: Location[]) => void
-}
+} & Omit<ComponentProps<'div'>, 'onChange'>
 
 // large is the feed's main search: taller, and it keeps the phone text and chip sizes from sm
 const SIZE = {
@@ -54,7 +62,9 @@ export const CitySelect: FunctionComponent<CitySelectProps> = ({
   title,
   large,
   invalid,
-  onChange
+  onChange,
+  class: style,
+  ...props
 }: CitySelectProps) => {
   const t = useTranslations('CitySelect')
 
@@ -104,63 +114,117 @@ export const CitySelect: FunctionComponent<CitySelectProps> = ({
     return null
   })()
 
+  const styles = {
+    root: cn(['relative', style]),
+    field: cn([
+      // base
+      'relative flex w-full flex-wrap items-center gap-x-1.5 gap-y-2.5 rounded-lg border border-border pr-2 pl-10',
+      // hover and focus
+      'hover:border-text-primary/20 has-focus:border-transparent has-focus:ring-2 has-focus:ring-accent',
+      // invalid
+      'data-invalid:border-red-500 dark:data-invalid:border-red-600',
+      // dark mode
+      'dark:bg-text-primary/5',
+      SIZE.field[size]
+    ]),
+    icon: cn(['pointer-events-none absolute left-3.5 size-5 text-secondary', SIZE.icon[size]]),
+    chip: cn([
+      // base
+      'inline-flex max-w-[calc(100%-4.375rem)] min-w-0 items-center gap-0.5 rounded-md py-0.5 pr-0.5 pl-2',
+      // text
+      'text-sm/5 font-medium text-primary',
+      // fill
+      'bg-text-primary/5 dark:bg-text-primary/10',
+      SIZE.chip[size]
+    ]),
+    remove: cn([
+      // base
+      'relative grid size-6 place-items-center rounded-sm text-secondary',
+      // hover
+      'data-hover:bg-text-primary/5 data-hover:text-primary dark:data-hover:bg-text-primary/10',
+      // focus
+      'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-accent',
+      SIZE.remove[size]
+    ]),
+    x: cn(['size-4', SIZE.x[size]]),
+    input: cn([
+      // base
+      'flex-1 bg-transparent px-1 text-base/6 text-primary outline-hidden placeholder:text-secondary',
+      max === 1 ? 'min-w-16' : 'min-w-40',
+      SIZE.input[size]
+    ]),
+    option: cn([
+      // base
+      'group flex cursor-default items-center gap-2 rounded-lg px-3 py-2.5 text-base/6 text-primary select-none sm:py-1.5',
+      // focus
+      'data-focus:bg-text-primary/5 dark:data-focus:bg-text-primary/10',
+      SIZE.option[size]
+    ])
+  }
+
   return (
-    <Combobox
+    <ComboBoxComponent
       multiple
       by='id'
       value={value}
       onChange={onSelect}
       onClose={() => setQuery('')}>
-      <div class='relative'>
+      <div
+        {...props}
+        data-slot='control'
+        class={styles.root}>
         <div
           data-invalid={invalid || undefined}
-          class={`${SIZE.field[size]} relative flex w-full flex-wrap items-center gap-x-1.5 gap-y-2.5 rounded-lg border border-border data-invalid:border-red-500 dark:data-invalid:border-red-600 pr-2 pl-10 hover:border-text-primary/20 has-focus:border-transparent has-focus:ring-2 has-focus:ring-accent dark:bg-text-primary/5`}>
-          <MagnifyingGlassIcon
-            class={`${SIZE.icon[size]} pointer-events-none absolute left-3.5 size-5 text-secondary`}
-          />
+          class={styles.field}>
+          <MagnifyingGlassIcon class={styles.icon} />
           {value.map((e) => (
             <span
               key={e.id}
               title={label(e)}
-              class={`${SIZE.chip[size]} inline-flex max-w-[calc(100%-4.375rem)] min-w-0 items-center gap-0.5 rounded-md bg-text-primary/5 py-0.5 pr-0.5 pl-2 text-sm/5 font-medium text-primary dark:bg-text-primary/10`}>
+              class={styles.chip}>
               <span class='truncate'>{label(e)}</span>
-              <button
-                type='button'
+              <Button
                 aria-label={t('remove', { city: label(e) })}
-                class={`${SIZE.remove[size]} relative grid size-6 place-items-center rounded-sm text-secondary hover:bg-text-primary/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-accent dark:hover:bg-text-primary/10`}
+                class={styles.remove}
                 onClick={() => onRemove(e)}>
                 <TouchTarget>
-                  <XMarkIcon class={`${SIZE.x[size]} size-4`} />
+                  <XMarkIcon class={styles.x} />
                 </TouchTarget>
-              </button>
+              </Button>
             </span>
           ))}
-          <ComboboxInput
+          <ComboBoxInput
             aria-label={title ?? t('title')}
-            placeholder={!value.length ? t('placeholder.search') : max === 1 ? t('placeholder.change') : t('placeholder.add')}
+            placeholder={
+              !value.length
+                ? t('placeholder.search')
+                : max === 1
+                  ? t('placeholder.change')
+                  : t('placeholder.add')
+            }
             autoComplete='off'
-            class={`${max === 1 ? 'min-w-16' : 'min-w-40'} ${SIZE.input[size]} flex-1 bg-transparent px-1 text-base/6 text-primary outline-hidden placeholder:text-secondary`}
+            class={styles.input}
             displayValue={() => query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
           />
         </div>
         {(status || (enabled && list.length > 0)) && (
-          <ComboboxOptions class='absolute inset-x-0 top-full z-20 mt-2 max-h-80 scroll-py-1 overflow-y-auto overscroll-contain rounded-xl bg-secondary/75 p-1 shadow-lg ring-1 ring-border backdrop-blur-xl empty:invisible'>
+          <ComboBoxOptions class='absolute inset-x-0 top-full z-20 mt-2 max-h-80 scroll-py-1 overflow-y-auto overscroll-contain rounded-xl bg-secondary/75 p-1 shadow-lg ring-1 ring-border backdrop-blur-xl empty:invisible'>
             {status && <p class='px-3 py-2 text-sm/6 text-secondary'>{status}</p>}
             {(!full || max === 1) &&
               list.map((e) => (
-                <ComboboxOption
+                <ComboBoxOption
                   key={e.id}
                   value={e}
-                  class={`${SIZE.option[size]} group flex cursor-default items-center gap-2 rounded-lg px-3 py-2.5 text-base/6 text-primary select-none data-focus:bg-text-primary/5 sm:py-1.5 dark:data-focus:bg-text-primary/10`}>
+                  class={styles.option}>
                   <span class='flex-1 truncate'>{label(e)}</span>
                   <CheckIcon class='invisible size-4 group-data-selected:visible' />
-                </ComboboxOption>
+                </ComboBoxOption>
               ))}
-          </ComboboxOptions>
+          </ComboBoxOptions>
         )}
       </div>
-    </Combobox>
+    </ComboBoxComponent>
   )
 }
