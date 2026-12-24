@@ -4,6 +4,8 @@ import type { ComponentProps, FunctionComponent, ReactNode } from 'react'
 
 import { useTranslations } from 'next-intl'
 
+import { cn } from '@/helper/style'
+
 type PrivacyNoticeProps = {
   label?: {
     accept: string
@@ -19,16 +21,27 @@ export const PrivacyNotice: FunctionComponent<PrivacyNoticeProps> = ({
   content,
   onReject,
   onAccept,
+  class: style,
   ...props
 }: PrivacyNoticeProps) => {
   const t = useTranslations('PrivacyNotice')
 
   const { accept, reject } = label ?? { accept: t('accept'), reject: t('reject') }
 
+  const styles = cn([
+    // base
+    'fixed inset-x-0 bottom-0 flex flex-col justify-between gap-x-8 gap-y-4 border-t border-border bg-primary p-6',
+    // layer
+    'shadow-lg dark:shadow-none',
+    // pointer screens
+    'md:flex-row md:items-center lg:px-8',
+    style
+  ])
+
   return (
     <div
       {...props}
-      class='fixed inset-x-0 bottom-0 flex flex-col justify-between gap-x-8 gap-y-4 border-t border-border bg-primary p-6 shadow-lg md:flex-row md:items-center lg:px-8 dark:shadow-none'>
+      class={styles}>
       <p class='max-w-4xl text-sm/6 text-primary'>{content}</p>
       <div class='flex flex-none items-center gap-x-5'>
         <button
