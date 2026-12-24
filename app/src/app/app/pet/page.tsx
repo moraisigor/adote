@@ -1,8 +1,9 @@
 // TODO: need review
 'use client'
 
-import { Button, Head, Text } from '@hollowsoft/estopinha'
-import Link from 'next/link'
+import type { FunctionComponent } from 'react'
+
+import { Button, Head, Link, Text } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
 
 import { PetPublish, PetStatus } from '@/component/PetPublish'
@@ -12,10 +13,11 @@ import { useListPetPage } from '@/http/pet'
 import { useOrganizationStore } from '@/store/organization.store'
 
 import { usePetLabel } from '@/helper/pet'
+import { cn } from '@/helper/style'
 
 const AMOUNT = 20
 
-const Skeleton = () => (
+const Skeleton: FunctionComponent = () => (
   <li
     aria-hidden='true'
     class='py-4'>
@@ -69,7 +71,12 @@ export default function Page() {
               class='flex flex-wrap items-center gap-x-4 gap-y-2 py-4 sm:flex-nowrap'>
               <Link
                 href={`/app/pet/detail?id=${e.id}`}
-                class='flex min-w-0 basis-full items-center gap-3 rounded-md sm:basis-auto sm:flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'>
+                class={cn([
+                  // base
+                  'flex min-w-0 basis-full items-center gap-3 rounded-md sm:flex-1 sm:basis-auto',
+                  // focus
+                  'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-accent'
+                ])}>
                 <img
                   src={e.image}
                   alt=''
