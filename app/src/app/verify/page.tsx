@@ -3,6 +3,8 @@
 
 import { useEffect, useState, type FormEvent } from 'react'
 
+import { useRouter } from 'next/navigation'
+
 import {
   Button,
   FormElement,
@@ -13,11 +15,11 @@ import {
   Link,
   SignLayout,
   Strong,
-  Text
+  Text,
+  TouchTarget
 } from '@hollowsoft/estopinha'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
 
 import { Logo } from '@/component/Logo'
 
@@ -26,6 +28,7 @@ import { useAuthentication, useVerification } from '@/http/auth'
 import { useSignStore } from '@/store/sign.store'
 
 import { digits, international, national } from '@/helper/phone'
+import { cn } from '@/helper/style'
 
 const LENGTH = 6
 
@@ -35,11 +38,15 @@ export default function Page() {
   const t = useTranslations('VerifyPage')
 
   const message = (error: unknown) => {
-    if (isAxiosError(error) && error.response?.status === 429) {
+    if (isAxiosError(error) && error.response?.status === HttpStatusCode.TooManyRequests) {
       return t('error.tooMany')
     }
 
-    if (isAxiosError(error) && (error.response?.status === 401 || error.response?.status === 400)) {
+    if (
+      isAxiosError(error) &&
+      (error.response?.status === HttpStatusCode.Unauthorized ||
+        error.response?.status === HttpStatusCode.BadRequest)
+    ) {
       return t('error.invalid')
     }
 
@@ -131,8 +138,15 @@ export default function Page() {
         <Link
           href='/'
           aria-label={t('home')}
-          class='inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'>
-          <Logo />
+          class={cn([
+            // base
+            'relative inline-block rounded-md',
+            // focus
+            'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-accent'
+          ])}>
+          <TouchTarget>
+            <Logo />
+          </TouchTarget>
         </Link>
         <Head class='mt-8'>{t('title')}</Head>
         <Text class='mt-1'>
@@ -181,9 +195,10 @@ export default function Page() {
           <p
             role='alert'
             class='mt-3 text-base/6 text-red-600 sm:text-sm/6 dark:text-red-500'>
-            {isAxiosError(resendError) && resendError.response?.status === 429
+            {isAxiosError(resendError) && resendError.response?.status === HttpStatusCode.TooManyRequests
               ? t('error.resendTooMany')
-              : isAxiosError(resendError) && resendError.response?.status === 503
+              : isAxiosError(resendError) &&
+                  resendError.response?.status === HttpStatusCode.ServiceUnavailable
                 ? t('error.resendWhatsApp')
                 : t('error.resend')}
           </p>
