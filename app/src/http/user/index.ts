@@ -1,14 +1,14 @@
 // TODO: need review
 
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 
-import { OrganizationUser } from '@/type/organization.user'
-import { Post } from '@/type/post'
+import type { OrganizationUser } from '@/type/organization.user'
+import type { Post } from '@/type/post'
 import type { SaveUserRequest } from '@/type/save.user.request'
-import { User } from '@/type/user'
+import type { User } from '@/type/user'
 
-import { ListPostUserRequest } from './request'
+import type { ListPostUserRequest } from './request'
 
 import { client } from '../http.client'
 import { query } from '../query.client'
@@ -18,7 +18,8 @@ export const useGetCurrentUser = () => {
     queryFn: () => client.get<User>('/user/current').then((r) => r.data),
     queryKey: ['GetCurrentUser'],
     // a 401 means signed out, not a failure worth retrying
-    retry: (count, error) => !(isAxiosError(error) && error.response?.status === 401) && count < 3
+    retry: (count, error) =>
+      !(isAxiosError(error) && error.response?.status === HttpStatusCode.Unauthorized) && count < 3
   })
 }
 

@@ -1,11 +1,11 @@
 // TODO: need review
 
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 
-import { Post } from '@/type/post'
+import type { Post } from '@/type/post'
 
-import { ListPostRequest, SavePostRequest } from './request'
+import type { ListPostRequest, SavePostRequest } from './request'
 
 import { client } from '../http.client'
 import { query } from '../query.client'
@@ -45,7 +45,10 @@ export const useGetPost = (id: string) => {
     queryKey: ['GetPost', id],
     // a pet that is gone or not public answers 404 (400 for a malformed id), which a retry won't change
     retry: (count, error) =>
-      !(isAxiosError(error) && [400, 404].includes(error.response?.status ?? 0)) && count < 3
+      !(
+        isAxiosError(error) &&
+        [HttpStatusCode.BadRequest, HttpStatusCode.NotFound].includes(error.response?.status ?? 0)
+      ) && count < 3
   })
 }
 

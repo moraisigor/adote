@@ -1,6 +1,11 @@
 // TODO: need review
 
-import HttpClient, { AxiosError, InternalAxiosRequestConfig, AxiosResponse as Response } from 'axios'
+import HttpClient, {
+  AxiosError,
+  HttpStatusCode,
+  type InternalAxiosRequestConfig,
+  type AxiosResponse as Response
+} from 'axios'
 
 export type { Response }
 
@@ -22,7 +27,12 @@ let renew: Promise<unknown> | null = null
 client.interceptors.response.use(undefined, async (error: AxiosError) => {
   const request = error.config as Request | undefined
 
-  if (error.response?.status !== 401 || !request || request.renew || request.url?.startsWith('/auth')) {
+  if (
+    error.response?.status !== HttpStatusCode.Unauthorized ||
+    !request ||
+    request.renew ||
+    request.url?.startsWith('/auth')
+  ) {
     throw error
   }
 
