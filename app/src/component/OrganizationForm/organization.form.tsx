@@ -1,7 +1,7 @@
 // TODO: need review
 'use client'
 
-import { useState, type FormEvent, type FunctionComponent } from 'react'
+import { useState, type ComponentProps, type FormEvent, type FunctionComponent } from 'react'
 
 import {
   Button,
@@ -17,7 +17,7 @@ import {
   InputMask,
   Text
 } from '@hollowsoft/estopinha'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
 
 import { AvatarImage } from '@/component/AvatarImage'
@@ -33,10 +33,11 @@ import { useSaveOrganization, useSaveOrganizationImage } from '@/http/organizati
 import { cnpj } from '@/helper/document'
 import { key } from '@/helper/image'
 import { DIGITS, digits, international, national } from '@/helper/phone'
+import { cn } from '@/helper/style'
 
 type OrganizationFormProps = {
   organization: OrganizationUser
-}
+} & ComponentProps<'form'>
 
 const MIN = 4
 
@@ -55,7 +56,9 @@ const local = (phone?: string) => (phone ? national(digits(phone).slice(-DIGITS)
 const link = (value: string) => (HANDLE.test(value) ? `https://instagram.com/${value.slice(1)}` : value)
 
 export const OrganizationForm: FunctionComponent<OrganizationFormProps> = ({
-  organization
+  organization,
+  class: style,
+  ...props
 }: OrganizationFormProps) => {
   const t = useTranslations('OrganizationForm')
 
@@ -105,7 +108,9 @@ export const OrganizationForm: FunctionComponent<OrganizationFormProps> = ({
 
   // name and cnpj are unique across organizations
   const message = (error: unknown) =>
-    isAxiosError(error) && error.response?.status === 409 ? t('error.conflict') : t('error.save')
+    isAxiosError(error) && error.response?.status === HttpStatusCode.Conflict
+      ? t('error.conflict')
+      : t('error.save')
 
   const onChange = () => {
     setSaved(false)
@@ -155,8 +160,9 @@ export const OrganizationForm: FunctionComponent<OrganizationFormProps> = ({
 
   return (
     <form
+      {...props}
       noValidate
-      class='max-w-xl'
+      class={cn(['max-w-xl', style])}
       onSubmit={onSubmit}
       onChange={onChange}>
       <div class='border-b border-border pb-6'>
