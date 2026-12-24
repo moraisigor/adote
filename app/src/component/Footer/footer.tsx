@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl'
 
 import { LocaleSelect } from '@/component/LocaleSelect'
 
+import { cn } from '@/helper/style'
+
 type FooterProps = {
   main: {
     url: string
@@ -16,16 +18,24 @@ type FooterProps = {
     icon: ComponentType<SVGProps<SVGSVGElement>>
   }[]
   message: string
-} & ComponentProps<'div'>
+} & ComponentProps<'footer'>
 
-export const Footer: FunctionComponent<FooterProps> = ({ main, social, message, ...props }: FooterProps) => {
+export const Footer: FunctionComponent<FooterProps> = ({
+  main,
+  social,
+  message,
+  class: style,
+  ...props
+}: FooterProps) => {
   const t = useTranslations('Footer')
+
+  const styles = cn(['dark bg-cerulean-900', style])
 
   return (
     // the deep cerulean bar takes the dark tokens, so the locale field reads light on it in both modes
     <footer
       {...props}
-      class='dark bg-cerulean-900'>
+      class={styles}>
       <div class='mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8'>
         <nav
           class='-mb-6 flex flex-wrap justify-center gap-x-12 gap-y-3 text-sm/6'
