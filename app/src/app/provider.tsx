@@ -1,14 +1,19 @@
 'use client'
 
-import { ReactNode } from 'react'
+import type { FunctionComponent, ReactNode } from 'react'
+
+import Link from 'next/link'
 
 import { LinkProvider } from '@hollowsoft/estopinha'
 import { QueryClientProvider } from '@tanstack/react-query'
-import Link from 'next/link'
 
 import { query } from '@/http/query.client'
 
-export function Provider({ children }: { children: ReactNode }) {
+type ProviderProps = {
+  children: ReactNode
+}
+
+export const Provider: FunctionComponent<ProviderProps> = ({ children }: ProviderProps) => {
   return (
     <QueryClientProvider client={query}>
       <LinkProvider component={Link}>{children}</LinkProvider>

@@ -1,4 +1,4 @@
-import { FunctionComponent } from 'react'
+import type { FunctionComponent } from 'react'
 
 import Animate from 'react-select/animated'
 import AsyncSelect from 'react-select/async'

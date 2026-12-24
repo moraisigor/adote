@@ -16,7 +16,11 @@ type PetPublishProps = {
   out?: boolean
 }
 
-export const PetStatus: FunctionComponent<{ pet: Pet }> = ({ pet: { state, post } }: { pet: Pet }) => {
+type PetStatusProps = {
+  pet: Pet
+}
+
+export const PetStatus: FunctionComponent<PetStatusProps> = ({ pet: { state, post } }: PetStatusProps) => {
   const t = useTranslations('PetPublish')
 
   if (state === State.PUBLIC) {

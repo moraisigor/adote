@@ -2,7 +2,9 @@
 
 'use client'
 
-import type { FunctionComponent } from 'react'
+import type { ComponentProps, FunctionComponent } from 'react'
+
+import { usePathname } from 'next/navigation'
 
 import { useClose } from '@headlessui/react'
 import {
@@ -40,7 +42,6 @@ import {
   SideBarSection
 } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
-import { usePathname } from 'next/navigation'
 
 import type { Organization } from '@/type/organization'
 import { OrganizationState } from '@/type/organization.state'
@@ -61,7 +62,7 @@ type SideBarMenuProps = {
   onOrganizationChange?: (organization?: string) => void
   onOrganizationCreate?: () => void
   onSignOut?: () => void
-}
+} & ComponentProps<typeof SideBar>
 
 export const SideBarMenu: FunctionComponent<SideBarMenuProps> = ({
   user,
