@@ -3,6 +3,8 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 
+import { useRouter } from 'next/navigation'
+
 import {
   Button,
   FormElement,
@@ -13,9 +15,8 @@ import {
   SignLayout,
   Text
 } from '@hollowsoft/estopinha'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
 
 import { Logo } from '@/component/Logo'
 
@@ -51,7 +52,7 @@ export default function Page() {
   const invalid = name.trim().length < MIN
 
   useEffect(() => {
-    if (isAxiosError(userError) && userError.response?.status === 401) {
+    if (isAxiosError(userError) && userError.response?.status === HttpStatusCode.Unauthorized) {
       router.replace('/sign')
     }
 
@@ -100,9 +101,7 @@ export default function Page() {
             invalid={submit && invalid}
             onChange={(e) => setName(e.target.value)}
           />
-          {submit && invalid && (
-            <FormError>{t('error.length', { min: MIN, max: MAX })}</FormError>
-          )}
+          {submit && invalid && <FormError>{t('error.length', { min: MIN, max: MAX })}</FormError>}
         </FormElement>
         <Button
           type='submit'
