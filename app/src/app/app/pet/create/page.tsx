@@ -3,6 +3,9 @@
 
 import { useState, type FormEvent } from 'react'
 
+import { useRouter } from 'next/navigation'
+
+import { Button as ButtonComponent } from '@headlessui/react'
 import {
   Button,
   ComboBox,
@@ -20,7 +23,6 @@ import {
   TouchTarget
 } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
 
 import { ChoiceGroup } from '@/component/ChoiceGroup'
 import { PetAge, type PetAgeValue } from '@/component/PetAge'
@@ -38,6 +40,7 @@ import { useCreatePet } from '@/http/pet'
 import { useOrganizationStore } from '@/store/organization.store'
 
 import { usePetLabel } from '@/helper/pet'
+import { cn } from '@/helper/style'
 
 const KIND = [Kind.CAT, Kind.DOG]
 
@@ -188,12 +191,16 @@ export default function Page() {
             {isBreedError ? (
               <FormError>
                 {t('breed.loadError')}{' '}
-                <button
-                  type='button'
-                  class='relative rounded-sm font-medium underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+                <ButtonComponent
+                  class={cn([
+                    // base
+                    'relative rounded-sm font-medium underline underline-offset-2',
+                    // focus
+                    'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-accent'
+                  ])}
                   onClick={() => refetch()}>
                   <TouchTarget>{t('breed.retry')}</TouchTarget>
-                </button>
+                </ButtonComponent>
               </FormError>
             ) : (
               submit && !loading && error.breed && <FormError>{t('breed.required')}</FormError>
