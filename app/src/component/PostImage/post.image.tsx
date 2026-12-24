@@ -22,11 +22,14 @@ import {
   useSortable
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
+import { Button } from '@headlessui/react'
 import { ArrowPathIcon, PencilIcon, PlusIcon, XMarkIcon } from '@heroicons/react/16/solid'
 import { TouchTarget } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
 
 import { CropDialog } from '@/component/CropDialog'
+
+import { cn } from '@/helper/style'
 
 export type PostImageItem = {
   readonly id: string
@@ -66,6 +69,42 @@ type CoverProps = {
   item: PostImageItem
   onReplace: () => void
   onRetry: () => void
+}
+
+// a mouse drag starts after 4px; a touch drag after a 200ms press that moves less than 6px
+const drag = {
+  distance: 4,
+  delay: 200,
+  tolerance: 6
+}
+
+const focus =
+  'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-offset-2 data-focus:outline-accent'
+
+const styles = {
+  retry: cn([
+    // base
+    'absolute inset-0 grid place-content-center gap-1 rounded-xl bg-black/50',
+    // text
+    'text-center text-xs/5 font-medium text-white',
+    focus
+  ]),
+  action: cn([
+    // base
+    'absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full',
+    // photo scrim
+    'bg-black/60 text-white data-hover:bg-black/80',
+    focus
+  ]),
+  empty: cn([
+    // base
+    'flex aspect-4/3 w-full flex-col items-center justify-center gap-0.5 rounded-xl',
+    // fill
+    'bg-secondary text-secondary ring-1 ring-border ring-inset',
+    // hover
+    'transition-colors duration-150 data-hover:bg-text-primary/5 data-hover:text-primary',
+    focus
+  ])
 }
 
 const position = (items: PostImageItem[], id: string | number) => items.findIndex((e) => e.id === id) + 1
@@ -109,14 +148,13 @@ const State: FunctionComponent<StateProps> = ({ item, label, onRetry }: StatePro
         </span>
       )}
       {error && (
-        <button
-          type='button'
-          class='absolute inset-0 grid place-content-center gap-1 rounded-xl bg-black/50 text-center text-xs/5 font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+        <Button
+          class={styles.retry}
           onPointerDown={(e) => e.stopPropagation()}
           onClick={onRetry}>
           <ArrowPathIcon class='mx-auto size-4 fill-white' />
           {t('retry')}
-        </button>
+        </Button>
       )}
     </>
   )
@@ -162,17 +200,16 @@ const Tile: FunctionComponent<TileProps> = ({ item, index, cover, onRemove, onRe
         label={t('tile.name', { index: index + 1 })}
         onRetry={() => onRetry(item.id)}
       />
-      <button
-        type='button'
+      <Button
         aria-label={t('tile.remove', { index: index + 1 })}
-        class='absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+        class={styles.action}
         onPointerDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => e.stopPropagation()}
         onClick={() => onRemove(item.id)}>
         <TouchTarget>
           <XMarkIcon class='size-4 fill-white' />
         </TouchTarget>
-      </button>
+      </Button>
     </li>
   )
 }
@@ -201,15 +238,14 @@ const Cover: FunctionComponent<CoverProps> = ({ item, onReplace, onRetry }: Cove
         label={t('cover.name')}
         onRetry={onRetry}
       />
-      <button
-        type='button'
+      <Button
         aria-label={t('cover.replace')}
-        class='absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+        class={styles.action}
         onClick={onReplace}>
         <TouchTarget>
           <PencilIcon class='size-3.5 fill-white' />
         </TouchTarget>
-      </button>
+      </Button>
     </li>
   )
 }
@@ -244,8 +280,8 @@ export const PostImage: FunctionComponent<PostImageProps> = ({
   }
 
   const sensors = useSensors(
-    useSensor(MouseSensor, { activationConstraint: { distance: 4 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 6 } }),
+    useSensor(MouseSensor, { activationConstraint: { distance: drag.distance } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: drag.delay, tolerance: drag.tolerance } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   )
 
@@ -303,7 +339,13 @@ export const PostImage: FunctionComponent<PostImageProps> = ({
           strategy={rectSortingStrategy}>
           <ul
             data-invalid={invalid || undefined}
-            class={`${max + offset === 1 ? 'w-1/2 grid-cols-1 sm:w-1/3' : 'grid-cols-3 sm:grid-cols-5'} grid gap-2 rounded-xl data-invalid:outline-1 data-invalid:outline-offset-4 data-invalid:outline-red-500 sm:gap-3 dark:data-invalid:outline-red-600`}>
+            class={cn([
+              // base
+              'grid gap-2 rounded-xl sm:gap-3',
+              max + offset === 1 ? 'w-1/2 grid-cols-1 sm:w-1/3' : 'grid-cols-3 sm:grid-cols-5',
+              // invalid
+              'data-invalid:outline-1 data-invalid:outline-offset-4 data-invalid:outline-red-500 dark:data-invalid:outline-red-600'
+            ])}>
             {cover && (
               <Cover
                 item={cover}
@@ -323,14 +365,15 @@ export const PostImage: FunctionComponent<PostImageProps> = ({
             ))}
             {Array.from({ length: empty }, (_, i) => (
               <li key={`empty-${i}`}>
-                <button
-                  type='button'
+                <Button
                   aria-label={items.length + i === 0 && !cover ? t('add.cover') : t('add.photo')}
-                  class='flex aspect-4/3 w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-secondary text-secondary ring-1 ring-border ring-inset transition-colors duration-150 hover:bg-text-primary/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+                  class={styles.empty}
                   onClick={() => pick('add')}>
                   <PlusIcon class='size-5 fill-current' />
-                  {items.length + i === 0 && !cover && <span class='text-xs/5 font-medium'>{t('cover.badge')}</span>}
-                </button>
+                  {items.length + i === 0 && !cover && (
+                    <span class='text-xs/5 font-medium'>{t('cover.badge')}</span>
+                  )}
+                </Button>
               </li>
             ))}
           </ul>
