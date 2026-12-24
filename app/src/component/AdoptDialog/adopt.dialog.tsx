@@ -17,7 +17,7 @@ import {
   Input,
   InputMask
 } from '@hollowsoft/estopinha'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
 
 import type { Gender } from '@/type/gender'
@@ -48,12 +48,12 @@ const NAME = { min: 2, max: 40 }
 const message = (error: unknown): 'limit' | 'gone' | 'fail' => {
   const status = isAxiosError(error) ? error.response?.status : undefined
 
-  if (status === 429) {
+  if (status === HttpStatusCode.TooManyRequests) {
     return 'limit'
   }
 
   // the pet stopped being public between opening the page and sending
-  if (status === 400 || status === 404) {
+  if (status === HttpStatusCode.BadRequest || status === HttpStatusCode.NotFound) {
     return 'gone'
   }
 
