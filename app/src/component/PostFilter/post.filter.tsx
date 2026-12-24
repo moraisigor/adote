@@ -1,8 +1,9 @@
 // TODO: need review
 'use client'
 
-import { useState, type FunctionComponent } from 'react'
+import { useState, type ComponentProps, type FunctionComponent } from 'react'
 
+import { Button as ButtonComponent } from '@headlessui/react'
 import { AdjustmentsHorizontalIcon, XMarkIcon } from '@heroicons/react/16/solid'
 import { Button, Dialog, DialogAction, DialogBody, DialogHead, TouchTarget } from '@hollowsoft/estopinha'
 import { useTranslations } from 'next-intl'
@@ -15,6 +16,8 @@ import { Gender } from '@/type/gender'
 import { Kind } from '@/type/kind'
 import type { Location } from '@/type/location'
 
+import { cn } from '@/helper/style'
+
 export type Filter = {
   location: Location[]
   kind?: Kind
@@ -25,32 +28,61 @@ export type Filter = {
 type PostFilterProps = {
   value: Filter
   onChange: (value: Filter) => void
+} & Omit<ComponentProps<'div'>, 'onChange'>
+
+type ChipProps = {
+  label: string
+  onRemove: () => void
+}
+
+const styles = {
+  root: 'flex flex-wrap items-center gap-3 lg:flex-nowrap',
+  chip: cn([
+    // base
+    'inline-flex shrink-0 items-center gap-0.5 rounded-md py-1 pr-1 pl-2.5 sm:py-0.5',
+    // text
+    'text-sm/5 font-medium text-primary sm:text-xs/5',
+    // fill
+    'bg-text-primary/5 dark:bg-text-primary/10'
+  ]),
+  remove: cn([
+    // base
+    'relative grid size-6 place-items-center rounded-sm text-secondary sm:size-5',
+    // hover
+    'data-hover:bg-text-primary/5 data-hover:text-primary dark:data-hover:bg-text-primary/10',
+    // focus
+    'focus:not-data-focus:outline-hidden data-focus:outline-2 data-focus:outline-accent'
+  ])
 }
 
 const name = <T extends string>(list: { value: T; label: string }[], value: T) =>
   list.find((e) => e.value === value)?.label ?? value
 
-const Chip = ({ label, onRemove }: { label: string; onRemove: () => void }) => {
+const Chip: FunctionComponent<ChipProps> = ({ label, onRemove }: ChipProps) => {
   const t = useTranslations('PostFilter')
 
   return (
-    <li class='inline-flex shrink-0 items-center gap-0.5 rounded-md bg-text-primary/5 py-1 pr-1 pl-2.5 text-sm/5 font-medium text-primary sm:py-0.5 sm:text-xs/5 dark:bg-text-primary/10'>
+    <li class={styles.chip}>
       {label}
-      <button
-        type='button'
+      <ButtonComponent
         aria-label={t('remove', { label })}
-        class='relative grid size-6 place-items-center rounded-sm text-secondary hover:bg-text-primary/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-accent sm:size-5 dark:hover:bg-text-primary/10'
+        class={styles.remove}
         onClick={onRemove}>
         <TouchTarget>
           <XMarkIcon class='size-4 sm:size-3.5' />
         </TouchTarget>
-      </button>
+      </ButtonComponent>
     </li>
   )
 }
 
 // the city search stays in the bar and applies at once; species, sex and age live in a dialog that applies on "Ver pets"
-export const PostFilter: FunctionComponent<PostFilterProps> = ({ value, onChange }: PostFilterProps) => {
+export const PostFilter: FunctionComponent<PostFilterProps> = ({
+  value,
+  onChange,
+  class: style,
+  ...props
+}: PostFilterProps) => {
   const t = useTranslations('PostFilter')
 
   const KIND = [
@@ -87,7 +119,9 @@ export const PostFilter: FunctionComponent<PostFilterProps> = ({ value, onChange
   }
 
   return (
-    <div class='flex flex-wrap items-center gap-3 lg:flex-nowrap'>
+    <div
+      {...props}
+      class={cn([styles.root, style])}>
       {/* full width on phones, so chosen cities keep their names; the button and its chips take the next row */}
       <div class='min-w-0 basis-full lg:max-w-xl lg:flex-1 lg:basis-auto'>
         <CitySelect
