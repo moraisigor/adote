@@ -1,7 +1,9 @@
 // TODO: need review
 'use client'
 
-import { useState, type FunctionComponent } from 'react'
+import { useState, type ComponentProps, type FunctionComponent } from 'react'
+
+import { useRouter } from 'next/navigation'
 
 import {
   Alert,
@@ -12,7 +14,6 @@ import {
   SubHead,
   Text
 } from '@hollowsoft/estopinha'
-import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
 import type { Organization } from '@/type/organization'
@@ -21,12 +22,16 @@ import { useRemoveOrganization } from '@/http/organization'
 
 import { useOrganizationStore } from '@/store/organization.store'
 
+import { cn } from '@/helper/style'
+
 type OrganizationRemoveProps = {
   organization: Organization
-}
+} & ComponentProps<'section'>
 
 export const OrganizationRemove: FunctionComponent<OrganizationRemoveProps> = ({
-  organization
+  organization,
+  class: style,
+  ...props
 }: OrganizationRemoveProps) => {
   const t = useTranslations('OrganizationRemove')
 
@@ -57,7 +62,9 @@ export const OrganizationRemove: FunctionComponent<OrganizationRemoveProps> = ({
     })
 
   return (
-    <section class='mt-16 max-w-xl border-t border-border pt-6'>
+    <section
+      {...props}
+      class={cn(['mt-16 max-w-xl border-t border-border pt-6', style])}>
       <SubHead>{t('title')}</SubHead>
       <Text class='mt-1'>{t('description')}</Text>
       <Button
