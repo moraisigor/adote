@@ -30,6 +30,7 @@ import { Authentication, type Session } from './authentication'
 import { Bucket } from './bucket'
 
 export class Scenario {
+  public readonly age = subYears(new Date(), 4)
   public readonly bucket = new Bucket()
 
   private readonly authentication = new Authentication()
@@ -188,8 +189,6 @@ export class Scenario {
 
         const image = await this.build.image.save(ImageKind.PET)
 
-        const age = subYears(new Date(), 4)
-
         const list = await this.build.breed.list()
 
         const { id: breed } = list.find((e) => e.name === 'Buldogue Inglês') ?? { id: null }
@@ -201,7 +200,7 @@ export class Scenario {
           .body({
             name: name,
             image: image,
-            age: age,
+            age: this.age,
             precision: Precision.MONTH,
             kind: Kind.DOG,
             size: Size.MEDIUM,
