@@ -1,7 +1,6 @@
 import { HttpStatus } from '@nestjs/common'
 
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { subYears } from 'date-fns'
 import { Types } from 'mongoose'
 
 import { Kind } from '@/module/breed/type/kind'
@@ -15,8 +14,6 @@ import { Spec } from '../spec'
 
 describe('pet module', async () => {
   const spec = await Spec.build()
-
-  const age = subYears(new Date(), 4)
 
   beforeAll(async () => {
     await spec.start()
@@ -48,6 +45,9 @@ describe('pet module', async () => {
         {
           id: expect.any(String),
           name: 'Oreo',
+          image: expect.any(String),
+          age: spec.scenario.age,
+          precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.MALE,
@@ -93,8 +93,11 @@ describe('pet module', async () => {
       expect(status).toBe(HttpStatus.OK)
 
       expect(response).toMatchObject({
-        id,
+        id: id,
         name: 'Oreo',
+        image: expect.any(String),
+        age: spec.scenario.age,
+        precision: Precision.MONTH,
         kind: Kind.DOG,
         size: Size.MEDIUM,
         gender: Gender.MALE,
@@ -152,7 +155,7 @@ describe('pet module', async () => {
         .body({
           name: 'Oreo',
           image: image,
-          age: age,
+          age: spec.scenario.age,
           precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
@@ -169,7 +172,7 @@ describe('pet module', async () => {
         id: expect.any(String),
         name: 'Oreo',
         image: expect.any(String),
-        age: age,
+        age: spec.scenario.age,
         precision: Precision.MONTH,
         kind: Kind.DOG,
         size: Size.MEDIUM,
@@ -199,7 +202,7 @@ describe('pet module', async () => {
         .body({
           name: 'Oreo',
           image: image,
-          age: age,
+          age: spec.scenario.age,
           precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
@@ -217,7 +220,7 @@ describe('pet module', async () => {
         id: expect.any(String),
         name: 'Oreo',
         image: expect.any(String),
-        age: age,
+        age: spec.scenario.age,
         precision: Precision.MONTH,
         kind: Kind.DOG,
         size: Size.MEDIUM,
@@ -247,7 +250,7 @@ describe('pet module', async () => {
         .body({
           name: 'Oreo',
           image: image,
-          age: age,
+          age: spec.scenario.age,
           precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
@@ -278,7 +281,7 @@ describe('pet module', async () => {
         .cookies({ token: token.hash })
         .body({
           name: 'Estopinha',
-          age: age,
+          age: spec.scenario.age,
           precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
@@ -294,7 +297,7 @@ describe('pet module', async () => {
       expect(response).toMatchObject({
         name: 'Estopinha',
         image: expect.any(String),
-        age: age,
+        age: spec.scenario.age,
         precision: Precision.MONTH,
         kind: Kind.DOG,
         size: Size.MEDIUM,
@@ -321,7 +324,7 @@ describe('pet module', async () => {
         .cookies({ token: token.hash })
         .body({
           name: 'Estopinha',
-          age: age,
+          age: spec.scenario.age,
           precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
@@ -348,7 +351,7 @@ describe('pet module', async () => {
         .cookies({ token: token.hash })
         .body({
           name: 'Estopinha',
-          age: age,
+          age: spec.scenario.age,
           precision: Precision.MONTH,
           kind: Kind.DOG,
           size: Size.MEDIUM,
