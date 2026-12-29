@@ -2,20 +2,26 @@ import { JwtService } from '@nestjs/jwt'
 import type { NestFastifyApplication } from '@nestjs/platform-fastify'
 
 import { spyOn } from 'bun:test'
-import { isNil } from 'lodash-es'
+import { subYears } from 'date-fns'
+import { isNil, toLower } from 'lodash-es'
+import { Types } from 'mongoose'
 
 import type { BreedResponse } from '@/module/breed/breed.response'
 import { Kind } from '@/module/breed/type/kind'
 import { ConfigurationProvider } from '@/module/configuration/provider'
 import type { FavResponse } from '@/module/fav/fav.response'
 import type { ImageResponse } from '@/module/image/image.response'
-import { ImageKind } from '@/module/image/type/image'
+import { ImageKind } from '@/module/image/type/image.kind'
 import type { LocationResponse } from '@/module/location/location.response'
 import { CodeNotifyProvider } from '@/module/notify/provider/code.notify.provider'
 import type { OrganizationResponse } from '@/module/organization/organization.response'
+import { OrganizationRepository } from '@/module/organization/repository/organization.repository'
+import { OrganizationState } from '@/module/organization/type/organization.state'
 import type { PetResponse } from '@/module/pet/pet.response'
 import { Gender } from '@/module/pet/type/gender'
+import { Precision } from '@/module/pet/type/precision'
 import { Size } from '@/module/pet/type/size'
+import { State } from '@/module/pet/type/state'
 import type { PostResponse } from '@/module/post/post.response'
 import { Role } from '@/module/user/type/role'
 import type { UserResponse } from '@/module/user/user.response'
@@ -127,7 +133,7 @@ export class Scenario {
       }
     },
     organization: {
-      create: async (name: string = 'Name') => {
+      create: async (name: string = 'Name', state: OrganizationState = OrganizationState.APPROVE) => {
         const { token } = this.authentication.get()
 
         const { json } = await this.application
@@ -135,11 +141,21 @@ export class Scenario {
           .post('/api/organization')
           .cookies({ token: token.hash })
           .body({
-            name: name
+            key: toLower(name),
+            name: name,
+            document: ''
           })
           .end()
 
-        return json<OrganizationResponse>()
+        const organization = json<OrganizationResponse>()
+
+        const { id } = organization
+
+        await this.application
+          .get(OrganizationRepository, { strict: false })
+          .save(new Types.ObjectId(id), { state })
+
+        return Object.assign(organization, { state })
       },
       save: async (name: string = 'Name') => {
         const { token } = this.authentication.get()
@@ -170,6 +186,10 @@ export class Scenario {
       create: async (name: string = 'Oreo', organization?: string) => {
         const { token } = this.authentication.get()
 
+        const image = await this.build.image.save(ImageKind.PET)
+
+        const age = subYears(new Date(), 4)
+
         const list = await this.build.breed.list()
 
         const { id: breed } = list.find((e) => e.name === 'Buldogue Inglês') ?? { id: null }
@@ -180,6 +200,9 @@ export class Scenario {
           .cookies({ token: token.hash })
           .body({
             name: name,
+            image: image,
+            age: age,
+            precision: Precision.MONTH,
             kind: Kind.DOG,
             size: Size.MEDIUM,
             gender: Gender.MALE,
@@ -192,7 +215,7 @@ export class Scenario {
       }
     },
     post: {
-      create: async (name: string = 'Oreo', publish: boolean = true, organization?: string) => {
+      create: async (name: string = 'Oreo', state?: State, organization?: string) => {
         const { token } = this.authentication.get()
 
         const image = await this.build.image.save(ImageKind.POST)
@@ -203,15 +226,22 @@ export class Scenario {
 
         const { json } = await this.application
           .inject()
-          .post('/api/post')
+          .put(`/api/post/${pet}`)
           .cookies({ token: token.hash })
           .body({
             image: [image],
-            pet: pet,
-            location: location,
-            publish: publish
+            location: location
           })
           .end()
+
+        if (state) {
+          await this.application
+            .inject()
+            .put(`/api/pet/${pet}/state`)
+            .cookies({ token: token.hash })
+            .body({ state })
+            .end()
+        }
 
         return json<PostResponse>()
       }
