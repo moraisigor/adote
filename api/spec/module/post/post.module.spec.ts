@@ -3,8 +3,10 @@ import { HttpStatus } from '@nestjs/common'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { Types } from 'mongoose'
 
-import { ImageKind } from '@/module/image/type/image'
+import { Kind } from '@/module/breed/type/kind'
+import { ImageKind } from '@/module/image/type/image.kind'
 import { Gender } from '@/module/pet/type/gender'
+import { Precision } from '@/module/pet/type/precision'
 import { Size } from '@/module/pet/type/size'
 import type { PostResponse, RemovePostResponse } from '@/module/post/post.response'
 
@@ -47,6 +49,10 @@ describe('post module', async () => {
           pet: {
             id: expect.any(String),
             name: 'Oreo',
+            image: expect.any(String),
+            age: spec.scenario.age,
+            precision: Precision.MONTH,
+            kind: Kind.DOG,
             size: Size.MEDIUM,
             gender: Gender.MALE,
             breed: {
@@ -96,6 +102,10 @@ describe('post module', async () => {
           pet: {
             id: expect.any(String),
             name: 'Oreo',
+            image: expect.any(String),
+            age: spec.scenario.age,
+            precision: Precision.MONTH,
+            kind: Kind.DOG,
             size: Size.MEDIUM,
             gender: Gender.MALE,
             breed: {
@@ -139,6 +149,10 @@ describe('post module', async () => {
         pet: {
           id: expect.any(String),
           name: 'Oreo',
+          image: expect.any(String),
+          age: spec.scenario.age,
+          precision: Precision.MONTH,
+          kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.MALE,
           breed: {
@@ -180,8 +194,8 @@ describe('post module', async () => {
     })
   })
 
-  // post /post
-  describe('/post', () => {
+  // put /post/pet
+  describe('/post/id', () => {
     test('should create post', async () => {
       const { token } = spec.scenario.session()
 
@@ -192,26 +206,28 @@ describe('post module', async () => {
 
       const { statusCode: status, json } = await spec.application
         .inject()
-        .post('/api/post')
+        .put(`/api/post/${pet}`)
         .cookies({ token: token.hash })
         .body({
           image: [image],
-          pet: pet,
-          location: location,
-          publish: true
+          location: location
         })
         .end()
 
       const response = json<PostResponse>()
 
-      expect(status).toBe(HttpStatus.CREATED)
+      expect(status).toBe(HttpStatus.OK)
 
       expect(response).toMatchObject({
-        id: expect.any(String),
+        id: pet,
         image: [url(image)],
         pet: {
           id: expect.any(String),
           name: 'Oreo',
+          image: expect.any(String),
+          age: spec.scenario.age,
+          precision: Precision.MONTH,
+          kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.MALE,
           breed: {
@@ -248,26 +264,28 @@ describe('post module', async () => {
 
       const { statusCode: status, json } = await spec.application
         .inject()
-        .post('/api/post')
+        .put(`/api/post/${pet}`)
         .cookies({ token: token.hash })
         .body({
           image: [image],
-          pet: pet,
-          location: location,
-          publish: true
+          location: location
         })
         .end()
 
       const response = json<PostResponse>()
 
-      expect(status).toBe(HttpStatus.CREATED)
+      expect(status).toBe(HttpStatus.OK)
 
       expect(response).toMatchObject({
-        id: expect.any(String),
+        id: pet,
         image: [url(image)],
         pet: {
           id: expect.any(String),
           name: 'Oreo',
+          image: expect.any(String),
+          age: spec.scenario.age,
+          precision: Precision.MONTH,
+          kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.MALE,
           breed: {
@@ -313,8 +331,7 @@ describe('post module', async () => {
         .cookies({ token: token.hash })
         .body({
           image: [x, y],
-          location: location,
-          publish: true
+          location: location
         })
         .end()
 
@@ -328,6 +345,10 @@ describe('post module', async () => {
         pet: {
           id: expect.any(String),
           name: 'Oreo',
+          image: expect.any(String),
+          age: spec.scenario.age,
+          precision: Precision.MONTH,
+          kind: Kind.DOG,
           size: Size.MEDIUM,
           gender: Gender.MALE,
           breed: {
@@ -350,61 +371,6 @@ describe('post module', async () => {
           }
         }
       })
-    })
-  })
-
-  // put /post/id/publish
-  describe('/post/id/publish', () => {
-    test('should publish post', async () => {
-      const { token } = spec.scenario.session()
-
-      const { id } = await spec.scenario.build.post.create()
-
-      const { statusCode: status, json } = await spec.application
-        .inject()
-        .put(`/api/post/${id}/publish`)
-        .cookies({ token: token.hash })
-        .body({ publish: true })
-        .end()
-
-      const response = json<PostResponse>()
-
-      expect(status).toBe(HttpStatus.OK)
-
-      expect(response).toMatchObject({
-        id: expect.any(String),
-        publish: true
-      })
-    })
-
-    test('should not publish unknown post', async () => {
-      const { token } = spec.scenario.session()
-
-      const id = new Types.ObjectId().toHexString()
-
-      const { statusCode: status } = await spec.application
-        .inject()
-        .put(`/api/post/${id}/publish`)
-        .cookies({ token: token.hash })
-        .body({ publish: true })
-        .end()
-
-      expect(status).toBe(HttpStatus.NOT_FOUND)
-    })
-
-    test('should not publish post without permission', async () => {
-      const { token } = await spec.scenario.account('+5511999999999')
-
-      const { id } = await spec.scenario.build.post.create()
-
-      const { statusCode: status } = await spec.application
-        .inject()
-        .put(`/api/post/${id}/publish`)
-        .cookies({ token: token.hash })
-        .body({ publish: true })
-        .end()
-
-      expect(status).toBe(HttpStatus.NOT_FOUND)
     })
   })
 
